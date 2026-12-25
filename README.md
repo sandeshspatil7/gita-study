@@ -1,6 +1,6 @@
 # Bhagavad Gita study site
 
-A site for reading and studying the Bhagavad Gita, verse by verse. The site is one "hello" page so far. The verse data is being built, with chapters 1 to 10 done so far.
+A site for reading and studying the Bhagavad Gita, verse by verse. The first topic box, "Fear of failure", has five short lessons. The verse data is being built, with chapters 1 to 10 done so far.
 
 ## Run it on your computer
 
@@ -17,8 +17,13 @@ Then open http://localhost:3000.
 
 | File | Job |
 |---|---|
-| `app/page.tsx` | The home page |
-| `app/layout.tsx` | The frame around every page |
+| `app/page.tsx` | The home page: the shelf with the box on it |
+| `app/fear-of-failure/page.tsx` | The box's page. Picks its five verses out of the data |
+| `app/layout.tsx` | The frame around every page, and the typefaces |
+| `app/globals.css` | All the colours, sizes and layouts, for phone and laptop |
+| `components/` | The pieces of a page: the label, the matches, the striker, the lesson, "Go deeper" |
+| `data/topics/` | The words of each lesson. Edit a line here to change it on the site |
+| `lib/progress.ts` | Remembers lit matches in the reader's own browser |
 | `next.config.ts` | Tells Next.js to build plain files |
 | `package.json` | The tools the site needs, and its commands |
 | `package-lock.json` | The exact version of each tool (written by npm) |

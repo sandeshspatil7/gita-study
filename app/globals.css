@@ -1,0 +1,586 @@
+/* 1. Colours. Four inks and paper, taken from the matchbox label. */
+
+:root {
+  --paper: #fbfbf6;
+  --ink: #1b2350;
+  --quiet: #565d7c;
+  --line: #c9ccd6;
+  --button: #d3222a;
+  --button-text: #ffffff;
+  --shelf: #3aa6a0;
+  --burnt: #23263a;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #151a3d;
+  --ink: #f4f1e2;
+  --quiet: #b3b7d2;
+  --line: #4d5488;
+  --button: #ffd21c;
+  --button-text: #151a3d;
+  --shelf: #151a3d;
+  --burnt: #7f86b8;
+  color-scheme: dark;
+}
+
+/* 2. Basics */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.5 var(--font-text), sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Headings are focused by code, to help screen readers. They need no outline. */
+h1:focus {
+  outline: none;
+}
+
+.small {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+
+.main-button {
+  display: block;
+  width: 100%;
+  padding: 1.05rem 1rem 0.85rem;
+  background: var(--button);
+  color: var(--button-text);
+  font: 700 1.4rem/1 var(--font-poster), sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+
+.theme-button {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  flex: none;
+}
+
+.theme-button svg {
+  display: block;
+}
+
+.label {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-poster), sans-serif;
+}
+
+.only-for-screen-readers {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* 3. Matches */
+
+.match {
+  display: block;
+  width: 14px;
+  height: 44px;
+  overflow: visible;
+}
+
+.match-stick {
+  stroke: #c99a5b;
+  stroke-width: 4;
+}
+
+.match-head {
+  fill: #d3222a;
+}
+
+.match-lit .match-head {
+  fill: var(--burnt);
+}
+
+.match-burnt {
+  stroke: var(--burnt);
+  stroke-width: 4;
+}
+
+.match-flame {
+  fill: #ff9d00;
+}
+
+/* 4. The shelf (home page) */
+
+.shelf {
+  min-height: 100svh;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: var(--shelf);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.shelf-words {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.shelf h1 {
+  max-width: 7em;
+  font: 700 2.6rem/0.95 var(--font-poster), sans-serif;
+}
+
+.box {
+  width: min(100%, 21rem, 48svh);
+  margin: auto;
+}
+
+/* The tray slides out from under the label. */
+.tray {
+  display: flex;
+  justify-content: space-evenly;
+  margin: 0 3%;
+  padding: 0.6rem 0.5rem 0.4rem;
+  background: #f0dfb8;
+  border: 3px solid #1b2350;
+  border-top: 0;
+  --burnt: #23263a;
+}
+
+.tray a {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  height: 56px;
+  color: #1b2350;
+}
+
+.tray a:hover .match {
+  transform: translateY(-4px);
+}
+
+.shelf-start {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.shelf .small {
+  color: inherit;
+}
+
+/* 5. The lesson. Phone first: one column, one thing at a time. */
+
+.lesson {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.lesson-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 0.5rem 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.lesson-top > a {
+  padding: 0.6rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lesson-matches {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+}
+
+.lesson-matches .match {
+  width: 11px;
+  height: 34px;
+}
+
+/* The match in use sticks out a little. */
+.lesson-matches .now {
+  transform: translateY(-7px);
+}
+
+.lesson-art {
+  display: none;
+  padding: 0.5rem 1.5rem 0;
+}
+
+[data-step="verse"] .lesson-art {
+  display: block;
+}
+
+.lesson-art .label {
+  max-width: 42svh;
+  margin: 0 auto 1rem;
+}
+
+.sanskrit {
+  font: 400 1.6rem/1.6 var(--font-verse), serif;
+  text-align: center;
+}
+
+.sanskrit span {
+  display: block;
+  text-wrap: balance;
+}
+
+.lesson-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.lesson-side h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+/* Screens with one line of text can say it louder. */
+[data-step="situation"] h1,
+[data-step="reply"] h1,
+[data-step="again"] h1,
+[data-step="done"] h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+/* Buttons sit at the bottom, where the thumb is. */
+.lesson-side .main-button,
+.lesson-side .choices,
+.lesson-side .striker {
+  margin-top: auto;
+}
+
+.choices {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 2rem;
+}
+
+.choice {
+  padding: 1rem 1.1rem 0.85rem;
+  border: 2px solid var(--line);
+  text-align: left;
+  line-height: 1.35;
+}
+
+.choice:active {
+  background: #ffd21c;
+  border-color: #ffd21c;
+  color: #1b2350;
+}
+
+.your-pick {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem 0.35rem;
+  background: #ffd21c;
+  color: #1b2350;
+  align-self: flex-start;
+}
+
+.rest {
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+}
+
+.honest-note {
+  margin-top: 1rem;
+  color: var(--quiet);
+}
+
+.lesson-side > .small {
+  margin-top: 1rem;
+}
+
+/* 6. The striker, and the page catching light */
+
+.striker {
+  width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.striker-strip {
+  display: block;
+  position: relative;
+  height: 58px;
+  background: radial-gradient(circle, #8a4a3a 2.6px, transparent 3px) 0 0 / 9px 9px #5a2a22;
+}
+
+.striker-match {
+  position: absolute;
+  left: 20px;
+  top: 25px;
+  width: 92px;
+  height: 8px;
+  background: #f0d3a0;
+}
+
+.striker-match::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  top: -5px;
+  width: 25px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d3222a;
+}
+
+.striker-flame {
+  position: absolute;
+  z-index: 1;
+  right: -17px;
+  bottom: 0;
+  width: 34px;
+  height: 56px;
+  background: radial-gradient(ellipse at 50% 78%, #ffd21c 32%, #ff9d00 34%);
+  border-radius: 50% 50% 50% 50% / 72% 72% 28% 28%;
+  transform: scale(0);
+  transform-origin: 50% 90%;
+}
+
+.striker-text {
+  display: block;
+  padding-top: 0.75rem;
+  font-weight: 600;
+}
+
+.struck .striker-match {
+  left: calc(100% - 130px);
+  transition: left 0.28s ease-in;
+}
+
+.struck .striker-flame {
+  transform: scale(1);
+  transition: transform 0.22s 0.26s cubic-bezier(0.3, 1.8, 0.6, 1);
+}
+
+/* The light spreads from where the flame was, then settles into paper. */
+.catching-light {
+  animation: catch-light 0.9s ease-out;
+}
+
+@keyframes catch-light {
+  0% {
+    clip-path: circle(0 at 88% 85%);
+    background: #ffd21c;
+    color: #1b2350;
+  }
+  60% {
+    clip-path: circle(150% at 88% 85%);
+    background: #ffd21c;
+    color: #1b2350;
+  }
+  100% {
+    clip-path: circle(150% at 88% 85%);
+    background: var(--paper);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 7. Go deeper */
+
+.deeper {
+  margin: 1.25rem 0 1.5rem;
+  border-block: 2px solid var(--line);
+}
+
+.deeper summary {
+  padding: 0.8rem 0 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.deeper h2 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.deeper blockquote,
+.iast {
+  font-family: var(--font-verse), serif;
+  line-height: 1.6;
+}
+
+.iast {
+  white-space: pre-line;
+}
+
+.deeper blockquote + .small {
+  margin-top: 0.5rem;
+}
+
+.chunks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin: 0.25rem 0 0.5rem;
+  font: 400 1.35rem/1.5 var(--font-verse), serif;
+}
+
+.chunks button {
+  padding: 0.3rem 0;
+  border-bottom: 2px dotted var(--quiet);
+}
+
+.chunks button[aria-pressed="true"] {
+  background: #ffd21c;
+  color: #1b2350;
+  border-bottom-style: solid;
+}
+
+.words {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+}
+
+.words dt {
+  font-family: var(--font-verse), serif;
+}
+
+.words dt span {
+  margin-right: 0.35rem;
+}
+
+.sources {
+  padding: 0.75rem 0 1rem;
+}
+
+/* 8. Laptop: the picture and verse stay on the left, the lesson moves on the right. */
+
+@media (min-width: 900px) {
+  .shelf {
+    display: grid;
+    grid-template: 1fr auto auto 1fr / minmax(0, 24rem) minmax(0, 28rem);
+    justify-content: center;
+    column-gap: clamp(3rem, 9vw, 9rem);
+    row-gap: 1.75rem;
+    padding: 2rem 4rem;
+  }
+
+  .shelf-words {
+    grid-area: 2 / 1;
+  }
+
+  .shelf h1 {
+    font-size: 4.5rem;
+  }
+
+  .shelf .theme-button {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+  }
+
+  .shelf-start {
+    grid-area: 3 / 1;
+  }
+
+  .box {
+    grid-area: 1 / 2 / -1 / 2;
+    align-self: center;
+    width: min(100%, 68svh);
+  }
+
+  .lesson {
+    display: grid;
+    grid-template: auto 1fr / 1fr 1fr;
+  }
+
+  .lesson-top {
+    grid-column: 1 / -1;
+    padding: 1.25rem 1.5rem 0.5rem 3rem;
+  }
+
+  .lesson-art,
+  [data-step="verse"] .lesson-art {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem 3rem 4rem;
+  }
+
+  .lesson-art .label {
+    width: min(100%, 62svh);
+    max-width: none;
+    margin: 0 auto;
+  }
+
+  .sanskrit {
+    margin-top: 1.5rem;
+    font-size: clamp(1.4rem, 2.1vw, 1.9rem);
+  }
+
+  .lesson-side {
+    justify-content: center;
+    padding: 1rem max(3rem, calc(50vw - 38rem)) 4rem 3rem;
+  }
+
+  .lesson .lesson-side h1 {
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
+
+  /* No thumb to reach for, so buttons follow the text. */
+  .lesson-side .main-button,
+  .lesson-side .choices,
+  .lesson-side .striker {
+    margin-top: 0;
+  }
+
+  .lesson-side .rest + .main-button,
+  .lesson-side h1 + .main-button {
+    margin-top: 2rem;
+  }
+
+  .choice:hover {
+    border-color: currentColor;
+  }
+}
