@@ -5,7 +5,8 @@ export type Speaker = "Krishna" | "Arjuna" | "Sanjaya" | "Dhritarashtra";
 export type Status = "not started" | "no commentary exists" | "AI draft" | "reviewed" | "needs fixing";
 
 // A chunk is what you see between two spaces in the verse. One chunk can hold several words.
-export type Word = { sanskrit: string; iast: string; splitsInto?: string; meaning: string };
+// meaning is the book's own words. ourPlainLine is written by us, and the site must say so.
+export type Word = { sanskrit: string; iast: string; splitsInto?: string; meaning: string; ourPlainLine?: string };
 export type Chunk = { text: string; words: Word[] };
 
 export type VerseRecord = {
