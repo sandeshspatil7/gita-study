@@ -5,11 +5,17 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { checkRecords, sameSanskrit } from "./check-verses.ts";
 import { toIast } from "./iast.ts";
 import { readBesantChapter, type RawPage } from "./read-besant.ts";
-import type { Speaker, VerseRecord } from "./verse-record.ts";
+import type { Speaker, VerseRecord, Word } from "./verse-record.ts";
 
 type RawVerse = { chapter: number; verse: number; text: string };
 type Fix = { verse: string; source: string; from: string; to: string; reason: string };
-type Difference = { verse: string; ours: string; theirs: string; source: string; note: string };
+type RawWords = {
+  verse: string;
+  source: string;
+  page: number;
+  chunks: { text: string; words: Omit<Word, "iast">[] }[];
+};
+type Difference = { verse: string; ours: string; theirs: string; source: string; note: string; readerNote: string | null };
 
 const chaptersToBuild = Array.from({ length: 10 }, (_, i) => i + 1);
 
@@ -20,6 +26,7 @@ const rawVerses: RawVerse[] = readJson("data/raw/gita-gita.json");
 const rawPages: RawPage[] = readJson("data/raw/besant-1922.json");
 const fixes: Fix[] = readJson("data/fixes.json");
 const differences: Difference[] = readJson("data/differences.json");
+const wordMeanings: RawWords[] = readJson("data/words.json");
 
 // 2. Clean.
 const usedFixes = new Set<Fix>();
@@ -64,6 +71,17 @@ function numberIn700Editions(chapter: number, verse: number): string | null {
   return verse === 1 ? "unnumbered" : `13.${verse - 1}`;
 }
 
+// Adds IAST to each word. Most verses have no word meanings yet.
+function buildWords(id: string): VerseRecord["words"] {
+  const found = wordMeanings.find((entry) => entry.verse === id);
+  if (!found) return { status: "not started" };
+  const chunks = found.chunks.map(({ text, words }) => ({
+    text,
+    words: words.map((word) => ({ ...word, iast: toIast(word.sanskrit) })),
+  }));
+  return { status: "done", source: found.source, page: found.page, chunks };
+}
+
 // 3. Combine: one record per verse.
 const records: VerseRecord[] = [];
 const problems: string[] = [];
@@ -102,9 +120,9 @@ for (const chapter of chaptersToBuild) {
       speakerBasis: atStart ? "named in the verse" : "carried on",
       sanskrit: { source: "gita-gita", text: sanskrit },
       iast: { source: "iast-rule", text: toIast(sanskrit) },
-      textDifferences: known.map(({ ours, theirs, source, note }) => ({ ours, theirs, source, note })),
+      textDifferences: known.map(({ ours, theirs, source, note, readerNote }) => ({ ours, theirs, source, note, readerNote })),
       translations: [{ source: "besant-1922", covers: [id], text: theirs.english }],
-      words: { status: "not started" },
+      words: buildWords(id),
       interpretations: {
         plain: { status: "not started" },
         advaita: { status: "not started" },

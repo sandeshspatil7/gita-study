@@ -63,3 +63,16 @@ test("IAST stops on a sign in the wrong place", () => {
   assert.equal(toIast("कृष्ण"), "kṛṣṇa");
   assert.throws(() => toIast("निश्िचतं"));
 });
+
+test("a missing word meaning is caught", () => {
+  const copy = structuredClone(records);
+  const words = copy.find((r) => r.id === "2.47")!.words;
+  assert.ok(words.status === "done");
+  words.chunks.pop();
+  assert.equal(checkRecords(copy, chapters, sources).length, 1);
+});
+
+test("only differences in meaning have a note for the reader", () => {
+  const withNote = records.filter((r) => r.textDifferences.some((d) => d.readerNote !== null));
+  assert.deepEqual(withNote.map((r) => r.id), ["1.44", "2.9"]);
+});
