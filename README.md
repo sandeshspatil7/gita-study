@@ -1,0 +1,25 @@
+# Bhagavad Gita study site
+
+A site for reading and studying the Bhagavad Gita, verse by verse. It is at the setup stage: one "hello" page.
+
+## Run it on your computer
+
+You need Node.js 22 or newer.
+
+```
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+## What each file does
+
+| File | Job |
+|---|---|
+| `app/page.tsx` | The home page |
+| `app/layout.tsx` | The frame around every page |
+| `next.config.ts` | Tells Next.js to build plain files |
+| `package.json` | The tools the site needs, and its commands |
+| `package-lock.json` | The exact version of each tool (written by npm) |
+| `tsconfig.json` | Settings for TypeScript, which catches mistakes before the site is built |
