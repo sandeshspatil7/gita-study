@@ -20,7 +20,8 @@
         "ours": "धृतराष्ट्र उवाच",
         "theirs": "ॐ धृतराष्ट्र उवाच",
         "source": "besant-1922",
-        "note": "Besant opens the book with ॐ"
+        "note": "Besant opens the book with ॐ",
+        "readerNote": null
       }
     ],
     "translations": [
@@ -2048,7 +2049,8 @@
         "ours": "नरकेऽनियतं",
         "theirs": "नरके नियतं",
         "source": "besant-1922",
-        "note": "One small mark changes the meaning. Ours says 'in hell for an unknown time'. Besant's says 'in hell for certain', and her English follows that"
+        "note": "One small mark changes the meaning. Ours says 'in hell for an unknown time'. Besant's says 'in hell for certain', and her English follows that",
+        "readerNote": "The Sanskrit here says 'in hell for an unknown time'. Besant's edition has one small mark different, so her English says 'everlastingly'."
       }
     ],
     "translations": [
@@ -2337,7 +2339,8 @@
         "ours": "क्लैब्यं",
         "theirs": "क्लैव्यं",
         "source": "besant-1922",
-        "note": "The same word, 'impotence', spelled with b or v"
+        "note": "The same word, 'impotence', spelled with b or v",
+        "readerNote": null
       }
     ],
     "translations": [
@@ -2485,7 +2488,8 @@
         "ours": "जिजीविषाम स्तेऽवस्थिताः",
         "theirs": "जिजीविषामः तेऽवस्थिताः",
         "source": "besant-1922",
-        "note": "The same words. Besant prints them apart, without the usual sound change"
+        "note": "The same words. Besant prints them apart, without the usual sound change",
+        "readerNote": null
       }
     ],
     "translations": [
@@ -2633,7 +2637,8 @@
         "ours": "परन्तप",
         "theirs": "परन्तपः",
         "source": "besant-1922",
-        "note": "'Scorcher of foes' is spoken to the listener in our text, and describes Arjuna in Besant's"
+        "note": "'Scorcher of foes' is spoken to the listener in our text, and describes Arjuna in Besant's",
+        "readerNote": "In the Sanskrit here, 'scorcher of foes' is what Sanjaya calls the king he is talking to. In Besant's edition it describes Arjuna, so her English does too."
       }
     ],
     "translations": [
@@ -3439,7 +3444,8 @@
         "ours": "नैवं",
         "theirs": "नैनं",
         "source": "besant-1922",
-        "note": "Our text says 'not in this way'. Besant's says 'not him'"
+        "note": "Our text says 'not in this way'. Besant's says 'not him'",
+        "readerNote": null
       }
     ],
     "translations": [
@@ -8652,7 +8658,8 @@
         "ours": "बध्यते",
         "theirs": "बद्ध्यते",
         "source": "besant-1922",
-        "note": "The same word, 'is bound'. Besant doubles a consonant"
+        "note": "The same word, 'is bound'. Besant doubles a consonant",
+        "readerNote": null
       }
     ],
     "translations": [
@@ -9035,7 +9042,8 @@
         "ours": "निबध्यते",
         "theirs": "निबद्ध्यते",
         "source": "besant-1922",
-        "note": "The same word, 'is bound'. Besant doubles a consonant"
+        "note": "The same word, 'is bound'. Besant doubles a consonant",
+        "readerNote": null
       }
     ],
     "translations": [
@@ -12603,7 +12611,8 @@
         "ours": "प्रभवा",
         "theirs": "प्रभावा",
         "source": "besant-1922",
-        "note": "Ours is 'born of'. Besant's Sanskrit has a long ā, but her English also says 'born of'"
+        "note": "Ours is 'born of'. Besant's Sanskrit has a long ā, but her English also says 'born of'",
+        "readerNote": null
       }
     ],
     "translations": [
@@ -12939,7 +12948,8 @@
         "ours": "वर्तमानोऽपि",
         "theirs": "वर्त्तमानोऽपि",
         "source": "besant-1922",
-        "note": "The same word. Besant uses an older spelling"
+        "note": "The same word. Besant uses an older spelling",
+        "readerNote": null
       }
     ],
     "translations": [
@@ -14339,7 +14349,8 @@
         "ours": "बलवतां चाहं",
         "theirs": "बलवतामस्मि",
         "source": "besant-1922",
-        "note": "Ours: 'and I am the strength of the strong', with 'and I'. Besant's Sanskrit has 'I am'"
+        "note": "Ours: 'and I am the strength of the strong', with 'and I'. Besant's Sanskrit has 'I am'",
+        "readerNote": null
       }
     ],
     "translations": [
@@ -17495,7 +17506,8 @@
         "ours": "पूतपापा यज्ञै",
         "theirs": "पूतपापाः यज्ञै",
         "source": "besant-1922",
-        "note": "The same words. Besant leaves out the usual sound change"
+        "note": "The same words. Besant leaves out the usual sound change",
+        "readerNote": null
       }
     ],
     "translations": [
@@ -17549,7 +17561,8 @@
         "ours": "प्रपन्ना गतागतं",
         "theirs": "प्रपन्नाः गतागतं",
         "source": "besant-1922",
-        "note": "The same words. Besant leaves out the usual sound change"
+        "note": "The same words. Besant leaves out the usual sound change",
+        "readerNote": null
       }
     ],
     "translations": [

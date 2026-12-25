@@ -71,3 +71,8 @@ test("a missing word meaning is caught", () => {
   words.chunks.pop();
   assert.equal(checkRecords(copy, chapters, sources).length, 1);
 });
+
+test("only differences in meaning have a note for the reader", () => {
+  const withNote = records.filter((r) => r.textDifferences.some((d) => d.readerNote !== null));
+  assert.deepEqual(withNote.map((r) => r.id), ["1.44", "2.9"]);
+});

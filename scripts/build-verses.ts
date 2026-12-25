@@ -15,7 +15,7 @@ type RawWords = {
   page: number;
   chunks: { text: string; words: Omit<Word, "iast">[] }[];
 };
-type Difference = { verse: string; ours: string; theirs: string; source: string; note: string };
+type Difference = { verse: string; ours: string; theirs: string; source: string; note: string; readerNote: string | null };
 
 const chaptersToBuild = Array.from({ length: 10 }, (_, i) => i + 1);
 
@@ -120,7 +120,7 @@ for (const chapter of chaptersToBuild) {
       speakerBasis: atStart ? "named in the verse" : "carried on",
       sanskrit: { source: "gita-gita", text: sanskrit },
       iast: { source: "iast-rule", text: toIast(sanskrit) },
-      textDifferences: known.map(({ ours, theirs, source, note }) => ({ ours, theirs, source, note })),
+      textDifferences: known.map(({ ours, theirs, source, note, readerNote }) => ({ ours, theirs, source, note, readerNote })),
       translations: [{ source: "besant-1922", covers: [id], text: theirs.english }],
       words: buildWords(id),
       interpretations: {

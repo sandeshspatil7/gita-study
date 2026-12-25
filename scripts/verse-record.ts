@@ -18,7 +18,8 @@ export type VerseRecord = {
   speakerBasis: "named in the verse" | "carried on";
   sanskrit: { source: string; text: string };
   iast: { source: string; text: string };
-  textDifferences: { ours: string; theirs: string; source: string; note: string }[];
+  // readerNote is what the small ⓘ shows. It is null when the reader would see no difference in meaning.
+  textDifferences: { ours: string; theirs: string; source: string; note: string; readerNote: string | null }[];
   translations: { source: string; covers: string[]; text: string }[];
   words: { status: "not started" } | { status: "done"; source: string; page: number; chunks: Chunk[] };
   interpretations: Record<"plain" | "advaita" | "vishishtadvaita" | "dvaita", { status: Status }>;
