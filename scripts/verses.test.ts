@@ -64,6 +64,16 @@ test("IAST stops on a sign in the wrong place", () => {
   assert.throws(() => toIast("निश्िचतं"));
 });
 
+test("all 701 verses are there", () => {
+  assert.equal(records.length, 701);
+});
+
+test("chapter 13 keeps the number from 700-verse editions", () => {
+  assert.equal(records.find((r) => r.id === "13.1")?.alsoNumbered, "unnumbered");
+  assert.equal(records.find((r) => r.id === "13.2")?.alsoNumbered, "13.1");
+  assert.equal(records.find((r) => r.id === "2.47")?.alsoNumbered, null);
+});
+
 test("a missing word meaning is caught", () => {
   const copy = structuredClone(records);
   const words = copy.find((r) => r.id === "2.47")!.words;
@@ -74,5 +84,5 @@ test("a missing word meaning is caught", () => {
 
 test("only differences in meaning have a note for the reader", () => {
   const withNote = records.filter((r) => r.textDifferences.some((d) => d.readerNote !== null));
-  assert.deepEqual(withNote.map((r) => r.id), ["1.44", "2.9"]);
+  assert.deepEqual(withNote.map((r) => r.id), ["1.44", "2.9", "18.68"]);
 });
