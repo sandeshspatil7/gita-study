@@ -1,0 +1,3342 @@
+[
+  {
+    "id": "2.1",
+    "chapter": 2,
+    "verse": 1,
+    "alsoNumbered": null,
+    "speaker": "Sanjaya",
+    "speakerBasis": "named in the verse",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "सञ्जय उवाच\nतं तथा कृपयाऽविष्टमश्रुपूर्णाकुलेक्षणम्।\nविषीदन्तमिदं वाक्यमुवाच मधुसूदनः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "sañjaya uvāca\ntaṃ tathā kṛpayā’viṣṭamaśrupūrṇākulekṣaṇam\nviṣīdantamidaṃ vākyamuvāca madhusūdanaḥ"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.1"
+        ],
+        "text": "To him thus with pity overcome, with smarting brimming eyes, despondent, Madhusûdana spake these words:"
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.2",
+    "chapter": 2,
+    "verse": 2,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "named in the verse",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "श्री भगवानुवाच\nकुतस्त्वा कश्मलमिदं विषमे समुपस्थितम्।\nअनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "śrī bhagavānuvāca\nkutastvā kaśmalamidaṃ viṣame samupasthitam\nanāryajuṣṭamasvargyamakīrtikaramarjuna"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.2"
+        ],
+        "text": "Whence hath this dejection befallen thee in this perilous strait, ignoble, heaven-closing, infamous, O Arjuna?"
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.3",
+    "chapter": 2,
+    "verse": 3,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "क्लैब्यं मा स्म गमः पार्थ नैतत्त्वय्युपपद्यते।\nक्षुद्रं हृदयदौर्बल्यं त्यक्त्वोत्तिष्ठ परन्तप॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "klaibyaṃ mā sma gamaḥ pārtha naitattvayyupapadyate\nkṣudraṃ hṛdayadaurbalyaṃ tyaktvottiṣṭha parantapa"
+    },
+    "textDifferences": [
+      {
+        "ours": "क्लैब्यं",
+        "theirs": "क्लैव्यं",
+        "source": "besant-1922",
+        "note": "The same word, 'impotence', spelled with b or v"
+      }
+    ],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.3"
+        ],
+        "text": "Yield not to impotence, O Partha! it doth not befit thee. Shake off this paltry faint-heartedness! Stand up, Parantapa!"
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.4",
+    "chapter": 2,
+    "verse": 4,
+    "alsoNumbered": null,
+    "speaker": "Arjuna",
+    "speakerBasis": "named in the verse",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "अर्जुन उवाच\nकथं भीष्ममहं संख्ये द्रोणं च मधुसूदन।\nइषुभिः प्रतियोत्स्यामि पूजार्हावरिसूदन॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "arjuna uvāca\nkathaṃ bhīṣmamahaṃ saṃkhye droṇaṃ ca madhusūdana\niṣubhiḥ pratiyotsyāmi pūjārhāvarisūdana"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.4"
+        ],
+        "text": "How, O Madhusûdana, shall I attack Bhîshma and Drona with arrows in battle, they who are worthy of reverence, O slayer of foes?"
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.5",
+    "chapter": 2,
+    "verse": 5,
+    "alsoNumbered": null,
+    "speaker": "Arjuna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "गुरूनहत्वा हि महानुभावान्\nश्रेयो भोक्तुं भैक्ष्यमपीह लोके।\nहत्वार्थकामांस्तु गुरूनिहैव\nभुञ्जीय भोगान् रुधिरप्रदिग्धान्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "gurūnahatvā hi mahānubhāvān\nśreyo bhoktuṃ bhaikṣyamapīha loke\nhatvārthakāmāṃstu gurūnihaiva\nbhuñjīya bhogān rudhirapradigdhān"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.5"
+        ],
+        "text": "Better in this world to eat even the beggar's crust than to slay these most noble Gurus. Slaying these Gurus, our well-wishers, I should taste of blood-besprinkled feasts."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.6",
+    "chapter": 2,
+    "verse": 6,
+    "alsoNumbered": null,
+    "speaker": "Arjuna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "न चैतद्विद्मः कतरन्नो गरीयो\nयद्वा जयेम यदि वा नो जयेयुः।\nयानेव हत्वा न जिजीविषाम\nस्तेऽवस्थिताः प्रमुखे धार्तराष्ट्राः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "na caitadvidmaḥ kataranno garīyo\nyadvā jayema yadi vā no jayeyuḥ\nyāneva hatvā na jijīviṣāma\nste’vasthitāḥ pramukhe dhārtarāṣṭrāḥ"
+    },
+    "textDifferences": [
+      {
+        "ours": "जिजीविषाम स्तेऽवस्थिताः",
+        "theirs": "जिजीविषामः तेऽवस्थिताः",
+        "source": "besant-1922",
+        "note": "The same words. Besant prints them apart, without the usual sound change"
+      }
+    ],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.6"
+        ],
+        "text": "Nor know I which for us be the better, that we conquer them or they conquer us—these, whom having slain we should not care to live, even these arrayed against us, the sons of Dhritarâshtra."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.7",
+    "chapter": 2,
+    "verse": 7,
+    "alsoNumbered": null,
+    "speaker": "Arjuna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "कार्पण्यदोषोपहतस्वभावः\nपृच्छामि त्वां धर्मसंमूढचेताः।\nयच्छ्रेयः स्यान्निश्चितं ब्रूहि तन्मे\nशिष्यस्तेऽहं शाधि मां त्वां प्रपन्नम्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "kārpaṇyadoṣopahatasvabhāvaḥ\npṛcchāmi tvāṃ dharmasaṃmūḍhacetāḥ\nyacchreyaḥ syānniścitaṃ brūhi tanme\nśiṣyaste’haṃ śādhi māṃ tvāṃ prapannam"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.7"
+        ],
+        "text": "My heart is weighed down with the vice of faintness; my mind is confused as to duty. I ask thee which may be the better—that tell me decisively. I am thy disciple, suppliant to Thee; teach me."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.8",
+    "chapter": 2,
+    "verse": 8,
+    "alsoNumbered": null,
+    "speaker": "Arjuna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "न हि प्रपश्यामि ममापनुद्या\nद्यच्छोकमुच्छोषणमिन्द्रियाणाम्।\nअवाप्य भूमावसपत्नमृद्धम्\nराज्यं सुराणामपि चाधिपत्यम्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "na hi prapaśyāmi mamāpanudyā\ndyacchokamucchoṣaṇamindriyāṇām\navāpya bhūmāvasapatnamṛddham\nrājyaṃ surāṇāmapi cādhipatyam"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.8"
+        ],
+        "text": "For I see not that it would drive away this anguish that withers up my senses, if I should attain unrivalled monarchy on earth, or even the sovereignty of the Shining Ones."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.9",
+    "chapter": 2,
+    "verse": 9,
+    "alsoNumbered": null,
+    "speaker": "Sanjaya",
+    "speakerBasis": "named in the verse",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "सञ्जय उवाच\nएवमुक्त्वा हृषीकेशं गुडाकेशः परन्तप।\nन योत्स्य इति गोविन्दमुक्त्वा तूष्णीं बभूव ह॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "sañjaya uvāca\nevamuktvā hṛṣīkeśaṃ guḍākeśaḥ parantapa\nna yotsya iti govindamuktvā tūṣṇīṃ babhūva ha"
+    },
+    "textDifferences": [
+      {
+        "ours": "परन्तप",
+        "theirs": "परन्तपः",
+        "source": "besant-1922",
+        "note": "'Scorcher of foes' is spoken to the listener in our text, and describes Arjuna in Besant's"
+      }
+    ],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.9"
+        ],
+        "text": "Gudâkesha, conqueror of his foes, having thus addressed Hrishîkesha and said to Govinda, \"I will not fight!\", became silent."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.10",
+    "chapter": 2,
+    "verse": 10,
+    "alsoNumbered": null,
+    "speaker": "Sanjaya",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "तमुवाच हृषीकेशः प्रहसन्निव भारत।\nसेनयोरुभयोर्मध्ये विषीदन्तमिदं वचः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "tamuvāca hṛṣīkeśaḥ prahasanniva bhārata\nsenayorubhayormadhye viṣīdantamidaṃ vacaḥ"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.10"
+        ],
+        "text": "Then Hrishîkesha, smiling, as it were, O Bhârata, spake these words to him, despondent, in the midst of the two armies:"
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.11",
+    "chapter": 2,
+    "verse": 11,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "named in the verse",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "श्री भगवानुवाच\nअशोच्यानन्वशोचस्त्वं प्रज्ञावादांश्च भाषसे।\nगतासूनगतासूंश्च नानुशोचन्ति पण्डिताः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "śrī bhagavānuvāca\naśocyānanvaśocastvaṃ prajñāvādāṃśca bhāṣase\ngatāsūnagatāsūṃśca nānuśocanti paṇḍitāḥ"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.11"
+        ],
+        "text": "Thou grievest for those that should not be grieved for, yet speakest words of wisdom. The wise grieve neither for the living nor for the dead."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.12",
+    "chapter": 2,
+    "verse": 12,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "न त्वेवाहं जातु नासं न त्वं नेमे जनाधिपाः।\nन चैव न भविष्यामः सर्वे वयमतः परम्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "na tvevāhaṃ jātu nāsaṃ na tvaṃ neme janādhipāḥ\nna caiva na bhaviṣyāmaḥ sarve vayamataḥ param"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.12"
+        ],
+        "text": "Nor at any time verily was I not, nor thou, nor these princes of men, nor verily shall we ever cease to be, hereafter."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.13",
+    "chapter": 2,
+    "verse": 13,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "देहिनोऽस्मिन्यथा देहे कौमारं यौवनं जरा।\nतथा देहान्तरप्राप्तिर्धीरस्तत्र न मुह्यति॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "dehino’sminyathā dehe kaumāraṃ yauvanaṃ jarā\ntathā dehāntaraprāptirdhīrastatra na muhyati"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.13"
+        ],
+        "text": "As the dweller in the body experienceth in the body childhood, youth, old age, so passeth he on to another body; the steadfast one grieveth not thereat."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.14",
+    "chapter": 2,
+    "verse": 14,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः।\nआगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "mātrāsparśāstu kaunteya śītoṣṇasukhaduḥkhadāḥ\nāgamāpāyino’nityāstāṃstitikṣasva bhārata"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.14"
+        ],
+        "text": "The contacts of matter, O son of Kuntî, giving cold and heat, pleasure and pain, they come and go, impermanent; endure them bravely, O Bhârata."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.15",
+    "chapter": 2,
+    "verse": 15,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "यं हि न व्यथयन्त्येते पुरुषं पुरुषर्षभ।\nसमदुःखसुखं धीरं सोऽमृतत्वाय कल्पते॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "yaṃ hi na vyathayantyete puruṣaṃ puruṣarṣabha\nsamaduḥkhasukhaṃ dhīraṃ so’mṛtatvāya kalpate"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.15"
+        ],
+        "text": "The man whom these torment not, O chief of men, balanced in pain and pleasure, steadfast, he is fitted for immortality."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.16",
+    "chapter": 2,
+    "verse": 16,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "नासतो विद्यते भावो नाभावो विद्यते सतः।\nउभयोरपि दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "nāsato vidyate bhāvo nābhāvo vidyate sataḥ\nubhayorapi dṛṣṭo’ntastvanayostattvadarśibhiḥ"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.16"
+        ],
+        "text": "The unreal hath no being; the real never ceaseth to be; the truth about both hath been perceived by the seers of the essence of things."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.17",
+    "chapter": 2,
+    "verse": 17,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "अविनाशि तु तद्विद्धि येन सर्वमिदं ततम्।\nविनाशमव्ययस्यास्य न कश्चित् कर्तुमर्हति॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "avināśi tu tadviddhi yena sarvamidaṃ tatam\nvināśamavyayasyāsya na kaścit kartumarhati"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.17"
+        ],
+        "text": "Know That to be indestructible by whom all this is pervaded. Nor can any work the destruction of that imperishable One."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.18",
+    "chapter": 2,
+    "verse": 18,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "अन्तवन्त इमे देहा नित्यस्योक्ताः शरीरिणः।\nअनाशिनोऽप्रमेयस्य तस्माद्युध्यस्व भारत॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "antavanta ime dehā nityasyoktāḥ śarīriṇaḥ\nanāśino’prameyasya tasmādyudhyasva bhārata"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.18"
+        ],
+        "text": "These bodies of the embodied One, who is eternal, indestructible and immeasurable, are known as finite. Therefore fight, O Bhârata."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.19",
+    "chapter": 2,
+    "verse": 19,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "य एनं वेत्ति हन्तारं यश्चैनं मन्यते हतम्।\nउभौ तौ न विजानीतो नायं हन्ति न हन्यते॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "ya enaṃ vetti hantāraṃ yaścainaṃ manyate hatam\nubhau tau na vijānīto nāyaṃ hanti na hanyate"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.19"
+        ],
+        "text": "He who regardeth this as a slayer, and he who thinketh he is slain, both of them are ignorant. He slayeth not, nor is he slain."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.20",
+    "chapter": 2,
+    "verse": 20,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "न जायते म्रियते वा कदाचि\nन्नायं भूत्वा भविता वा न भूयः।\nअजो नित्यः शाश्वतोऽयं पुराणो\nन हन्यते हन्यमाने शरीरे॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "na jāyate mriyate vā kadāci\nnnāyaṃ bhūtvā bhavitā vā na bhūyaḥ\najo nityaḥ śāśvato’yaṃ purāṇo\nna hanyate hanyamāne śarīre"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.20"
+        ],
+        "text": "He is not born, nor doth he die; nor having been, ceaseth he any more to be; unborn, perpetual, eternal and ancient, he is not slain when the body is slaughtered."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.21",
+    "chapter": 2,
+    "verse": 21,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "वेदाविनाशिनं नित्यं य एनमजमव्ययम्।\nकथं स पुरुषः पार्थ कं घातयति हन्ति कम्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "vedāvināśinaṃ nityaṃ ya enamajamavyayam\nkathaṃ sa puruṣaḥ pārtha kaṃ ghātayati hanti kam"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.21"
+        ],
+        "text": "Who knoweth him indestructible, perpetual, unborn, undiminishing, how can that man slay, O Pârtha, or cause to be slain?"
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.22",
+    "chapter": 2,
+    "verse": 22,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "वासांसि जीर्णानि यथा विहाय\nनवानि गृह्णाति नरोऽपराणि।\nतथा शरीराणि विहाय जीर्णा\nन्यन्यानि संयाति नवानि देही॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "vāsāṃsi jīrṇāni yathā vihāya\nnavāni gṛhṇāti naro’parāṇi\ntathā śarīrāṇi vihāya jīrṇā\nnyanyāni saṃyāti navāni dehī"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.22"
+        ],
+        "text": "As a man, casting off worn-out garments, taketh new ones, so the dweller in the body, casting off worn-out bodies, entereth into others that are new."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.23",
+    "chapter": 2,
+    "verse": 23,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "नैनं छिन्दन्ति शस्त्राणि नैनं दहति पावकः।\nन चैनं क्लेदयन्त्यापो न शोषयति मारुतः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "nainaṃ chindanti śastrāṇi nainaṃ dahati pāvakaḥ\nna cainaṃ kledayantyāpo na śoṣayati mārutaḥ"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.23"
+        ],
+        "text": "Weapons cleave him not, nor fire burneth him, nor waters wet him, nor wind drieth him away."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.24",
+    "chapter": 2,
+    "verse": 24,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य एव च।\nनित्यः सर्वगतः स्थाणुरचलोऽयं सनातनः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "acchedyo’yamadāhyo’yamakledyo’śoṣya eva ca\nnityaḥ sarvagataḥ sthāṇuracalo’yaṃ sanātanaḥ"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.24"
+        ],
+        "text": "Uncleavable he, incombustible he, and indeed neither to be wetted nor dried away; perpetual, all-pervasive, stable, immovable, ancient."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.25",
+    "chapter": 2,
+    "verse": 25,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते।\nतस्मादेवं विदित्वैनं नानुशोचितुमर्हसि॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "avyakto’yamacintyo’yamavikāryo’yamucyate\ntasmādevaṃ viditvainaṃ nānuśocitumarhasi"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.25"
+        ],
+        "text": "Unmanifest, unthinkable, immutable, he is called; therefore knowing him as such, thou shouldst not grieve."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.26",
+    "chapter": 2,
+    "verse": 26,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "अथ चैनं नित्यजातं नित्यं वा मन्यसे मृतम्।\nतथापि त्वं महाबाहो नैवं शोचितुमर्हसि॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "atha cainaṃ nityajātaṃ nityaṃ vā manyase mṛtam\ntathāpi tvaṃ mahābāho naivaṃ śocitumarhasi"
+    },
+    "textDifferences": [
+      {
+        "ours": "नैवं",
+        "theirs": "नैनं",
+        "source": "besant-1922",
+        "note": "Our text says 'not in this way'. Besant's says 'not him'"
+      }
+    ],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.26"
+        ],
+        "text": "Or if thou thinkest of him as being constantly born and constantly dying, even then, O mighty-armed, thou shouldst not grieve."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.27",
+    "chapter": 2,
+    "verse": 27,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "जातस्य हि ध्रुवो मृत्युर्ध्रुवं जन्म मृतस्य च।\nतस्मादपरिहार्येऽर्थे न त्वं शोचितुमर्हसि॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "jātasya hi dhruvo mṛtyurdhruvaṃ janma mṛtasya ca\ntasmādaparihārye’rthe na tvaṃ śocitumarhasi"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.27"
+        ],
+        "text": "For certain is death for the born, and certain is birth for the dead; therefore over the inevitable thou shouldst not grieve."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.28",
+    "chapter": 2,
+    "verse": 28,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "अव्यक्तादीनि भूतानि व्यक्तमध्यानि भारत।\nअव्यक्तनिधनान्येव तत्र का परिदेवना॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "avyaktādīni bhūtāni vyaktamadhyāni bhārata\navyaktanidhanānyeva tatra kā paridevanā"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.28"
+        ],
+        "text": "Beings are unmanifest in their origin, manifest in their midmost state, O Bhârata, unmanifest likewise are they in dissolution. What room then for lamentation?"
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.29",
+    "chapter": 2,
+    "verse": 29,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "आश्चर्यवत्पश्यति कश्चिदेन\nमाश्चर्यवद्वदति तथैव चान्यः।\nआश्चर्यवच्चैनमन्यः शृणोति\nश्रुत्वाप्येनं वेद न चैव कश्चित्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "āścaryavatpaśyati kaścidena\nmāścaryavadvadati tathaiva cānyaḥ\nāścaryavaccainamanyaḥ śṛṇoti\nśrutvāpyenaṃ veda na caiva kaścit"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.29"
+        ],
+        "text": "As marvellous one regardeth him; as marvellous another speaketh thereof; as marvellous another heareth thereof; yet having heard none indeed understandeth."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.30",
+    "chapter": 2,
+    "verse": 30,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "देही नित्यमवध्योऽयं देहे सर्वस्य भारत।\nतस्मात्सर्वाणि भूतानि न त्वं शोचितुमर्हसि॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "dehī nityamavadhyo’yaṃ dehe sarvasya bhārata\ntasmātsarvāṇi bhūtāni na tvaṃ śocitumarhasi"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.30"
+        ],
+        "text": "This dweller in the body of everyone is ever invulnerable, O Bhârata; therefore thou shouldst not grieve for any creature."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.31",
+    "chapter": 2,
+    "verse": 31,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "स्वधर्ममपि चावेक्ष्य न विकम्पितुमर्हसि।\nधर्म्याद्धि युद्धाच्छ्रेयोऽन्यत्क्षत्रियस्य न विद्यते॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "svadharmamapi cāvekṣya na vikampitumarhasi\ndharmyāddhi yuddhācchreyo’nyatkṣatriyasya na vidyate"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.31"
+        ],
+        "text": "Further, looking to thine own duty thou shouldst not tremble; for there is nothing more welcome to a Kshattriya than righteous war."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.32",
+    "chapter": 2,
+    "verse": 32,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "यदृच्छया चोपपन्नं स्वर्गद्वारमपावृतम्।\nसुखिनः क्षत्रियाः पार्थ लभन्ते युद्धमीदृशम्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "yadṛcchayā copapannaṃ svargadvāramapāvṛtam\nsukhinaḥ kṣatriyāḥ pārtha labhante yuddhamīdṛśam"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.32"
+        ],
+        "text": "Happy the Kshattriyas, O Pârtha, who obtain such a fight, offered unsought as an open door to heaven."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.33",
+    "chapter": 2,
+    "verse": 33,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "अथ चेत्त्वमिमं धर्म्यं संग्रामं न करिष्यसि।\nततः स्वधर्मं कीर्तिं च हित्वा पापमवाप्स्यसि॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "atha cettvamimaṃ dharmyaṃ saṃgrāmaṃ na kariṣyasi\ntataḥ svadharmaṃ kīrtiṃ ca hitvā pāpamavāpsyasi"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.33"
+        ],
+        "text": "But if thou wilt not carry on this righteous warfare, then casting away thine own duty and thine honour, thou wilt incur sin."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.34",
+    "chapter": 2,
+    "verse": 34,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "अकीर्तिं चापि भूतानि कथयिष्यन्ति तेऽव्ययाम्।\nसंभावितस्य चाकीर्तिर्मरणादतिरिच्यते॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "akīrtiṃ cāpi bhūtāni kathayiṣyanti te’vyayām\nsaṃbhāvitasya cākīrtirmaraṇādatiricyate"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.34"
+        ],
+        "text": "Men will recount thy perpetual dishonour, and, to one highly esteemed, dishonour exceedeth death."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.35",
+    "chapter": 2,
+    "verse": 35,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "भयाद्रणादुपरतं मंस्यन्ते त्वां महारथाः।\nयेषां च त्वं बहुमतो भूत्वा यास्यसि लाघवम्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "bhayādraṇāduparataṃ maṃsyante tvāṃ mahārathāḥ\nyeṣāṃ ca tvaṃ bahumato bhūtvā yāsyasi lāghavam"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.35"
+        ],
+        "text": "The great car-warriors will think thee fled from the battle from fear, and thou, that wast highly thought of by them, wilt be lightly held."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.36",
+    "chapter": 2,
+    "verse": 36,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "अवाच्यवादांश्च बहून् वदिष्यन्ति तवाहिताः।\nनिन्दन्तस्तव सामर्थ्यं ततो दुःखतरं नु किम्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "avācyavādāṃśca bahūn vadiṣyanti tavāhitāḥ\nnindantastava sāmarthyaṃ tato duḥkhataraṃ nu kim"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.36"
+        ],
+        "text": "Many unseemly words will be spoken by thine enemies, slandering thy strength; what more painful than that?"
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.37",
+    "chapter": 2,
+    "verse": 37,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "हतो वा प्राप्स्यसि स्वर्गं जित्वा वा भोक्ष्यसे महीम्।\nतस्मादुत्तिष्ठ कौन्तेय युद्धाय कृतनिश्चयः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "hato vā prāpsyasi svargaṃ jitvā vā bhokṣyase mahīm\ntasmāduttiṣṭha kaunteya yuddhāya kṛtaniścayaḥ"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.37"
+        ],
+        "text": "Slain, thou wilt obtain heaven; victorious, thou wilt enjoy the earth; therefore stand up, O son of Kuntî, resolute to fight."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.38",
+    "chapter": 2,
+    "verse": 38,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "सुखदुःखे समे कृत्वा लाभालाभौ जयाजयौ।\nततो युद्धाय युज्यस्व नैवं पापमवाप्स्यसि॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "sukhaduḥkhe same kṛtvā lābhālābhau jayājayau\ntato yuddhāya yujyasva naivaṃ pāpamavāpsyasi"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.38"
+        ],
+        "text": "Taking as equal pleasure and pain, gain and loss, victory and defeat, gird thee for the battle; thus thou shalt not incur sin."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.39",
+    "chapter": 2,
+    "verse": 39,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "एषा तेऽभिहिता सांख्ये बुद्धिर्योगे त्विमां शृणु।\nबुद्ध्या युक्तो यया पार्थ कर्मबन्धं प्रहास्यसि॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "eṣā te’bhihitā sāṃkhye buddhiryoge tvimāṃ śṛṇu\nbuddhyā yukto yayā pārtha karmabandhaṃ prahāsyasi"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.39"
+        ],
+        "text": "This teaching set forth to thee is in accordance with the Sâñkhya; hear it now according to the Yoga, imbued with which teaching, O Pârtha, thou shalt cast away the bonds of action."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.40",
+    "chapter": 2,
+    "verse": 40,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "नेहाभिक्रमनाशोऽस्ति प्रत्यवायो न विद्यते।\nस्वल्पमप्यस्य धर्मस्य त्रायते महतो भयात्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "nehābhikramanāśo’sti pratyavāyo na vidyate\nsvalpamapyasya dharmasya trāyate mahato bhayāt"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.40"
+        ],
+        "text": "In this there is no loss of effort, nor is there transgression. Even a little of this knowledge protects from great fear."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.41",
+    "chapter": 2,
+    "verse": 41,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "व्यवसायात्मिका बुद्धिरेकेह कुरुनन्दन।\nबहुशाखा ह्यनन्ताश्च बुद्धयोऽव्यवसायिनाम्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "vyavasāyātmikā buddhirekeha kurunandana\nbahuśākhā hyanantāśca buddhayo’vyavasāyinām"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.41"
+        ],
+        "text": "The determinate Reason is but one-pointed, O joy of the Kurus; many-branched and endless are the thoughts of the irresolute."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.42",
+    "chapter": 2,
+    "verse": 42,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "यामिमां पुष्पितां वाचं प्रवदन्त्यविपश्चितः।\nवेदवादरताः पार्थ नान्यदस्तीति वादिनः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "yāmimāṃ puṣpitāṃ vācaṃ pravadantyavipaścitaḥ\nvedavādaratāḥ pārtha nānyadastīti vādinaḥ"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.42"
+        ],
+        "text": "Flowery speech is uttered by the foolish, rejoicing in the letter of the Vedas, O Pârtha, saying: \"There is naught but this\";"
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.43",
+    "chapter": 2,
+    "verse": 43,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "कामात्मानः स्वर्गपरा जन्मकर्मफलप्रदाम्।\nक्रियाविशेषबहुलां भोगैश्वर्यगतिं प्रति॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "kāmātmānaḥ svargaparā janmakarmaphalapradām\nkriyāviśeṣabahulāṃ bhogaiśvaryagatiṃ prati"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.43"
+        ],
+        "text": "With desire for self, with heaven for goal, they offer birth as the fruit of action, and prescribe many and various ceremonies for the attainment of pleasure and lordship."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.44",
+    "chapter": 2,
+    "verse": 44,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "भोगैश्वर्यप्रसक्तानां तयापहृतचेतसाम्।\nव्यवसायात्मिका बुद्धिः समाधौ न विधीयते॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "bhogaiśvaryaprasaktānāṃ tayāpahṛtacetasām\nvyavasāyātmikā buddhiḥ samādhau na vidhīyate"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.44"
+        ],
+        "text": "For them who cling to pleasure and lordship, whose minds are captivated by such teaching, is not designed this determinate Reason, on contemplation steadily bent."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.45",
+    "chapter": 2,
+    "verse": 45,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "त्रैगुण्यविषया वेदा निस्त्रैगुण्यो भवार्जुन।\nनिर्द्वन्द्वो नित्यसत्त्वस्थो निर्योगक्षेम आत्मवान्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "traiguṇyaviṣayā vedā nistraiguṇyo bhavārjuna\nnirdvandvo nityasattvastho niryogakṣema ātmavān"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.45"
+        ],
+        "text": "The Vedas deal with the three attributes; be thou above these three attributes, O Arjuna; beyond the pairs of opposites, ever steadfast in purity, careless of possessions, full of the Self."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.46",
+    "chapter": 2,
+    "verse": 46,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "यावानर्थ उदपाने सर्वतः संप्लुतोदके।\nतावान्सर्वेषु वेदेषु ब्राह्मणस्य विजानतः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "yāvānartha udapāne sarvataḥ saṃplutodake\ntāvānsarveṣu vedeṣu brāhmaṇasya vijānataḥ"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.46"
+        ],
+        "text": "All the Vedas are as useful to an enlightened Brâhmana as is a tank in a place covered all over with water."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.47",
+    "chapter": 2,
+    "verse": 47,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "karmaṇyevādhikāraste mā phaleṣu kadācana\nmā karmaphalaheturbhūrmā te saṅgo’stvakarmaṇi"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.47"
+        ],
+        "text": "Thy business is with the action only, never with its fruits; so let not the fruit of action be thy motive, nor be thou to inaction attached."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.48",
+    "chapter": 2,
+    "verse": 48,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।\nसिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "yogasthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya\nsiddhyasiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.48"
+        ],
+        "text": "Perform action, O Dhananjaya, dwelling in union with the divine, renouncing attachments and balanced evenly in success and failure: equilibrium is called yoga."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.49",
+    "chapter": 2,
+    "verse": 49,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "दूरेण ह्यवरं कर्म बुद्धियोगाद्धनञ्जय।\nबुद्धौ शरणमन्विच्छ कृपणाः फलहेतवः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "dūreṇa hyavaraṃ karma buddhiyogāddhanañjaya\nbuddhau śaraṇamanviccha kṛpaṇāḥ phalahetavaḥ"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.49"
+        ],
+        "text": "Far lower than the Yoga of Discrimination is action, O Dhananjaya. Take thou refuge in the Pure Reason; pitiable are they who work for fruit."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.50",
+    "chapter": 2,
+    "verse": 50,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "बुद्धियुक्तो जहातीह उभे सुकृतदुष्कृते।\nतस्माद्योगाय युज्यस्व योगः कर्मसु कौशलम्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "buddhiyukto jahātīha ubhe sukṛtaduṣkṛte\ntasmādyogāya yujyasva yogaḥ karmasu kauśalam"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.50"
+        ],
+        "text": "United to the Pure Reason one abandoneth here both good and evil deeds; therefore cleave thou to yoga; yoga is skill in action."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.51",
+    "chapter": 2,
+    "verse": 51,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "कर्मजं बुद्धियुक्ता हि फलं त्यक्त्वा मनीषिणः।\nजन्मबन्धविनिर्मुक्ताः पदं गच्छन्त्यनामयम्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "karmajaṃ buddhiyuktā hi phalaṃ tyaktvā manīṣiṇaḥ\njanmabandhavinirmuktāḥ padaṃ gacchantyanāmayam"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.51"
+        ],
+        "text": "The Sages, united to the Pure Reason, renounce the fruit which action yieldeth, and, liberated from the bonds of birth, they go to the blissful seat."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.52",
+    "chapter": 2,
+    "verse": 52,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "यदा ते मोहकलिलं बुद्धिर्व्यतितरिष्यति।\nतदा गन्तासि निर्वेदं श्रोतव्यस्य श्रुतस्य च॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "yadā te mohakalilaṃ buddhirvyatitariṣyati\ntadā gantāsi nirvedaṃ śrotavyasya śrutasya ca"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.52"
+        ],
+        "text": "When thy mind shall escape from this tangle of delusion, then thou shalt rise to indifference as to what has been heard and shall be heard."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.53",
+    "chapter": 2,
+    "verse": 53,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "श्रुतिविप्रतिपन्ना ते यदा स्थास्यति निश्चला।\nसमाधावचला बुद्धिस्तदा योगमवाप्स्यसि॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "śrutivipratipannā te yadā sthāsyati niścalā\nsamādhāvacalā buddhistadā yogamavāpsyasi"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.53"
+        ],
+        "text": "When thy mind, bewildered by the Scriptures, shall stand immovable, fixed in contemplation, then shalt thou attain unto yoga."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.54",
+    "chapter": 2,
+    "verse": 54,
+    "alsoNumbered": null,
+    "speaker": "Arjuna",
+    "speakerBasis": "named in the verse",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "अर्जुन उवाच\nस्थितप्रज्ञस्य का भाषा समाधिस्थस्य केशव।\nस्थितधीः किं प्रभाषेत किमासीत व्रजेत किम्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "arjuna uvāca\nsthitaprajñasya kā bhāṣā samādhisthasya keśava\nsthitadhīḥ kiṃ prabhāṣeta kimāsīta vrajeta kim"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.54"
+        ],
+        "text": "What the mark, of him who is stable of mind, steadfast in contemplation, O Keshava? How doth the stable-minded talk, how doth he sit, how walk?"
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.55",
+    "chapter": 2,
+    "verse": 55,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "named in the verse",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "श्री भगवानुवाच\nप्रजहाति यदा कामान् सर्वान् पार्थ मनोगतान्।\nआत्मन्येवात्मना तुष्टः स्थितप्रज्ञस्तदोच्यते॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "śrī bhagavānuvāca\nprajahāti yadā kāmān sarvān pārtha manogatān\nātmanyevātmanā tuṣṭaḥ sthitaprajñastadocyate"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.55"
+        ],
+        "text": "When a man abandoneth, O Pârtha, all the desires of the heart, and is satisfied in the Self by the Self, then is he called stable in mind."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.56",
+    "chapter": 2,
+    "verse": 56,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "दुःखेष्वनुद्विग्नमनाः सुखेषु विगतस्पृहः।\nवीतरागभयक्रोधः स्थितधीर्मुनिरुच्यते॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "duḥkheṣvanudvignamanāḥ sukheṣu vigataspṛhaḥ\nvītarāgabhayakrodhaḥ sthitadhīrmunirucyate"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.56"
+        ],
+        "text": "He whose mind is free from anxiety amid pains, indifferent amid pleasures, loosed from passion, fear and anger, is called a sage of stable mind."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.57",
+    "chapter": 2,
+    "verse": 57,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "यः सर्वत्रानभिस्नेहस्तत्तत्प्राप्य शुभाशुभम्।\nनाभिनन्दति न द्वेष्टि तस्य प्रज्ञा प्रतिष्ठिता॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "yaḥ sarvatrānabhisnehastattatprāpya śubhāśubham\nnābhinandati na dveṣṭi tasya prajñā pratiṣṭhitā"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.57"
+        ],
+        "text": "He who on every side is without attachments, whatever hap of fair and foul, who neither likes nor dislikes, of such a one the understanding is well poised."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.58",
+    "chapter": 2,
+    "verse": 58,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "यदा संहरते चायं कूर्मोऽङ्गानीव सर्वशः।\nइन्द्रियाणीन्द्रियार्थेभ्यस्तस्य प्रज्ञा प्रतिष्ठिता॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "yadā saṃharate cāyaṃ kūrmo’ṅgānīva sarvaśaḥ\nindriyāṇīndriyārthebhyastasya prajñā pratiṣṭhitā"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.58"
+        ],
+        "text": "When, again, as a tortoise draws in on all sides its limbs, he withdraws his senses from the objects of sense, then is his understanding well poised."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.59",
+    "chapter": 2,
+    "verse": 59,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "विषया विनिवर्तन्ते निराहारस्य देहिनः।\nरसवर्जं रसोऽप्यस्य परं दृष्ट्वा निवर्तते॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "viṣayā vinivartante nirāhārasya dehinaḥ\nrasavarjaṃ raso’pyasya paraṃ dṛṣṭvā nivartate"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.59"
+        ],
+        "text": "The objects of sense, but not the relish for them, turn away from an abstemious dweller in the body; and even relish turneth away from him after the Supreme is seen."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.60",
+    "chapter": 2,
+    "verse": 60,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "यततो ह्यपि कौन्तेय पुरुषस्य विपश्चितः।\nइन्द्रियाणि प्रमाथीनि हरन्ति प्रसभं मनः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "yatato hyapi kaunteya puruṣasya vipaścitaḥ\nindriyāṇi pramāthīni haranti prasabhaṃ manaḥ"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.60"
+        ],
+        "text": "O son of Kuntî, the excited senses of even a wise man, though he be striving, impetuously carry away his mind."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.61",
+    "chapter": 2,
+    "verse": 61,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "तानि सर्वाणि संयम्य युक्त आसीत मत्परः।\nवशे हि यस्येन्द्रियाणि तस्य प्रज्ञा प्रतिष्ठिता॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "tāni sarvāṇi saṃyamya yukta āsīta matparaḥ\nvaśe hi yasyendriyāṇi tasya prajñā pratiṣṭhitā"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.61"
+        ],
+        "text": "Having restrained them all, he should sit harmonised, I his supreme goal; for, whose senses are mastered, of him the understanding is well poised."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.62",
+    "chapter": 2,
+    "verse": 62,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "ध्यायतो विषयान्पुंसः सङ्गस्तेषूपजायते।\nसङ्गात् संजायते कामः कामात्क्रोधोऽभिजायते॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "dhyāyato viṣayānpuṃsaḥ saṅgasteṣūpajāyate\nsaṅgāt saṃjāyate kāmaḥ kāmātkrodho’bhijāyate"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.62"
+        ],
+        "text": "Man, musing on the objects of sense, conceiveth an attachment to these; from attachment ariseth desire; from desire anger cometh forth;"
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.63",
+    "chapter": 2,
+    "verse": 63,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "क्रोधाद्भवति संमोहः संमोहात्स्मृतिविभ्रमः।\nस्मृतिभ्रंशाद् बुद्धिनाशो बुद्धिनाशात्प्रणश्यति॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "krodhādbhavati saṃmohaḥ saṃmohātsmṛtivibhramaḥ\nsmṛtibhraṃśād buddhināśo buddhināśātpraṇaśyati"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.63"
+        ],
+        "text": "From anger proceedeth delusion; from delusion confused memory; from confused memory the destruction of Reason; from destruction of Reason he perishes."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.64",
+    "chapter": 2,
+    "verse": 64,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "रागद्वेषवियुक्तैस्तु विषयानिन्द्रियैश्चरन्।\nआत्मवश्यैर्विधेयात्मा प्रसादमधिगच्छति॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "rāgadveṣaviyuktaistu viṣayānindriyaiścaran\nātmavaśyairvidheyātmā prasādamadhigacchati"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.64"
+        ],
+        "text": "But the disciplined self, moving among sense-objects with senses free from attraction and repulsion, mastered by the Self, goeth to peace."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.65",
+    "chapter": 2,
+    "verse": 65,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "प्रसादे सर्वदुःखानां हानिरस्योपजायते।\nप्रसन्नचेतसो ह्याशु बुद्धिः पर्यवतिष्ठते॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "prasāde sarvaduḥkhānāṃ hānirasyopajāyate\nprasannacetaso hyāśu buddhiḥ paryavatiṣṭhate"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.65"
+        ],
+        "text": "In that Peace the extinction of all pains ariseth for him, for of him whose heart is peaceful the Reason soon attaineth equilibrium."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.66",
+    "chapter": 2,
+    "verse": 66,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "नास्ति बुद्धिरयुक्तस्य न चायुक्तस्य भावना।\nन चाभावयतः शान्तिरशान्तस्य कुतः सुखम्॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "nāsti buddhirayuktasya na cāyuktasya bhāvanā\nna cābhāvayataḥ śāntiraśāntasya kutaḥ sukham"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.66"
+        ],
+        "text": "There is no Pure Reason for the non-harmonised, nor for the non-harmonised is there concentration; for him without concentration there is no peace, and for the unpeaceful how can there be happiness?"
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.67",
+    "chapter": 2,
+    "verse": 67,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "इन्द्रियाणां हि चरतां यन्मनोऽनुविधीयते।\nतदस्य हरति प्रज्ञां वायुर्नावमिवाम्भसि॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "indriyāṇāṃ hi caratāṃ yanmano’nuvidhīyate\ntadasya harati prajñāṃ vāyurnāvamivāmbhasi"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.67"
+        ],
+        "text": "Such of the roving senses as the mind yieldeth to, that hurries away the understanding, just as the gale hurries away a ship upon the waters."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.68",
+    "chapter": 2,
+    "verse": 68,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "तस्माद्यस्य महाबाहो निगृहीतानि सर्वशः।\nइन्द्रियाणीन्द्रियार्थेभ्यस्तस्य प्रज्ञा प्रतिष्ठिता॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "tasmādyasya mahābāho nigṛhītāni sarvaśaḥ\nindriyāṇīndriyārthebhyastasya prajñā pratiṣṭhitā"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.68"
+        ],
+        "text": "Therefore, O mighty-armed, whose senses are all completely restrained from the objects of sense, of him the understanding is well poised."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.69",
+    "chapter": 2,
+    "verse": 69,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "या निशा सर्वभूतानां तस्यां जागर्ति संयमी।\nयस्यां जाग्रति भूतानि सा निशा पश्यतो मुनेः॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "yā niśā sarvabhūtānāṃ tasyāṃ jāgarti saṃyamī\nyasyāṃ jāgrati bhūtāni sā niśā paśyato muneḥ"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.69"
+        ],
+        "text": "That which is the night of all beings, for the disciplined man is the time of waking; when other beings are waking, then is it night for the sage who seeth."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.70",
+    "chapter": 2,
+    "verse": 70,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "आपूर्यमाणमचलप्रतिष्ठं\nसमुद्रमापः प्रविशन्ति यद्वत्।\nतद्वत्कामा यं प्रविशन्ति सर्वे\nस शान्तिमाप्नोति न कामकामी॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "āpūryamāṇamacalapratiṣṭhaṃ\nsamudramāpaḥ praviśanti yadvat\ntadvatkāmā yaṃ praviśanti sarve\nsa śāntimāpnoti na kāmakāmī"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.70"
+        ],
+        "text": "He attaineth Peace, into whom all desires flow as rivers flow into the ocean, which is filled with water, but remaineth unmoved—not he who desireth desires."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.71",
+    "chapter": 2,
+    "verse": 71,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "विहाय कामान्यः सर्वान्पुमांश्चरति निःस्पृहः।\nनिर्ममो निरहंकारः स शांतिमधिगच्छति॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "vihāya kāmānyaḥ sarvānpumāṃścarati niḥspṛhaḥ\nnirmamo nirahaṃkāraḥ sa śāṃtimadhigacchati"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.71"
+        ],
+        "text": "Whoso forsaketh all desires and goeth onwards free from yearnings, selfless and without egoism—he goeth to Peace."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  },
+  {
+    "id": "2.72",
+    "chapter": 2,
+    "verse": 72,
+    "alsoNumbered": null,
+    "speaker": "Krishna",
+    "speakerBasis": "carried on",
+    "sanskrit": {
+      "source": "gita-gita",
+      "text": "एषा ब्राह्मी स्थितिः पार्थ नैनां प्राप्य विमुह्यति।\nस्थित्वाऽस्यामन्तकालेऽपि ब्रह्मनिर्वाणमृच्छति॥"
+    },
+    "iast": {
+      "source": "iast-rule",
+      "text": "eṣā brāhmī sthitiḥ pārtha naināṃ prāpya vimuhyati\nsthitvā’syāmantakāle’pi brahmanirvāṇamṛcchati"
+    },
+    "textDifferences": [],
+    "translations": [
+      {
+        "source": "besant-1922",
+        "covers": [
+          "2.72"
+        ],
+        "text": "This is the Eternal state, O son of Prithâ. Having attained thereto, none is bewildered. Who, even at the death-hour, is established therein, he goeth to the Nirvâna of the Eternal."
+      }
+    ],
+    "words": {
+      "status": "not started"
+    },
+    "interpretations": {
+      "plain": {
+        "status": "not started"
+      },
+      "advaita": {
+        "status": "not started"
+      },
+      "vishishtadvaita": {
+        "status": "not started"
+      },
+      "dvaita": {
+        "status": "not started"
+      }
+    },
+    "audio": {
+      "status": "not started"
+    }
+  }
+]

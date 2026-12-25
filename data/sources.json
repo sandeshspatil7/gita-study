@@ -1,0 +1,23 @@
+{
+  "gita-gita": {
+    "title": "gita/gita, data/verse.json",
+    "link": "https://github.com/gita/gita/blob/c6fce39595445768876ddbb8d1268a9c935e1d2b/data/verse.json",
+    "usedFor": "Sanskrit",
+    "licence": "The verses are ancient and free to use",
+    "canPublish": true
+  },
+  "iast-rule": {
+    "title": "Made from the Sanskrit by scripts/iast.ts",
+    "link": "https://en.wikipedia.org/wiki/International_Alphabet_of_Sanskrit_Transliteration",
+    "usedFor": "IAST",
+    "licence": "Our own output",
+    "canPublish": true
+  },
+  "besant-1922": {
+    "title": "The Bhagavad-Gita, translated by Annie Besant, 4th edition, 1922, on Wikisource",
+    "link": "https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)",
+    "usedFor": "English translation, and a second copy of the Sanskrit to compare with",
+    "licence": "Public domain in India and the US (Besant died in 1933)",
+    "canPublish": true
+  }
+}
