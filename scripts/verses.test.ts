@@ -34,6 +34,12 @@ test("the script's output matches the sample verses", () => {
   }
 });
 
+test("a verse can change speaker partway", () => {
+  const record = records.find((r) => r.id === "1.21");
+  assert.equal(record?.speaker, "Sanjaya");
+  assert.equal(record?.speakerChangesTo, "Arjuna");
+});
+
 test("a missing verse is caught", () => {
   assert.equal(checkRecords(records.slice(1), chapters, sources).length, 1);
 });

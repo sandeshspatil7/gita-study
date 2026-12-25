@@ -41,12 +41,14 @@ export function checkRecords(records: VerseRecord[], chapters: number[], sources
   return problems;
 }
 
-// Editions spell the same sound in different ways (सं or सङ्). Ignore those,
+// Editions spell the same sound in different ways (सं or सङ्, चलं or चलम्). Ignore those,
 // along with spaces and punctuation, and compare what is left.
 function soundsOnly(text: string): string {
   return text
-    .replace(/[^\u0900-\u097f]|[।॥ऽ]/g, "")
-    .replace(/[ङञणनम]्(?=[क-ह])/g, "ं");
+    .replace(/[^\u0900-\u097f]|[।॥]/g, "")
+    .replace(/(?<![ेो])ऽ/g, "") // after े or ो this mark hides a dropped "a", so keep it there
+    .replace(/[ङञणनम]्(?=[क-ह])/g, "ं")
+    .replace(/म्(?![क-ह])/g, "ं");
 }
 
 export function sameSanskrit(
