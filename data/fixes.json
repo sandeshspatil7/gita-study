@@ -1,0 +1,9 @@
+[
+  { "verse": "2.6", "source": "besant-1922", "from": "जिजीविषाम:", "to": "जिजीविषामः", "reason": "Wikisource typed an English colon where the Sanskrit sign ः belongs" },
+  { "verse": "2.7", "source": "gita-gita", "from": "स्यान्निश्िचतं", "to": "स्यान्निश्चितं", "reason": "Two characters were typed in the wrong order, so the word displays broken" },
+  { "verse": "2.29", "source": "gita-gita", "from": "श्रृणोति", "to": "शृणोति", "reason": "Extra र in the word for 'hears'. Besant prints शृणोति" },
+  { "verse": "2.31", "source": "gita-gita", "from": "युद्धाछ्रेयो", "to": "युद्धाच्छ्रेयो", "reason": "Missing च् where the two words join. Besant prints युद्धाच्छ्रेयो" },
+  { "verse": "2.33", "source": "gita-gita", "from": "चैत्त्वमिमं", "to": "चेत्त्वमिमं", "reason": "The word is चेत्, 'if'. Besant prints चेत्त्वमिमं" },
+  { "verse": "2.39", "source": "gita-gita", "from": "श्रृणु", "to": "शृणु", "reason": "Extra र in the word for 'hear'. Besant prints शृणु" },
+  { "verse": "2.39", "source": "gita-gita", "from": "बुद्ध्यायुक्तो", "to": "बुद्ध्या युक्तो", "reason": "Missing space between two words. Besant prints them apart" }
+]

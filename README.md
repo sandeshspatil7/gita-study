@@ -1,10 +1,10 @@
 # Bhagavad Gita study site
 
-A site for reading and studying the Bhagavad Gita, verse by verse. It is at the setup stage: one "hello" page.
+A site for reading and studying the Bhagavad Gita, verse by verse. The site is one "hello" page so far. The verse data is being built, starting with chapter 2.
 
 ## Run it on your computer
 
-You need Node.js 22 or newer.
+You need Node.js 22.18 or newer.
 
 ```
 npm install
@@ -23,3 +23,5 @@ Then open http://localhost:3000.
 | `package.json` | The tools the site needs, and its commands |
 | `package-lock.json` | The exact version of each tool (written by npm) |
 | `tsconfig.json` | Settings for TypeScript, which catches mistakes before the site is built |
+| `data/` | The verses, and the sources they come from. See `data/README.md` |
+| `scripts/` | Turns the sources into clean verse data, and checks it |
