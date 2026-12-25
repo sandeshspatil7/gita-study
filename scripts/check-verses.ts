@@ -37,6 +37,24 @@ export function checkRecords(records: VerseRecord[], chapters: number[], sources
     for (const { text } of record.translations) {
       if (/[a-z]- [a-z]/.test(text)) problems.push(`${record.id}: a word is split in the translation`);
     }
+
+    // The word meanings must cover the whole verse, chunk by chunk.
+    if (record.words.status === "done") {
+      const { source, chunks } = record.words;
+      const verseChunks = record.sanskrit.text
+        .split("\n")
+        .filter((line) => !/^\S+ (उवाच|भगवानुवाच)$/.test(line)) // "Arjuna said"
+        .join(" ")
+        .replace(/[।॥]/g, "")
+        .split(" ");
+      if (chunks.map((chunk) => chunk.text).join(" ") !== verseChunks.join(" ")) {
+        problems.push(`${record.id}: the word meanings don't match the verse`);
+      }
+      if (!sources[source]?.canPublish) problems.push(`${record.id}: ${source} is not cleared to publish`);
+      if (chunks.some((chunk) => chunk.words.length === 0 || chunk.words.some((word) => word.meaning === ""))) {
+        problems.push(`${record.id}: a word has no meaning`);
+      }
+    }
   }
   return problems;
 }

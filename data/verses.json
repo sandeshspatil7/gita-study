@@ -4110,7 +4110,127 @@
       }
     ],
     "words": {
-      "status": "not started"
+      "status": "done",
+      "source": "besant-das-1905",
+      "page": 41,
+      "chunks": [
+        {
+          "text": "नेहाभिक्रमनाशोऽस्ति",
+          "words": [
+            {
+              "sanskrit": "न",
+              "meaning": "not",
+              "iast": "na"
+            },
+            {
+              "sanskrit": "इह",
+              "meaning": "here",
+              "iast": "iha"
+            },
+            {
+              "sanskrit": "अभिक्रमनाशः",
+              "splitsInto": "अभिक्रमस्य नाशः",
+              "meaning": "of effort, destruction",
+              "iast": "abhikramanāśaḥ"
+            },
+            {
+              "sanskrit": "अस्ति",
+              "meaning": "is",
+              "iast": "asti"
+            }
+          ]
+        },
+        {
+          "text": "प्रत्यवायो",
+          "words": [
+            {
+              "sanskrit": "प्रत्यवायः",
+              "meaning": "transgression",
+              "iast": "pratyavāyaḥ"
+            }
+          ]
+        },
+        {
+          "text": "न",
+          "words": [
+            {
+              "sanskrit": "न",
+              "meaning": "not",
+              "iast": "na"
+            }
+          ]
+        },
+        {
+          "text": "विद्यते",
+          "words": [
+            {
+              "sanskrit": "विद्यते",
+              "meaning": "is",
+              "iast": "vidyate"
+            }
+          ]
+        },
+        {
+          "text": "स्वल्पमप्यस्य",
+          "words": [
+            {
+              "sanskrit": "स्वल्पम्",
+              "meaning": "very little",
+              "iast": "svalpam"
+            },
+            {
+              "sanskrit": "अपि",
+              "meaning": "even",
+              "iast": "api"
+            },
+            {
+              "sanskrit": "अस्य",
+              "meaning": "of this",
+              "iast": "asya"
+            }
+          ]
+        },
+        {
+          "text": "धर्मस्य",
+          "words": [
+            {
+              "sanskrit": "धर्मस्य",
+              "meaning": "duty",
+              "iast": "dharmasya"
+            }
+          ]
+        },
+        {
+          "text": "त्रायते",
+          "words": [
+            {
+              "sanskrit": "त्रायते",
+              "meaning": "protects",
+              "iast": "trāyate"
+            }
+          ]
+        },
+        {
+          "text": "महतो",
+          "words": [
+            {
+              "sanskrit": "महतः",
+              "meaning": "(from) great",
+              "iast": "mahataḥ"
+            }
+          ]
+        },
+        {
+          "text": "भयात्",
+          "words": [
+            {
+              "sanskrit": "भयात्",
+              "meaning": "from fear",
+              "iast": "bhayāt"
+            }
+          ]
+        }
+      ]
     },
     "interpretations": {
       "plain": {
@@ -4439,7 +4559,127 @@
       }
     ],
     "words": {
-      "status": "not started"
+      "status": "done",
+      "source": "besant-das-1905",
+      "page": 45,
+      "chunks": [
+        {
+          "text": "कर्मण्येवाधिकारस्ते",
+          "words": [
+            {
+              "sanskrit": "कर्मणि",
+              "meaning": "in the action",
+              "iast": "karmaṇi"
+            },
+            {
+              "sanskrit": "एव",
+              "meaning": "only",
+              "iast": "eva"
+            },
+            {
+              "sanskrit": "अधिकारः",
+              "meaning": "right",
+              "iast": "adhikāraḥ"
+            },
+            {
+              "sanskrit": "ते",
+              "meaning": "thee",
+              "iast": "te"
+            }
+          ]
+        },
+        {
+          "text": "मा",
+          "words": [
+            {
+              "sanskrit": "मा",
+              "meaning": "not",
+              "iast": "mā"
+            }
+          ]
+        },
+        {
+          "text": "फलेषु",
+          "words": [
+            {
+              "sanskrit": "फलेषु",
+              "meaning": "in the fruits",
+              "iast": "phaleṣu"
+            }
+          ]
+        },
+        {
+          "text": "कदाचन",
+          "words": [
+            {
+              "sanskrit": "कदाचन",
+              "meaning": "at any time",
+              "iast": "kadācana"
+            }
+          ]
+        },
+        {
+          "text": "मा",
+          "words": [
+            {
+              "sanskrit": "मा",
+              "meaning": "not",
+              "iast": "mā"
+            }
+          ]
+        },
+        {
+          "text": "कर्मफलहेतुर्भूर्मा",
+          "words": [
+            {
+              "sanskrit": "कर्मफलहेतुः",
+              "splitsInto": "कर्मणः फलं हेतुः यस्य सः",
+              "meaning": "of action, fruit, motive, whose, he",
+              "iast": "karmaphalahetuḥ"
+            },
+            {
+              "sanskrit": "भूः",
+              "meaning": "be",
+              "iast": "bhūḥ"
+            },
+            {
+              "sanskrit": "मा",
+              "meaning": "not",
+              "iast": "mā"
+            }
+          ]
+        },
+        {
+          "text": "ते",
+          "words": [
+            {
+              "sanskrit": "ते",
+              "meaning": "thy",
+              "iast": "te"
+            }
+          ]
+        },
+        {
+          "text": "सङ्गोऽस्त्वकर्मणि",
+          "words": [
+            {
+              "sanskrit": "संगः",
+              "meaning": "attachment",
+              "iast": "saṃgaḥ"
+            },
+            {
+              "sanskrit": "अस्तु",
+              "meaning": "let (there) be",
+              "iast": "astu"
+            },
+            {
+              "sanskrit": "अकर्मणि",
+              "meaning": "in inaction",
+              "iast": "akarmaṇi"
+            }
+          ]
+        }
+      ]
     },
     "interpretations": {
       "plain": {
@@ -4486,7 +4726,132 @@
       }
     ],
     "words": {
-      "status": "not started"
+      "status": "done",
+      "source": "besant-das-1905",
+      "page": 45,
+      "chunks": [
+        {
+          "text": "योगस्थः",
+          "words": [
+            {
+              "sanskrit": "योगस्थः",
+              "meaning": "yoga-seated",
+              "iast": "yogasthaḥ"
+            }
+          ]
+        },
+        {
+          "text": "कुरु",
+          "words": [
+            {
+              "sanskrit": "कुरु",
+              "meaning": "perform",
+              "iast": "kuru"
+            }
+          ]
+        },
+        {
+          "text": "कर्माणि",
+          "words": [
+            {
+              "sanskrit": "कर्माणि",
+              "meaning": "actions",
+              "iast": "karmāṇi"
+            }
+          ]
+        },
+        {
+          "text": "सङ्गं",
+          "words": [
+            {
+              "sanskrit": "संगं",
+              "meaning": "attachment",
+              "iast": "saṃgaṃ"
+            }
+          ]
+        },
+        {
+          "text": "त्यक्त्वा",
+          "words": [
+            {
+              "sanskrit": "त्यक्त्वा",
+              "meaning": "having abandoned",
+              "iast": "tyaktvā"
+            }
+          ]
+        },
+        {
+          "text": "धनञ्जय",
+          "words": [
+            {
+              "sanskrit": "धनंजय",
+              "meaning": "O Dhanañjaya",
+              "iast": "dhanaṃjaya"
+            }
+          ]
+        },
+        {
+          "text": "सिद्ध्यसिद्ध्योः",
+          "words": [
+            {
+              "sanskrit": "सिद्ध्यसिद्ध्योः",
+              "splitsInto": "सिद्धौ च असिद्धौ च",
+              "meaning": "in success, and, in non-success, and",
+              "iast": "siddhyasiddhyoḥ"
+            }
+          ]
+        },
+        {
+          "text": "समो",
+          "words": [
+            {
+              "sanskrit": "समः",
+              "meaning": "the same",
+              "iast": "samaḥ"
+            }
+          ]
+        },
+        {
+          "text": "भूत्वा",
+          "words": [
+            {
+              "sanskrit": "भूत्वा",
+              "meaning": "having become",
+              "iast": "bhūtvā"
+            }
+          ]
+        },
+        {
+          "text": "समत्वं",
+          "words": [
+            {
+              "sanskrit": "समत्वं",
+              "meaning": "equality",
+              "iast": "samatvaṃ"
+            }
+          ]
+        },
+        {
+          "text": "योग",
+          "words": [
+            {
+              "sanskrit": "योगः",
+              "meaning": "yoga",
+              "iast": "yogaḥ"
+            }
+          ]
+        },
+        {
+          "text": "उच्यते",
+          "words": [
+            {
+              "sanskrit": "उच्यते",
+              "meaning": "is called",
+              "iast": "ucyate"
+            }
+          ]
+        }
+      ]
     },
     "interpretations": {
       "plain": {
@@ -10093,7 +10458,137 @@
       }
     ],
     "words": {
-      "status": "not started"
+      "status": "done",
+      "source": "besant-das-1905",
+      "page": 100,
+      "chunks": [
+        {
+          "text": "ब्रह्मण्याधाय",
+          "words": [
+            {
+              "sanskrit": "ब्रह्मणि",
+              "meaning": "in Brahman",
+              "iast": "brahmaṇi"
+            },
+            {
+              "sanskrit": "आधाय",
+              "meaning": "having placed",
+              "iast": "ādhāya"
+            }
+          ]
+        },
+        {
+          "text": "कर्माणि",
+          "words": [
+            {
+              "sanskrit": "कर्माणि",
+              "meaning": "actions",
+              "iast": "karmāṇi"
+            }
+          ]
+        },
+        {
+          "text": "सङ्गं",
+          "words": [
+            {
+              "sanskrit": "संगं",
+              "meaning": "attachment",
+              "iast": "saṃgaṃ"
+            }
+          ]
+        },
+        {
+          "text": "त्यक्त्वा",
+          "words": [
+            {
+              "sanskrit": "त्यक्त्वा",
+              "meaning": "having abandoned",
+              "iast": "tyaktvā"
+            }
+          ]
+        },
+        {
+          "text": "करोति",
+          "words": [
+            {
+              "sanskrit": "करोति",
+              "meaning": "acts",
+              "iast": "karoti"
+            }
+          ]
+        },
+        {
+          "text": "यः",
+          "words": [
+            {
+              "sanskrit": "यः",
+              "meaning": "who",
+              "iast": "yaḥ"
+            }
+          ]
+        },
+        {
+          "text": "लिप्यते",
+          "words": [
+            {
+              "sanskrit": "लिप्यते",
+              "meaning": "is affected",
+              "iast": "lipyate"
+            }
+          ]
+        },
+        {
+          "text": "न",
+          "words": [
+            {
+              "sanskrit": "न",
+              "meaning": "not",
+              "iast": "na"
+            }
+          ]
+        },
+        {
+          "text": "स",
+          "words": [
+            {
+              "sanskrit": "सः",
+              "meaning": "he",
+              "iast": "saḥ"
+            }
+          ]
+        },
+        {
+          "text": "पापेन",
+          "words": [
+            {
+              "sanskrit": "पापेन",
+              "meaning": "by sin",
+              "iast": "pāpena"
+            }
+          ]
+        },
+        {
+          "text": "पद्मपत्रमिवाम्भसा",
+          "words": [
+            {
+              "sanskrit": "पद्मपत्रम्",
+              "splitsInto": "पद्मस्य पत्रम्",
+              "meaning": "of the lotus, the leaf",
+              "iast": "padmapatram"
+            },
+            {
+              "sanskrit": "इव",
+              "meaning": "like",
+              "iast": "iva"
+            },
+            {
+              "sanskrit": "अंभसा",
+              "meaning": "by water",
+              "iast": "aṃbhasā"
+            }
+          ]
+        }
+      ]
     },
     "interpretations": {
       "plain": {
@@ -12880,7 +13375,131 @@
       }
     ],
     "words": {
-      "status": "not started"
+      "status": "done",
+      "source": "besant-das-1905",
+      "page": 127,
+      "chunks": [
+        {
+          "text": "पार्थ",
+          "words": [
+            {
+              "sanskrit": "पार्थ",
+              "meaning": "O Pârtha",
+              "iast": "pārtha"
+            }
+          ]
+        },
+        {
+          "text": "नैवेह",
+          "words": [
+            {
+              "sanskrit": "न",
+              "meaning": "not",
+              "iast": "na"
+            },
+            {
+              "sanskrit": "एव",
+              "meaning": "even",
+              "iast": "eva"
+            },
+            {
+              "sanskrit": "इह",
+              "meaning": "here",
+              "iast": "iha"
+            }
+          ]
+        },
+        {
+          "text": "नामुत्र",
+          "words": [
+            {
+              "sanskrit": "न",
+              "meaning": "not",
+              "iast": "na"
+            },
+            {
+              "sanskrit": "अमुत्र",
+              "meaning": "in the next world",
+              "iast": "amutra"
+            }
+          ]
+        },
+        {
+          "text": "विनाशस्तस्य",
+          "words": [
+            {
+              "sanskrit": "विनाशः",
+              "meaning": "destruction",
+              "iast": "vināśaḥ"
+            },
+            {
+              "sanskrit": "तस्य",
+              "meaning": "of him",
+              "iast": "tasya"
+            }
+          ]
+        },
+        {
+          "text": "विद्यते",
+          "words": [
+            {
+              "sanskrit": "विद्यते",
+              "meaning": "is",
+              "iast": "vidyate"
+            }
+          ]
+        },
+        {
+          "text": "नहि",
+          "words": [
+            {
+              "sanskrit": "नहि",
+              "meaning": "surely",
+              "iast": "nahi"
+            }
+          ]
+        },
+        {
+          "text": "कल्याणकृत्कश्चिद्दुर्गतिं",
+          "words": [
+            {
+              "sanskrit": "कल्याणकृत्",
+              "meaning": "righteous-doer",
+              "iast": "kalyāṇakṛt"
+            },
+            {
+              "sanskrit": "कश्चित्",
+              "meaning": "any one",
+              "iast": "kaścit"
+            },
+            {
+              "sanskrit": "दुर्गतिं",
+              "meaning": "to an evil path (fate)",
+              "iast": "durgatiṃ"
+            }
+          ]
+        },
+        {
+          "text": "तात",
+          "words": [
+            {
+              "sanskrit": "तात",
+              "meaning": "O beloved",
+              "iast": "tāta"
+            }
+          ]
+        },
+        {
+          "text": "गच्छति",
+          "words": [
+            {
+              "sanskrit": "गच्छति",
+              "meaning": "goes",
+              "iast": "gacchati"
+            }
+          ]
+        }
+      ]
     },
     "interpretations": {
       "plain": {

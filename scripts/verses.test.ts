@@ -63,3 +63,11 @@ test("IAST stops on a sign in the wrong place", () => {
   assert.equal(toIast("कृष्ण"), "kṛṣṇa");
   assert.throws(() => toIast("निश्िचतं"));
 });
+
+test("a missing word meaning is caught", () => {
+  const copy = structuredClone(records);
+  const words = copy.find((r) => r.id === "2.47")!.words;
+  assert.ok(words.status === "done");
+  words.chunks.pop();
+  assert.equal(checkRecords(copy, chapters, sources).length, 1);
+});
