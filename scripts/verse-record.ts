@@ -9,7 +9,8 @@ export type VerseRecord = {
   chapter: number;
   verse: number;
   alsoNumbered: string | null; // the number in 700-verse editions, where it differs
-  speaker: Speaker;
+  speaker: Speaker; // who is talking when the verse starts
+  speakerChangesTo: Speaker | null; // set when someone else takes over partway
   speakerBasis: "named in the verse" | "carried on";
   sanskrit: { source: string; text: string };
   iast: { source: string; text: string };

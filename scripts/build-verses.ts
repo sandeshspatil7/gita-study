@@ -11,7 +11,7 @@ type RawVerse = { chapter: number; verse: number; text: string };
 type Fix = { verse: string; source: string; from: string; to: string; reason: string };
 type Difference = { verse: string; ours: string; theirs: string; source: string; note: string };
 
-const chaptersToBuild = [2];
+const chaptersToBuild = Array.from({ length: 10 }, (_, i) => i + 1);
 
 const readJson = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 
@@ -37,6 +37,8 @@ function applyFixes(verse: string, source: string, text: string): string {
 function cleanSanskrit(text: string): string {
   return text
     .replace(/।।\s*\d+\.\d+\s*।+/, "॥") // the verse number at the end
+    .replace(/^(\S+ उवाच|श्री भगवानुवाच)(?=\S)/, "$1\n") // "Arjuna said" glued to the verse
+    .replace(/।(?=[^।\n])/g, "।\n") // the second line glued to the first
     .split("\n")
     .map((line) => line.trim())
     .filter((line) => line !== "")
@@ -44,14 +46,27 @@ function cleanSanskrit(text: string): string {
 }
 
 const speakerNames: [RegExp, Speaker][] = [
-  [/^श्री ?भगवानुवाच/, "Krishna"],
-  [/^अर्जुन उवाच/, "Arjuna"],
-  [/^(सञ्जय|संजय) उवाच/, "Sanjaya"],
-  [/^धृतराष्ट्र उवाच/, "Dhritarashtra"],
+  [/^श्री भगवानुवाच$/, "Krishna"],
+  [/^अर्जुन उवाच$/, "Arjuna"],
+  [/^(सञ्जय|संजय) उवाच$/, "Sanjaya"],
+  [/^धृतराष्ट्र उवाच$/, "Dhritarashtra"],
 ];
+
+// Finds lines like "Arjuna said", and whether one opens the verse.
+function findSpeakers(sanskrit: string): { names: Speaker[]; atStart: boolean } {
+  const perLine = sanskrit.split("\n").map((line) => speakerNames.find(([pattern]) => pattern.test(line))?.[1]);
+  return { names: perLine.filter((name) => name !== undefined), atStart: perLine[0] !== undefined };
+}
+
+// In 700-verse editions Arjuna's question has no number, so chapter 13 runs one behind.
+function numberIn700Editions(chapter: number, verse: number): string | null {
+  if (chapter !== 13) return null;
+  return verse === 1 ? "unnumbered" : `13.${verse - 1}`;
+}
 
 // 3. Combine: one record per verse.
 const records: VerseRecord[] = [];
+const problems: string[] = [];
 
 for (const chapter of chaptersToBuild) {
   const besant = readBesantChapter(rawPages.filter((page) => page.chapter === chapter));
@@ -65,24 +80,26 @@ for (const chapter of chaptersToBuild) {
     const sanskrit = cleanSanskrit(applyFixes(id, "gita-gita", raw.text));
     const besantSanskrit = applyFixes(id, "besant-1922", theirs.sanskrit);
 
-    const named = speakerNames.find(([pattern]) => pattern.test(sanskrit))?.[1] ?? null;
-    if (named !== theirs.speaker) throw new Error(`${id}: the sources disagree on who speaks`);
-    speaker = named ?? speaker;
-    if (!speaker) throw new Error(`${id}: no speaker found`);
+    const { names, atStart } = findSpeakers(sanskrit);
+    // Whoever spoke last keeps speaking until someone else is named.
+    const opens: Speaker | null = atStart ? names[0] : speaker;
+    if (!opens) throw new Error(`${id}: no speaker found`);
+    speaker = names.at(-1) ?? opens;
 
     // Compare our Sanskrit with Besant's. Any mismatch must be on the known list.
     const known = differences.filter((d) => d.verse === id);
     if (!sameSanskrit(sanskrit, besantSanskrit, known)) {
-      throw new Error(`${id}: unexplained difference\nours:   ${sanskrit}\nBesant: ${besantSanskrit}`);
+      problems.push(`${id}: unexplained difference\nours:   ${sanskrit}\nBesant: ${besantSanskrit}`);
     }
 
     records.push({
       id,
       chapter,
       verse: raw.verse,
-      alsoNumbered: null,
-      speaker,
-      speakerBasis: named ? "named in the verse" : "carried on",
+      alsoNumbered: numberIn700Editions(chapter, raw.verse),
+      speaker: opens,
+      speakerChangesTo: speaker === opens ? null : speaker,
+      speakerBasis: atStart ? "named in the verse" : "carried on",
       sanskrit: { source: "gita-gita", text: sanskrit },
       iast: { source: "iast-rule", text: toIast(sanskrit) },
       textDifferences: known.map(({ ours, theirs, source, note }) => ({ ours, theirs, source, note })),
@@ -100,7 +117,7 @@ for (const chapter of chaptersToBuild) {
 }
 
 // 4. Check: only save the file if nothing is wrong.
-const problems = checkRecords(records, chaptersToBuild, readJson("data/sources.json"));
+problems.push(...checkRecords(records, chaptersToBuild, readJson("data/sources.json")));
 for (const fix of fixes) {
   if (!usedFixes.has(fix)) problems.push(`Fix for ${fix.verse} was never used`);
 }

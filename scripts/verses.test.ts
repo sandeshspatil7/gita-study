@@ -34,6 +34,22 @@ test("the script's output matches the sample verses", () => {
   }
 });
 
+test("all 701 verses are there", () => {
+  assert.equal(records.length, 701);
+});
+
+test("a verse can change speaker partway", () => {
+  const record = records.find((r) => r.id === "1.21");
+  assert.equal(record?.speaker, "Sanjaya");
+  assert.equal(record?.speakerChangesTo, "Arjuna");
+});
+
+test("chapter 13 keeps the number from 700-verse editions", () => {
+  assert.equal(records.find((r) => r.id === "13.1")?.alsoNumbered, "unnumbered");
+  assert.equal(records.find((r) => r.id === "13.2")?.alsoNumbered, "13.1");
+  assert.equal(records.find((r) => r.id === "2.47")?.alsoNumbered, null);
+});
+
 test("a missing verse is caught", () => {
   assert.equal(checkRecords(records.slice(1), chapters, sources).length, 1);
 });
