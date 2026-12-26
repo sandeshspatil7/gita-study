@@ -1159,3 +1159,29 @@ a.box-side:not(.open)::after {
   }
 
 }
+
+/* 12. Resetting progress */
+
+.reset {
+  text-decoration: underline;
+}
+
+.ask-first {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+
+.ask-first p {
+  width: 100%;
+}
+
+.ask-first .choice {
+  min-height: 44px;
+  padding: 0.6rem 1rem 0.45rem;
+}
+
+.saved-note {
+  margin-top: 1.5rem;
+}

@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 import { BoxLink } from "../../../components/BoxLink.tsx";
+import { StartOver } from "../../../components/StartOver.tsx";
 import { TopBar } from "../../../components/TopBar.tsx";
 import { themes, writtenBoxes } from "../../../data/themes.ts";
 
@@ -39,6 +40,7 @@ export default async function ThemePage(props: Props) {
           {writtenBoxes(theme).map((box) => (
             <li key={box.slug}>
               <BoxLink slug={box.slug} title={box.title} lessons={box.lessons.length} colour={theme.colour} />
+              <StartOver slug={box.slug} title={box.title} />
             </li>
           ))}
         </ul>

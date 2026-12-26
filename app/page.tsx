@@ -5,6 +5,7 @@ import { AnyVerse } from "../components/home/AnyVerse.tsx";
 import { starts, story } from "../components/home/content.tsx";
 import { Print } from "../components/home/Print.tsx";
 import { KeepGoing } from "../components/KeepGoing.tsx";
+import { ResetAll } from "../components/StartOver.tsx";
 import { ThemeButton } from "../components/ThemeButton.tsx";
 
 export default function HomePage() {
@@ -51,6 +52,8 @@ export default function HomePage() {
         </div>
         <AnyVerse />
       </section>
+
+      <ResetAll />
     </main>
   );
 }
