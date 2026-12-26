@@ -16,6 +16,7 @@ import { GoDeeper } from "./GoDeeper.tsx";
 import { Label } from "./Label.tsx";
 import { Match } from "./Match.tsx";
 import { lotus } from "./pictures.tsx";
+import { StartOver } from "./StartOver.tsx";
 import { Striker } from "./Striker.tsx";
 import { type Level, TopBar } from "./TopBar.tsx";
 
@@ -273,6 +274,18 @@ export function Lessons({ topic, theme, verses }: Props) {
             <Link className="text-link" href={`/chapters/${verse.id.replace(".", "/")}`}>
               Read {verse.id} in its chapter
             </Link>
+            {allLit && (
+              <StartOver
+                slug={topic.slug}
+                title={topic.title}
+                onDone={() => {
+                  setPicks({});
+                  setAnswers({});
+                  setJustStruck(false);
+                  goTo(1, "situation");
+                }}
+              />
+            )}
             {next ? (
               <button
                 type="button"
