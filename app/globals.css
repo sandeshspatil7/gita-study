@@ -1,4 +1,5 @@
-/* 1. Colours. Four inks and paper, taken from the matchbox label. */
+/* 1. Colours. Four inks and paper, taken from the matchbox label.
+   Light is a day page with a red label and the sun. Dark is a night page with a dark label and the moon. */
 
 :root {
   --paper: #fbfbf6;
@@ -7,8 +8,15 @@
   --line: #c9ccd6;
   --button: #d3222a;
   --button-text: #ffffff;
-  --shelf: #3aa6a0;
   --burnt: #23263a;
+  --tray: #f0dfb8;
+  --tray-edge: #1b2350;
+  --label-paper: #ffffff;
+  --label-ground: #d3222a;
+  --label-disc: #ffd21c;
+  --label-petal: #d3222a;
+  --label-leaf: #3aa6a0;
+  --label-band: #1b2350;
   color-scheme: light;
 }
 
@@ -19,8 +27,15 @@
   --line: #4d5488;
   --button: #ffd21c;
   --button-text: #151a3d;
-  --shelf: #151a3d;
   --burnt: #7f86b8;
+  --tray: #2b3266;
+  --tray-edge: #4d5488;
+  --label-paper: #4d5488;
+  --label-ground: #232b63;
+  --label-disc: #f4f1e2;
+  --label-petal: #e2503f;
+  --label-leaf: #2f8c88;
+  --label-band: #0e1230;
   color-scheme: dark;
 }
 
@@ -78,15 +93,28 @@ h1:focus {
   text-decoration: none;
 }
 
+/* Things that belong to one version only. */
+:root[data-theme="light"] .only-night,
+:root[data-theme="dark"] .only-day {
+  display: none;
+}
+
 .theme-button {
-  width: 44px;
-  height: 44px;
-  padding: 11px;
   flex: none;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.theme-button span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .theme-button svg {
-  display: block;
+  width: 18px;
+  height: 18px;
 }
 
 .label {
@@ -94,6 +122,42 @@ h1:focus {
   width: 100%;
   height: auto;
   font-family: var(--font-poster), sans-serif;
+}
+
+.ink-paper {
+  fill: var(--label-paper);
+}
+
+.ink-ground {
+  fill: var(--label-ground);
+}
+
+.ink-light {
+  fill: #ffd21c;
+}
+
+.ink-disc {
+  fill: var(--label-disc);
+}
+
+.ink-petal {
+  fill: var(--label-petal);
+}
+
+.ink-leaf {
+  fill: var(--label-leaf);
+}
+
+.ink-drop {
+  fill: #fbfbf6;
+}
+
+.ink-band {
+  fill: var(--label-band);
+}
+
+.ink-line {
+  stroke: #1b2350;
 }
 
 .only-for-screen-readers {
@@ -140,7 +204,6 @@ h1:focus {
 .shelf {
   min-height: 100svh;
   padding: 1.25rem 1.5rem 1.5rem;
-  background: var(--shelf);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -168,10 +231,9 @@ h1:focus {
   justify-content: space-evenly;
   margin: 0 3%;
   padding: 0.6rem 0.5rem 0.4rem;
-  background: #f0dfb8;
-  border: 3px solid #1b2350;
+  background: var(--tray);
+  border: 3px solid var(--tray-edge);
   border-top: 0;
-  --burnt: #23263a;
 }
 
 .tray a {
@@ -179,7 +241,6 @@ h1:focus {
   place-items: center;
   flex: 1;
   height: 56px;
-  color: #1b2350;
 }
 
 .tray a:hover .match {
@@ -208,7 +269,7 @@ h1:focus {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.75rem 1rem 0.5rem 1.5rem;
+  padding: 0.75rem 1.5rem 0.5rem;
   position: relative;
   z-index: 1;
 }
