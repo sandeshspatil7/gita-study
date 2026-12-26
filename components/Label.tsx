@@ -1,11 +1,7 @@
 // The matchbox label: a lotus from verse 5.10, drawn like a Sivakasi print.
+// It has two printings: a red one with the sun for day, a dark one with the moon and stars for night.
+// The inks are set in globals.css, so the picture changes with the light and dark button.
 // Colour is printed first and the dark outline second, slightly out of line, as on the old presses.
-
-const RED = "#d3222a";
-const YELLOW = "#ffd21c";
-const TEAL = "#3aa6a0";
-const INK = "#1b2350";
-const PAPER = "#fbfbf6";
 
 const PETALS = [
   "M100 118C66 126 38 110 30 82C62 80 88 94 100 118z",
@@ -41,6 +37,20 @@ function rays(cx: number, cy: number, radius: number) {
   return path;
 }
 
+// Four-pointed stars for the night sky, kept to the edges so the moon doesn't cover them.
+function stars(width: number, height: number) {
+  const places = [
+    [0.09, 0.27, 7], [0.2, 0.17, 4], [0.07, 0.56, 4], [0.13, 0.8, 6],
+    [0.91, 0.24, 5], [0.81, 0.18, 7], [0.93, 0.52, 6], [0.88, 0.8, 4],
+  ];
+  return places
+    .map(([x, y, r]) => {
+      const inner = r * 0.3;
+      return `M${x * width} ${y * height - r}l${inner} ${r - inner}l${r - inner} ${inner}l${inner - r} ${inner}l${-inner} ${r - inner}l${-inner} ${inner - r}l${inner - r} ${-inner}l${r - inner} ${-inner}z`;
+    })
+    .join("");
+}
+
 export function Label({ title, verse, width, height }: { title: string; verse: string; width: number; height: number }) {
   const cx = width / 2;
   const cy = 52 + (height - 82) / 2 - 1;
@@ -63,40 +73,41 @@ export function Label({ title, verse, width, height }: { title: string; verse: s
         <feDisplacementMap in="SourceGraphic" in2="wobble" scale="1.7" />
       </filter>
 
-      <rect width={width} height={height} fill={PAPER} />
+      <rect width={width} height={height} className="ink-paper" />
 
       <g filter="url(#rough-ink)">
-        <rect x="5" y="5" width={width - 10} height={height - 10} fill={RED} />
-        <path d={rays(cx, cy, radius)} fill={YELLOW} />
-        <circle cx={cx} cy={cy} r={radius} fill={YELLOW} />
+        <rect x="5" y="5" width={width - 10} height={height - 10} className="ink-ground" />
+        <path d={rays(cx, cy, radius)} className="ink-light only-day" />
+        <path d={stars(width, height)} className="ink-light only-night" />
+        <circle cx={cx} cy={cy} r={radius} className="ink-disc" />
         <g transform={place}>
           {PETALS.map((petal) => (
-            <path key={petal} d={petal} fill={RED} />
+            <path key={petal} d={petal} className="ink-petal" />
           ))}
-          <path d={LEAF} fill={TEAL} />
+          <path d={LEAF} className="ink-leaf" />
         </g>
       </g>
 
       <g filter="url(#rough-line)" transform="translate(1.1 .9)">
-        <circle cx={cx} cy={cy} r={radius} fill="none" stroke={INK} strokeWidth="2.2" />
-        <g transform={place} fill="none" stroke={INK} strokeLinejoin="round" strokeLinecap="round">
+        <circle cx={cx} cy={cy} r={radius} fill="none" className="ink-line" strokeWidth="2.2" />
+        <g transform={place} fill="none" className="ink-line" strokeLinejoin="round" strokeLinecap="round">
           {PETALS.map((petal) => (
-            <path key={petal} d={petal} fill={RED} strokeWidth="3.2" />
+            <path key={petal} d={petal} className="ink-petal" strokeWidth="3.2" />
           ))}
           <path d={PETAL_LINES} strokeWidth="2" />
           <path d={LEAF} strokeWidth="3.4" />
           <path d={LEAF_LINES} strokeWidth="1.9" />
           {DROPS.map(([x, y, r]) => (
-            <ellipse key={x} cx={x} cy={y} rx={r} ry={r * 0.72} fill={PAPER} strokeWidth="2.2" />
+            <ellipse key={x} cx={x} cy={y} rx={r} ry={r * 0.72} className="ink-drop" strokeWidth="2.2" />
           ))}
           <path d={WATER} strokeWidth="2.4" />
         </g>
-        <rect x="5" y={height - 35} width={width - 10} height="30" fill={INK} />
-        <rect x="6" y="6" width={width - 12} height={height - 12} fill="none" stroke={INK} strokeWidth="2.4" />
-        <text x={cx} y="44" textAnchor="middle" fontWeight="700" fontSize="38" fill={YELLOW}>
+        <rect x="5" y={height - 35} width={width - 10} height="30" className="ink-band" />
+        <rect x="6" y="6" width={width - 12} height={height - 12} fill="none" className="ink-line" strokeWidth="2.4" />
+        <text x={cx} y="44" textAnchor="middle" fontWeight="700" fontSize="38" className="ink-light">
           {title}
         </text>
-        <text x={cx} y={height - 14} textAnchor="middle" fontWeight="600" fontSize="17" fill={YELLOW}>
+        <text x={cx} y={height - 14} textAnchor="middle" fontWeight="600" fontSize="17" className="ink-light">
           गीता {verse}
         </text>
       </g>
