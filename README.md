@@ -1,6 +1,6 @@
 # Bhagavad Gita study site
 
-A site for reading and studying the Bhagavad Gita, verse by verse. The first topic box, "Fear of failure", has five short lessons. The data for all 701 verses is built.
+A site for reading and studying the Bhagavad Gita, verse by verse. There are two ways in: real-life topics, or chapter by chapter. All 701 verses can be read. The first topic box, "Fear of failure", has five short lessons.
 
 ## Run it on your computer
 
@@ -17,13 +17,18 @@ Then open http://localhost:3000.
 
 | File | Job |
 |---|---|
-| `app/page.tsx` | The home page: the shelf with the box on it |
+| `app/page.tsx` | The home page: two doors |
+| `app/themes/` | The five themes, and the boxes inside each one |
+| `app/chapters/` | The chapter list, the chapter pages and the verse pages. A folder in square brackets, like `[verse]`, is a template filled once for each verse |
 | `app/fear-of-failure/page.tsx` | The box's page. Picks its five verses out of the data |
 | `app/layout.tsx` | The frame around every page, and the typefaces |
 | `app/globals.css` | All the colours, sizes and layouts, for phone and laptop |
 | `components/` | The pieces of a page: the label, the matches, the striker, the lesson, "Go deeper" |
 | `data/topics/` | The words of each lesson. Edit a line here to change it on the site |
-| `lib/progress.ts` | Remembers lit matches in the reader's own browser |
+| `data/themes.ts` | The five themes and 28 topics. A topic opens once it has a box |
+| `data/chapters.ts` | One plain line on each chapter |
+| `lib/progress.ts` | Remembers lit matches and the last place, in the reader's own browser |
+| `lib/verses.ts` | Finds verses in the data while the site is being built |
 | `next.config.ts` | Tells Next.js to build plain files |
 | `package.json` | The tools the site needs, and its commands |
 | `package-lock.json` | The exact version of each tool (written by npm) |

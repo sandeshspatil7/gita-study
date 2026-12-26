@@ -9,11 +9,12 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Topic } from "../data/topics/topic.ts";
-import { lightMatch, useProgress } from "../lib/progress.ts";
+import { lightMatch, rememberPlace, useProgress } from "../lib/progress.ts";
 import type { Chunk } from "../scripts/verse-record.ts";
 import { GoDeeper } from "./GoDeeper.tsx";
 import { Label } from "./Label.tsx";
 import { Match } from "./Match.tsx";
+import { lotus } from "./pictures.tsx";
 import { Striker } from "./Striker.tsx";
 import { ThemeButton } from "./ThemeButton.tsx";
 
@@ -89,6 +90,9 @@ export function Lessons({ topic, verses }: { topic: Topic; verses: LessonVerse[]
     heading.current?.focus({ preventScroll: true });
   }, [screen]);
 
+  // The home page offers to continue from here.
+  useEffect(() => rememberPlace(`box:${topic.slug}`), [topic.slug]);
+
   const onLit = useCallback(() => {
     lightMatch(topic.slug, match);
     setJustStruck(true);
@@ -119,7 +123,7 @@ export function Lessons({ topic, verses }: { topic: Topic; verses: LessonVerse[]
 
       {/* On a laptop this side stays put. On a phone it only shows on the verse screen. */}
       <section className="lesson-art">
-        <Label title={topic.title} verse={verse.id} width={420} height={360} />
+        <Label title={topic.title} band={`गीता ${verse.id}`} picture={lotus} width={420} height={360} />
         {step !== "situation" && step !== "reply" && (
           <p className="sanskrit" lang="sa">
             {verse.lines.map((line) => (
@@ -224,6 +228,9 @@ export function Lessons({ topic, verses }: { topic: Topic; verses: LessonVerse[]
                   ? "All five matches are lit."
                   : topic.closing}
             </p>
+            <Link className="text-link" href={`/chapters/${verse.id.replace(".", "/")}`}>
+              Read {verse.id} in its chapter
+            </Link>
             {next ? (
               <button
                 type="button"
