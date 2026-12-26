@@ -223,19 +223,11 @@ h1:focus {
   fill: #ff9d00;
 }
 
-/* 4. The home page: a title and two doors */
+/* 4. Titles, and the button back to where you stopped */
 
 .poster {
   font: 700 2.6rem/0.95 var(--font-poster), sans-serif;
   text-wrap: balance;
-}
-
-.home {
-  min-height: 100svh;
-  padding: 1.25rem 1.5rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
 }
 
 .home-top {
@@ -243,11 +235,6 @@ h1:focus {
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
-}
-
-.hello {
-  line-height: 1.4;
-  text-wrap: pretty;
 }
 
 .keep-going {
@@ -266,37 +253,6 @@ h1:focus {
 .keep-going b {
   display: block;
   font: 700 1.4rem/1 var(--font-poster), sans-serif;
-}
-
-.doors {
-  flex: 1;
-  min-height: 27rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-/* The two labels share the space that is left, so both fit on one screen. */
-.door {
-  flex: 1;
-  height: 0;
-}
-
-.door .label {
-  height: 100%;
-}
-
-.door-chapters {
-  --label-ground: #ffd21c;
-  --label-disc: #fbfbf6;
-  --label-rays: #d3222a;
-  --label-title: #1b2350;
-}
-
-:root[data-theme="dark"] .door-chapters {
-  --label-ground: #232b63;
-  --label-disc: #ffd21c;
-  --label-title: #ffd21c;
 }
 
 /* 5. Theme and chapter pages */
@@ -877,31 +833,8 @@ a.box-side:not(.open)::after {
     font-size: 4.25rem;
   }
 
-  .home {
-    padding: clamp(1.5rem, 5svh, 3.5rem) clamp(2rem, 6vw, 6rem);
-  }
-
-  .hello {
-    font-size: 1.3rem;
-  }
-
   .keep-going {
     width: 29rem;
-  }
-
-  .doors {
-    flex-direction: row;
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 4rem);
-    min-height: 19rem;
-  }
-
-  .door {
-    height: min(100%, 62svh);
-  }
-
-  .door:hover {
-    transform: rotate(-1deg);
   }
 
   .page {
@@ -1019,25 +952,9 @@ a.box-side:not(.open)::after {
   }
 }
 
-/* 11. The three home pages to choose from */
+/* 11. The home page: the story, the places to start, and any verse */
 
-.switch {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  background: #1b2350;
-  color: #fbfbf6;
-}
-
-.switch button {
-  min-height: 44px;
-  padding: 0.3rem 0.9rem 0;
-}
-
-.switch [aria-pressed="true"] {
-  font-weight: 700;
-  box-shadow: inset 0 -4px #ffd21c;
-}
+/* Four inks for the pictures. */
 
 .ink-a {
   --ground: #d3222a;
@@ -1067,29 +984,25 @@ a.box-side:not(.open)::after {
   --label-petal: #d3222a;
 }
 
-.new-home {
+.home {
   padding: 1.25rem 1.5rem 2.5rem;
   max-width: 82rem;
   margin: 0 auto;
 }
 
-.new-home .hello {
-  display: none;
-}
-
-.new-home .keep-going {
+.home .keep-going {
   margin-top: 1rem;
 }
 
-.new-home h2 {
+.home h2 {
   font: 700 2.2rem/1 var(--font-poster), sans-serif;
 }
 
-.new-home > h2 {
+.home > h2 {
   margin-top: 2.25rem;
 }
 
-.new-home > p {
+.how {
   max-width: 38rem;
   margin-top: 0.5rem;
   text-wrap: pretty;
@@ -1151,8 +1064,7 @@ a.box-side:not(.open)::after {
   gap: 0.6rem;
 }
 
-.start,
-.what summary {
+.start {
   height: 100%;
   display: grid;
   grid-template-columns: 6.5rem 1fr;
@@ -1166,8 +1078,7 @@ a.box-side:not(.open)::after {
   text-decoration: none;
 }
 
-.start b,
-.what summary b {
+.start b {
   display: block;
   margin-bottom: 0.2rem;
   font: 700 1.7rem/1 var(--font-poster), sans-serif;
@@ -1193,54 +1104,14 @@ a.box-side:not(.open)::after {
   text-decoration: underline;
 }
 
-.what {
-  margin-top: 1.25rem;
-}
-
-.what summary {
-  height: auto;
-  background: #fbfbf6;
-  color: #1b2350;
-  list-style: none;
-  cursor: pointer;
-}
-
-.what summary::-webkit-details-marker {
-  display: none;
-}
-
-.shelf .starts {
-  margin-top: 0.6rem;
-}
-
-.new-home .short {
-  margin-top: 1.5rem;
-  font-size: 1.25rem;
-  line-height: 1.45;
-}
-
-.strike .surprise {
-  background: #ffd21c;
-  padding: 1.5rem 1.25rem;
-}
-
-.strike .surprise .striker-strip {
-  height: 84px;
-}
-
-.strike .surprise .striker-match {
-  top: 38px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .start:hover .print,
-  .what summary:hover .print {
+  .start:hover .print {
     transform: rotate(-5deg) scale(1.05);
   }
 }
 
 @media (min-width: 900px) {
-  .new-home {
+  .home {
     padding: 2rem 3rem 4rem;
   }
 
@@ -1287,7 +1158,4 @@ a.box-side:not(.open)::after {
     padding: 1.75rem 2rem;
   }
 
-  .strike .surprise {
-    padding: 3rem 2.5rem;
-  }
 }

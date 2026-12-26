@@ -142,24 +142,3 @@ export const suns: Picture = {
     </>
   ),
 };
-
-export const matchbox: Picture = {
-  colour: (
-    <>
-      <path d="M22 92H122V160H22z" className="ink-petal" />
-      <path d="M122 100H182V152H122z" className="ink-drop" />
-      <path d="M118 22C130 38 134 50 126 60C120 68 108 66 106 56C104 44 112 38 118 22z" className="ink-petal" />
-    </>
-  ),
-  lines: (
-    <>
-      <path d="M22 92H122V160H22zM122 100H182V152H122" strokeWidth="4" />
-      <path d="M36 106H108V146H36z" strokeWidth="2.6" />
-      <path d="M62 118C62 108 82 108 82 118C82 126 72 126 72 132M72 139V140" strokeWidth="5" />
-      <path d="M122 114H164M122 126H170M122 138H160" strokeWidth="4" />
-      <path d="M118 22C130 38 134 50 126 60C120 68 108 66 106 56C104 44 112 38 118 22z" strokeWidth="3" />
-      <path d="M114 62L92 88" strokeWidth="6" />
-      <path d="M90 34L80 26M86 52H72M148 34L158 26M150 52H164" strokeWidth="4" />
-    </>
-  ),
-};

@@ -1,4 +1,4 @@
-// The first door, at "/themes": the five broader themes, stacked like matchboxes seen from the side.
+// "/themes": the five broader themes, stacked like matchboxes seen from the side.
 
 import type { Metadata } from "next";
 import Link from "next/link";

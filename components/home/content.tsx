@@ -2,7 +2,7 @@
 // Our own telling. The numbers are the verses each part comes from.
 
 import { bow, lamp, lotus, type Picture } from "../pictures.tsx";
-import { book, chariot, conch, matchbox, phone, suns, talk, wind } from "./art.tsx";
+import { book, chariot, conch, phone, suns, talk, wind } from "./art.tsx";
 
 type Panel = { picture: Picture; ink: string; words: string; from?: string };
 
@@ -76,10 +76,3 @@ export const starts: Start[] = [
     words: "Arjuna says his mind is as hard to hold as the wind. Same.",
   },
 ];
-
-export const surprise = {
-  picture: matchbox,
-  ink: "ink-a",
-  title: "Surprise me",
-  words: "Any one of 701 verses. Could be about life. Could be a roll call of warriors.",
-};

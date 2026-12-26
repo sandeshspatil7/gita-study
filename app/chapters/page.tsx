@@ -1,4 +1,4 @@
-// The second door, at "/chapters": all 18 chapters with one line on each.
+// "/chapters": all 18 chapters with one line on each.
 
 import type { Metadata } from "next";
 import Link from "next/link";
