@@ -4,7 +4,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export function Striker({ onLit }: { onLit: () => void }) {
+type Props = { onLit: () => void; words?: string };
+
+export function Striker({ onLit, words = "Strike the match for the meaning" }: Props) {
   const [struck, setStruck] = useState(false);
   const [slide, setSlide] = useState(0); // how far the finger has pulled the match, in pixels
   const startX = useRef<number | null>(null);
@@ -46,7 +48,7 @@ export function Striker({ onLit }: { onLit: () => void }) {
           <span className="striker-flame" />
         </span>
       </span>
-      <span className="striker-text">Strike the match for the meaning</span>
+      <span className="striker-text">{words}</span>
     </button>
   );
 }

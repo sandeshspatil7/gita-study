@@ -223,19 +223,11 @@ h1:focus {
   fill: #ff9d00;
 }
 
-/* 4. The home page: a title and two doors */
+/* 4. Titles, and the button back to where you stopped */
 
 .poster {
   font: 700 2.6rem/0.95 var(--font-poster), sans-serif;
   text-wrap: balance;
-}
-
-.home {
-  min-height: 100svh;
-  padding: 1.25rem 1.5rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
 }
 
 .home-top {
@@ -243,11 +235,6 @@ h1:focus {
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
-}
-
-.hello {
-  line-height: 1.4;
-  text-wrap: pretty;
 }
 
 .keep-going {
@@ -266,37 +253,6 @@ h1:focus {
 .keep-going b {
   display: block;
   font: 700 1.4rem/1 var(--font-poster), sans-serif;
-}
-
-.doors {
-  flex: 1;
-  min-height: 27rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-/* The two labels share the space that is left, so both fit on one screen. */
-.door {
-  flex: 1;
-  height: 0;
-}
-
-.door .label {
-  height: 100%;
-}
-
-.door-chapters {
-  --label-ground: #ffd21c;
-  --label-disc: #fbfbf6;
-  --label-rays: #d3222a;
-  --label-title: #1b2350;
-}
-
-:root[data-theme="dark"] .door-chapters {
-  --label-ground: #232b63;
-  --label-disc: #ffd21c;
-  --label-title: #ffd21c;
 }
 
 /* 5. Theme and chapter pages */
@@ -877,31 +833,8 @@ a.box-side:not(.open)::after {
     font-size: 4.25rem;
   }
 
-  .home {
-    padding: clamp(1.5rem, 5svh, 3.5rem) clamp(2rem, 6vw, 6rem);
-  }
-
-  .hello {
-    font-size: 1.3rem;
-  }
-
   .keep-going {
     width: 29rem;
-  }
-
-  .doors {
-    flex-direction: row;
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 4rem);
-    min-height: 19rem;
-  }
-
-  .door {
-    height: min(100%, 62svh);
-  }
-
-  .door:hover {
-    transform: rotate(-1deg);
   }
 
   .page {
@@ -1017,4 +950,212 @@ a.box-side:not(.open)::after {
   .choice:hover {
     border-color: currentColor;
   }
+}
+
+/* 11. The home page: the story, the places to start, and any verse */
+
+/* Four inks for the pictures. */
+
+.ink-a {
+  --ground: #d3222a;
+  --on: #ffffff;
+  --label-disc: #ffd21c;
+  --label-petal: #d3222a;
+}
+
+.ink-b {
+  --ground: #ffd21c;
+  --on: #1b2350;
+  --label-disc: #fbfbf6;
+  --label-petal: #d3222a;
+}
+
+.ink-c {
+  --ground: #3aa6a0;
+  --on: #151a3d;
+  --label-disc: #ffd21c;
+  --label-petal: #d3222a;
+}
+
+.ink-d {
+  --ground: #2c3577;
+  --on: #ffffff;
+  --label-disc: #ffd21c;
+  --label-petal: #d3222a;
+}
+
+.home {
+  padding: 1.25rem 1.5rem 2.5rem;
+  max-width: 82rem;
+  margin: 0 auto;
+}
+
+.home .keep-going {
+  margin-top: 1rem;
+}
+
+.home h2 {
+  font: 700 2.2rem/1 var(--font-poster), sans-serif;
+}
+
+.home > h2 {
+  margin-top: 2.25rem;
+}
+
+.how {
+  max-width: 38rem;
+  margin-top: 0.5rem;
+  text-wrap: pretty;
+}
+
+.print {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The story is a comic strip. On a phone you swipe it, and the next picture peeks in. */
+.story {
+  list-style: none;
+  margin: 1.25rem -1.5rem 0;
+  padding: 0 1.5rem;
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 1.5rem;
+}
+
+.story li {
+  flex: 0 0 82%;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  border: 3px solid #1b2350;
+  background: var(--ground);
+}
+
+.story .print {
+  padding: 0.75rem 1.5rem 0.5rem;
+}
+
+.story p {
+  flex: 1;
+  padding: 0.8rem 1rem 0.6rem;
+  border-top: 3px solid #1b2350;
+  background: #fbfbf6;
+  color: #1b2350;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.story small {
+  font-size: 0.9375rem;
+  color: #565d7c;
+  white-space: nowrap;
+}
+
+.starts {
+  list-style: none;
+  margin-top: 1.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.start {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+  border: 3px solid #1b2350;
+  background: var(--ground);
+  color: var(--on);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.start b {
+  display: block;
+  margin-bottom: 0.2rem;
+  font: 700 1.7rem/1 var(--font-poster), sans-serif;
+}
+
+.surprise {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 3px solid #1b2350;
+  background: #fbfbf6;
+  color: #1b2350;
+  display: grid;
+  gap: 1rem;
+}
+
+.any-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.any-moves .text-link {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .start:hover .print {
+    transform: rotate(-5deg) scale(1.05);
+  }
+}
+
+@media (min-width: 900px) {
+  .home {
+    padding: 2rem 3rem 4rem;
+  }
+
+  .story {
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .story li {
+    flex: 1;
+  }
+
+  .story p {
+    font-size: 1.0625rem;
+  }
+
+  .starts {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .starts li {
+    grid-column: span 2;
+  }
+
+  /* The first two boxes are the biggest, so five fill the rows evenly. */
+  .starts li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .starts li:nth-child(-n + 2) .start {
+    grid-template-columns: 11rem 1fr;
+    font-size: 1.25rem;
+  }
+
+  .starts li:nth-child(-n + 2) b {
+    font-size: 2.4rem;
+  }
+
+  .surprise {
+    grid-template-columns: 1fr 1.6fr;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 1.75rem 2rem;
+  }
+
 }

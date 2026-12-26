@@ -17,7 +17,7 @@ Then open http://localhost:3000.
 
 | File | Job |
 |---|---|
-| `app/page.tsx` | The home page: two doors |
+| `app/page.tsx` | The home page: the story in five pictures, then the places to start. Its words are in `components/home/content.tsx` |
 | `app/themes/` | The five themes, and the boxes inside each one |
 | `app/chapters/` | The chapter list, the chapter pages and the verse pages. A folder in square brackets, like `[verse]`, is a template filled once for each verse |
 | `app/fear-of-failure/page.tsx` | The box's page. Picks its five verses out of the data |

@@ -1,7 +1,6 @@
 "use client";
 
-// The line under the title. A first-time visitor reads what the Gita is.
-// Someone who has been here before gets a button back to where they stopped.
+// Someone who has been here before gets a button back to where they stopped. A first-time visitor sees nothing.
 
 import { themes, writtenBoxes } from "../data/themes.ts";
 import { usePlace, useProgress } from "../lib/progress.ts";
@@ -46,7 +45,5 @@ export function KeepGoing() {
     );
   }
 
-  return (
-    <p className="hello">Arjuna froze before the biggest fight of his life. The Gita is what Krishna told him next.</p>
-  );
+  return null;
 }
