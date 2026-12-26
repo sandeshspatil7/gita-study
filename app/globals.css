@@ -17,6 +17,9 @@
   --label-petal: #d3222a;
   --label-leaf: #3aa6a0;
   --label-band: #1b2350;
+  --label-rays: #ffd21c;
+  --label-title: #ffd21c;
+  --box-edge: #1b2350;
   color-scheme: light;
 }
 
@@ -36,6 +39,7 @@
   --label-petal: #e2503f;
   --label-leaf: #2f8c88;
   --label-band: #0e1230;
+  --box-edge: #0e1230;
   color-scheme: dark;
 }
 
@@ -160,6 +164,26 @@ h1:focus {
   stroke: #1b2350;
 }
 
+.ink-rays {
+  fill: var(--label-rays);
+}
+
+.ink-title {
+  fill: var(--label-title);
+}
+
+.ink-solid {
+  fill: #1b2350;
+}
+
+.ink-wood {
+  stroke: var(--label-petal);
+}
+
+.ink-filters {
+  position: absolute;
+}
+
 .only-for-screen-readers {
   position: absolute;
   width: 1px;
@@ -199,64 +223,298 @@ h1:focus {
   fill: #ff9d00;
 }
 
-/* 4. The shelf (home page) */
+/* 4. The home page: a title and two doors */
 
-.shelf {
+.poster {
+  font: 700 2.6rem/0.95 var(--font-poster), sans-serif;
+  text-wrap: balance;
+}
+
+.home {
   min-height: 100svh;
-  padding: 1.25rem 1.5rem 1.5rem;
+  padding: 1.25rem 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-}
-
-.shelf-words {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.shelf h1 {
-  max-width: 7em;
-  font: 700 2.6rem/0.95 var(--font-poster), sans-serif;
-}
-
-.box {
-  width: min(100%, 21rem, 48svh);
-  margin: auto;
-}
-
-/* The tray slides out from under the label. */
-.tray {
-  display: flex;
-  justify-content: space-evenly;
-  margin: 0 3%;
-  padding: 0.6rem 0.5rem 0.4rem;
-  background: var(--tray);
-  border: 3px solid var(--tray-edge);
-  border-top: 0;
-}
-
-.tray a {
-  display: grid;
-  place-items: center;
-  flex: 1;
-  height: 56px;
-}
-
-.tray a:hover .match {
-  transform: translateY(-4px);
-}
-
-.shelf-start {
-  display: grid;
   gap: 0.75rem;
 }
 
-.shelf .small {
-  color: inherit;
+.home-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
-/* 5. The lesson. Phone first: one column, one thing at a time. */
+.hello {
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.keep-going {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1rem 0.55rem;
+  background: #ffd21c;
+  color: #1b2350;
+  line-height: 1.3;
+  text-decoration: none;
+  --burnt: #23263a;
+}
+
+.keep-going b {
+  display: block;
+  font: 700 1.4rem/1 var(--font-poster), sans-serif;
+}
+
+.doors {
+  flex: 1;
+  min-height: 27rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* The two labels share the space that is left, so both fit on one screen. */
+.door {
+  flex: 1;
+  height: 0;
+}
+
+.door .label {
+  height: 100%;
+}
+
+.door-chapters {
+  --label-ground: #ffd21c;
+  --label-disc: #fbfbf6;
+  --label-rays: #d3222a;
+  --label-title: #1b2350;
+}
+
+:root[data-theme="dark"] .door-chapters {
+  --label-ground: #232b63;
+  --label-disc: #ffd21c;
+  --label-title: #ffd21c;
+}
+
+/* 5. Theme and chapter pages */
+
+.page {
+  min-height: 100svh;
+  padding: 0.75rem 1.5rem 2rem;
+}
+
+.back {
+  display: inline-block;
+  padding: 0.6rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back::before {
+  content: "‹ ";
+}
+
+.page .poster {
+  margin: 0.75rem 0 0.5rem;
+}
+
+.stack {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.stack ~ .small {
+  margin-top: 1rem;
+}
+
+/* A matchbox seen from the side, with its striking strip at the end. */
+.box-side {
+  display: flex;
+  align-items: stretch;
+  min-height: 60px;
+  border: 3px solid var(--box-edge);
+  font: 700 1.6rem/1 var(--font-poster), sans-serif;
+  text-decoration: none;
+}
+
+.box-side > span:first-child {
+  flex: 1;
+  padding: 1.05rem 1rem 0.7rem;
+}
+
+a.box-side:not(.open)::after {
+  content: "";
+  width: 38px;
+  border-left: 3px solid var(--box-edge);
+  background: radial-gradient(circle, #8a4a3a 2.2px, transparent 2.6px) 0 0 / 8px 8px #5a2a22;
+}
+
+.box-tray {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 0.75rem;
+  background: var(--tray);
+  border-left: 3px solid var(--box-edge);
+}
+
+.box-tray .match {
+  width: 12px;
+  height: 36px;
+}
+
+.yellow {
+  background: #ffd21c;
+  color: #1b2350;
+}
+
+.red {
+  background: #d3222a;
+  color: #ffd21c;
+}
+
+.navy {
+  background: #2c3577;
+  color: #ffd21c;
+}
+
+.paper {
+  background: #fbfbf6;
+  color: #d3222a;
+}
+
+.teal {
+  background: #3aa6a0;
+  color: #1b2350;
+}
+
+.not-yet {
+  align-items: center;
+  border: 2px dashed var(--line);
+  color: var(--quiet);
+}
+
+.not-yet small {
+  padding: 0.2rem 1rem 0;
+  font: 400 0.9375rem/1 var(--font-text), sans-serif;
+}
+
+.chapters {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.25rem;
+}
+
+.chapters a {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: 0.2rem 0.6rem;
+  padding: 0.9rem 0 0.7rem;
+  border-top: 2px solid var(--line);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.chapters a:hover span:not(.small) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chapters b {
+  grid-row: span 2;
+  font: 700 2.1rem/1 var(--font-poster), sans-serif;
+  color: var(--button);
+}
+
+.chapter .poster {
+  font-size: 3.25rem;
+}
+
+.chapter-line {
+  margin-bottom: 1.5rem;
+  font-size: 1.375rem;
+  line-height: 1.35;
+}
+
+.jump {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 4px;
+  padding: 0.25rem 0 1rem;
+}
+
+.jump a {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding-top: 3px;
+  border: 2px solid var(--line);
+  text-decoration: none;
+}
+
+.jump a:hover {
+  border-color: currentColor;
+}
+
+/* 6. One verse in its chapter. It shares its frame with the lesson below. */
+
+.reader .lesson-top h1 {
+  margin-left: auto;
+  font-weight: 400;
+}
+
+.reader-verse {
+  padding: 1.5rem 1.5rem 0;
+}
+
+.speaker {
+  font-weight: 600;
+}
+
+.english {
+  margin: 0.25rem 0 0.75rem;
+  font: 400 1.25rem/1.6 var(--font-verse), serif;
+  white-space: pre-line;
+}
+
+.edition-note summary {
+  display: inline-block;
+  min-width: 44px;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+
+.text-link {
+  align-self: flex-start;
+  padding: 0.6rem 0;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.turn {
+  margin-top: auto;
+  padding-top: 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem;
+}
+
+.turn a:first-child {
+  display: grid;
+  place-items: center;
+  padding: 0.2rem 1.25rem 0;
+  border: 2px solid var(--line);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* 7. The lesson. Phone first: one column, one thing at a time. */
 
 .lesson {
   min-height: 100svh;
@@ -391,7 +649,7 @@ h1:focus {
   margin-top: 1rem;
 }
 
-/* 6. The striker, and the page catching light */
+/* 8. The striker, and the page catching light */
 
 .striker {
   width: 100%;
@@ -484,7 +742,7 @@ h1:focus {
   }
 }
 
-/* 7. Go deeper */
+/* 9. Go deeper */
 
 .deeper {
   margin: 1.25rem 0 1.5rem;
@@ -554,40 +812,92 @@ h1:focus {
   padding: 0.75rem 0 1rem;
 }
 
-/* 8. Laptop: the picture and verse stay on the left, the lesson moves on the right. */
+/* 10. Laptop: the picture and verse stay on the left, the lesson moves on the right. */
 
 @media (min-width: 900px) {
-  .shelf {
+  .poster,
+  .chapter .poster {
+    font-size: 4.25rem;
+  }
+
+  .home {
+    padding: clamp(1.5rem, 5svh, 3.5rem) clamp(2rem, 6vw, 6rem);
+  }
+
+  .hello {
+    font-size: 1.3rem;
+  }
+
+  .keep-going {
+    width: 29rem;
+  }
+
+  .doors {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    min-height: 19rem;
+  }
+
+  .door {
+    height: min(100%, 62svh);
+  }
+
+  .door:hover {
+    transform: rotate(-1deg);
+  }
+
+  .page {
+    padding: 1.25rem clamp(2rem, 6vw, 6rem) 3rem;
+  }
+
+  /* The name on the left, the boxes on the right. */
+  .split {
     display: grid;
-    grid-template: 1fr auto auto 1fr / minmax(0, 24rem) minmax(0, 28rem);
-    justify-content: center;
-    column-gap: clamp(3rem, 9vw, 9rem);
-    row-gap: 1.75rem;
-    padding: 2rem 4rem;
+    grid-template: auto 1fr / 5fr 6fr;
+    column-gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: center;
   }
 
-  .shelf-words {
-    grid-area: 2 / 1;
+  .split .back {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 
-  .shelf h1 {
-    font-size: 4.5rem;
+  a.box-side:hover {
+    transform: translateX(6px);
   }
 
-  .shelf .theme-button {
-    position: absolute;
-    top: 1.25rem;
-    right: 1.5rem;
+  .chapters {
+    display: grid;
+    grid-template: repeat(9, auto) / 1fr 1fr;
+    grid-auto-flow: column;
+    column-gap: 4rem;
   }
 
-  .shelf-start {
-    grid-area: 3 / 1;
+  .chapter .main-button {
+    width: auto;
+    display: inline-block;
+    padding-inline: 2.5rem;
   }
 
-  .box {
-    grid-area: 1 / 2 / -1 / 2;
-    align-self: center;
-    width: min(100%, 68svh);
+  .reader-verse {
+    display: grid;
+    align-items: center;
+    padding: 1rem 3rem 4rem;
+  }
+
+  .reader .sanskrit {
+    margin: 0;
+    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  }
+
+  .english {
+    font-size: 1.4rem;
+  }
+
+  .turn {
+    margin-top: 0;
   }
 
   .lesson {

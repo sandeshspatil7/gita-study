@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anek_Devanagari, Khand, Tiro_Devanagari_Sanskrit } from "next/font/google";
+import { InkFilters } from "../components/Label.tsx";
 import "./globals.css";
 
 // The title shown in the browser tab and in search results.
@@ -31,7 +32,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: applyTheme }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <InkFilters />
+      </body>
     </html>
   );
 }

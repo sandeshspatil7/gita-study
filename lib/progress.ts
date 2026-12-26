@@ -1,10 +1,11 @@
-// Remembers lit matches in the reader's own browser. Nothing is sent anywhere.
+// Remembers lit matches, and the last place the reader was, in the reader's own browser. Nothing is sent anywhere.
 
 import { useSyncExternalStore } from "react";
 
 type Progress = {
   lit: string[]; // "fear-of-failure/1" means match 1 of that box is lit
   days: string[]; // the dates a match was struck, like "2026-12-26"
+  place?: string; // the last thing opened: "box:fear-of-failure" or "verse:2.47"
 };
 
 const KEY = "gita-study-progress";
@@ -24,27 +25,38 @@ function read(): string {
 
 function parse(saved: string): Progress {
   try {
-    const { lit, days } = JSON.parse(saved);
-    if (Array.isArray(lit) && Array.isArray(days)) return { lit, days };
+    const { lit, days, place } = JSON.parse(saved);
+    if (Array.isArray(lit) && Array.isArray(days)) {
+      return { lit, days, place: typeof place === "string" ? place : undefined };
+    }
   } catch {
     // Damaged data falls through to a fresh start.
   }
   return JSON.parse(EMPTY);
 }
 
-export function lightMatch(topic: string, match: number) {
-  const { lit, days } = parse(read());
-  const today = new Date().toLocaleDateString("en-CA"); // en-CA writes dates as 2026-12-26
-  memory = JSON.stringify({
-    lit: [...new Set([...lit, `${topic}/${match}`])],
-    days: [...new Set([...days, today])],
-  });
+function save(progress: Progress) {
+  memory = JSON.stringify(progress);
   try {
     localStorage.setItem(KEY, memory);
   } catch {
     // Kept in memory until the page closes.
   }
   window.dispatchEvent(new Event(CHANGED));
+}
+
+export function rememberPlace(place: string) {
+  save({ ...parse(read()), place });
+}
+
+export function lightMatch(topic: string, match: number) {
+  const { lit, days, place } = parse(read());
+  const today = new Date().toLocaleDateString("en-CA"); // en-CA writes dates as 2026-12-26
+  save({
+    lit: [...new Set([...lit, `${topic}/${match}`])],
+    days: [...new Set([...days, today])],
+    place,
+  });
 }
 
 function subscribe(update: () => void) {
@@ -63,4 +75,10 @@ export function useProgress(topic: string) {
     isLit: (match: number) => lit.includes(`${topic}/${match}`),
     daysShownUp: days.length,
   };
+}
+
+// The last place the reader was. People who lit a match before places were saved go back to that box.
+export function usePlace(): string | undefined {
+  const { lit, place } = parse(useSyncExternalStore(subscribe, read, () => EMPTY));
+  return place ?? (lit.length > 0 ? `box:${lit[lit.length - 1].split("/")[0]}` : undefined);
 }
