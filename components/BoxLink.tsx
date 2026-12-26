@@ -1,9 +1,9 @@
 "use client";
 
-// One topic in a theme. Its panels show how far the reader got, and it opens at the next unfinished one.
+// One topic in a theme. Its suns show how far the reader got, and it opens at the next unfinished one.
 
 import { useProgress } from "../lib/progress.ts";
-import { Panel } from "./Panels.tsx";
+import { Sun } from "./Sun.tsx";
 
 type Props = { slug: string; title: string; lessons: number };
 
@@ -15,9 +15,9 @@ export function BoxLink({ slug, title, lessons }: Props) {
   return (
     <a href={`/${slug}#${next}-situation`} className="box-side open">
       <span>{title}</span>
-      <span className="panels" role="img" aria-label={`${numbers.filter(isDone).length} of ${lessons} lessons done`}>
+      <span className="suns" role="img" aria-label={`${numbers.filter(isDone).length} of ${lessons} lessons done`}>
         {numbers.map((n) => (
-          <Panel key={n} done={isDone(n)} />
+          <Sun key={n} done={isDone(n)} />
         ))}
       </span>
     </a>

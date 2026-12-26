@@ -17,14 +17,14 @@ Then open http://localhost:3000.
 
 | File | Job |
 |---|---|
-| `app/page.tsx` | The home page: the scene, what the site is, an example, then the places to start. The quotes and links are in `components/home/content.ts` |
+| `app/page.tsx` | The home page: the scene at dusk, a question from real life, then other ways in. The links are in `components/home/content.ts` |
 | `app/themes/` | The five themes, and the topics inside each one |
 | `app/chapters/` | The chapter list, the chapter pages and the verse pages. A folder in square brackets, like `[verse]`, is a template filled once for each verse |
 | `app/fear-of-failure/page.tsx` | The topic's page. Picks its five verses out of the data |
 | `app/layout.tsx` | The frame around every page, and the typefaces |
 | `app/globals.css` | All the colours, sizes and layouts, for phone and laptop |
-| `components/` | The pieces of a page: the pictures, the progress panels, the lesson, "Go deeper" |
-| `public/art/` | The manga pictures of Krishna and Arjuna, made with AI (Canva). Names ending in `-day` and `-night` are two versions of one picture |
+| `components/` | The pieces of a page: the progress suns, the lesson, "Go deeper" |
+| `public/art/` | The pictures of Krishna and Arjuna, all made from one AI painting (Canva). The lesson picture comes in dusk and daylight |
 | `data/topics/` | The words of each lesson. Edit a line here to change it on the site |
 | `data/themes.ts` | The five themes and 28 topics. A topic opens once its lessons are written |
 | `data/chapters.ts` | One plain line on each chapter |

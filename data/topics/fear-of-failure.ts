@@ -7,7 +7,7 @@ export const fearOfFailure: Topic = {
   slug: "fear-of-failure",
   title: "Fear of failure",
   closing:
-    "All five panels, in full colour. If a setback is sitting heavily on you, tell someone you trust. These lessons will be here.",
+    "All five suns are up. If a setback is sitting heavily on you, tell someone you trust. These lessons will be here.",
   lessons: [
     {
       verse: "2.47",
@@ -22,7 +22,7 @@ export const fearOfFailure: Topic = {
         { say: "Deciding I never wanted that job", reply: "Sometimes it feels easier to stop wanting something than to wait for it." },
       ],
       meaning: {
-        lead: "You control the prep. You don’t control the placement committee.",
+        lead: "You control the work, not the result.",
         rest: "Give the prep everything, then let go. And don’t swing the other way: not controlling the result is no reason to stop trying.",
       },
     },

@@ -59,7 +59,7 @@ export function finishLesson(topic: string, lesson: number) {
   });
 }
 
-// "Start over" on one topic. Its panels empty, and the home page stops offering to continue it.
+// "Start over" on one topic. Its suns go down, and the home page stops offering to continue it.
 export function clearBox(topic: string) {
   const { lit, days, place } = parse(read());
   save({

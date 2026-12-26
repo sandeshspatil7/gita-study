@@ -59,7 +59,7 @@ export function ResetAll() {
   const { lit, place } = useSaved();
   if (lit.length === 0 && !place) return null;
   return (
-    <footer className="saved-note">
+    <div className="saved-note">
       <p className="small">Your progress is saved in this browser, on this device. We never see it.</p>
       <AskFirst
         label="Reset all"
@@ -67,6 +67,6 @@ export function ResetAll() {
         yes="Yes, reset all"
         onYes={clearAll}
       />
-    </footer>
+    </div>
   );
 }

@@ -4,7 +4,7 @@
 
 import { themes, writtenBoxes } from "../data/themes.ts";
 import { usePlace, useProgress } from "../lib/progress.ts";
-import { Panel } from "./Panels.tsx";
+import { Sun } from "./Sun.tsx";
 
 const boxes = themes.flatMap(writtenBoxes);
 
@@ -24,9 +24,9 @@ export function KeepGoing() {
           {next ? `${box.title}, ${left} to go.` : box.title}
           {daysShownUp > 1 && ` You showed up ${daysShownUp} days.`}
         </span>
-        <span className="panels">
+        <span className="suns">
           {numbers.map((n) => (
-            <Panel key={n} done={isDone(n)} />
+            <Sun key={n} done={isDone(n)} />
           ))}
         </span>
       </a>
