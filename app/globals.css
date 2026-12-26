@@ -306,11 +306,43 @@ h1:focus {
   padding: 0.75rem 1.5rem 2rem;
 }
 
-.back {
-  display: inline-block;
+/* The way out, on every page but home. */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+}
+
+.levels {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
+  align-items: center;
+}
+
+.levels span {
+  color: var(--quiet);
+}
+
+.levels a {
   padding: 0.6rem 0;
   font-weight: 600;
   text-decoration: none;
+}
+
+.levels a:hover,
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.back {
+  min-height: 44px;
+  padding-right: 1rem;
+  font-weight: 600;
 }
 
 .back::before {
@@ -464,9 +496,10 @@ a.box-side:not(.open)::after {
 
 /* 6. One verse in its chapter. It shares its frame with the lesson below. */
 
-.reader .lesson-top h1 {
-  margin-left: auto;
+.reader-verse h1 {
+  margin-bottom: 0.75rem;
   font-weight: 400;
+  text-align: center;
 }
 
 .reader-verse {
@@ -497,6 +530,11 @@ a.box-side:not(.open)::after {
   text-underline-offset: 4px;
 }
 
+.skip {
+  align-self: center;
+  text-decoration: underline;
+}
+
 .turn {
   margin-top: auto;
   padding-top: 1rem;
@@ -522,26 +560,40 @@ a.box-side:not(.open)::after {
   flex-direction: column;
 }
 
-.lesson-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+.lesson .top-bar {
   padding: 0.75rem 1.5rem 0.5rem;
   position: relative;
   z-index: 1;
 }
 
-.lesson-top > a {
-  padding: 0.6rem 0;
-  font-weight: 600;
-  text-decoration: none;
+/* On a phone, Back and the matches get a line of their own. */
+.lesson-moves {
+  order: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .lesson-matches {
   display: flex;
   gap: 3px;
-  margin-left: auto;
+}
+
+/* A matchstick is thin, so the space around it can be tapped too. */
+.lesson-matches a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  padding: 0.4rem 0 0.2rem;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+.lesson-matches a:hover span {
+  text-decoration: underline;
 }
 
 .lesson-matches .match {
@@ -550,8 +602,13 @@ a.box-side:not(.open)::after {
 }
 
 /* The match in use sticks out a little. */
-.lesson-matches .now {
-  transform: translateY(-7px);
+.lesson-matches [aria-current] .match {
+  transform: translateY(-5px);
+}
+
+.lesson-matches [aria-current] span {
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .lesson-art {
@@ -859,9 +916,8 @@ a.box-side:not(.open)::after {
     align-items: center;
   }
 
-  .split .back {
+  .split .top-bar {
     grid-column: 1 / -1;
-    justify-self: start;
   }
 
   a.box-side:hover {
@@ -883,7 +939,7 @@ a.box-side:not(.open)::after {
 
   .reader-verse {
     display: grid;
-    align-items: center;
+    align-content: center;
     padding: 1rem 3rem 4rem;
   }
 
@@ -905,9 +961,16 @@ a.box-side:not(.open)::after {
     grid-template: auto 1fr / 1fr 1fr;
   }
 
-  .lesson-top {
+  .lesson .top-bar {
     grid-column: 1 / -1;
-    padding: 1.25rem 1.5rem 0.5rem 3rem;
+    padding: 1.25rem 3rem 0.5rem;
+  }
+
+  .lesson-moves {
+    order: 0;
+    width: auto;
+    gap: 1rem;
+    margin-right: 1rem;
   }
 
   .lesson-art,

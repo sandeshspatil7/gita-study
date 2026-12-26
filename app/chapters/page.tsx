@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TopBar } from "../../components/TopBar.tsx";
 import { chapterLines } from "../../data/chapters.ts";
 import { versesIn } from "../../lib/verses.ts";
 
@@ -13,9 +14,7 @@ export const metadata: Metadata = {
 export default function ChaptersPage() {
   return (
     <main className="page">
-      <Link href="/" className="back">
-        Home
-      </Link>
+      <TopBar />
       <h1 className="poster">Chapter by chapter</h1>
       <p>New here? Start at 1, where the story begins.</p>
       <ol className="chapters">
