@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { StartReading } from "../../../components/StartReading.tsx";
+import { TopBar } from "../../../components/TopBar.tsx";
 import { chapterLines } from "../../../data/chapters.ts";
 import { verseAddress, versesIn } from "../../../lib/verses.ts";
 
@@ -27,9 +28,7 @@ export default async function ChapterPage({ params }: Props) {
 
   return (
     <main className="page chapter">
-      <Link href="/chapters" className="back">
-        All chapters
-      </Link>
+      <TopBar levels={[{ href: "/chapters", title: "Chapters" }]} />
       <h1 className="poster">Chapter {chapter}</h1>
       <p className="chapter-line">{chapterLines[chapter - 1]}</p>
       <StartReading chapter={chapter} />

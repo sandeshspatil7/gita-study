@@ -4,9 +4,10 @@
 // situation → reply → verse → (strike) → meaning → again → done
 //
 // The address remembers the screen, like /fear-of-failure#2-verse,
-// so the phone's back button goes back one screen instead of leaving the lesson.
+// so the phone's back button and our own Back both go back one screen.
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Topic } from "../data/topics/topic.ts";
 import { lightMatch, rememberPlace, useProgress } from "../lib/progress.ts";
@@ -16,7 +17,7 @@ import { Label } from "./Label.tsx";
 import { Match } from "./Match.tsx";
 import { lotus } from "./pictures.tsx";
 import { Striker } from "./Striker.tsx";
-import { ThemeButton } from "./ThemeButton.tsx";
+import { type Level, TopBar } from "./TopBar.tsx";
 
 // Only the parts of a verse record that a lesson shows.
 export type LessonVerse = {
@@ -33,6 +34,13 @@ type Step = (typeof STEPS)[number];
 
 function goTo(match: number, step: Step) {
   window.location.hash = `${match}-${step}`;
+}
+
+// True when the page before this one was also ours, so going back stays on the site.
+// Browsers without the Navigation API only tell us which page linked here.
+function cameFromOurSite(): boolean {
+  const { navigation } = window as { navigation?: { canGoBack: boolean } };
+  return navigation ? navigation.canGoBack : document.referrer.startsWith(window.location.origin);
 }
 
 function subscribeToAddress(update: () => void) {
@@ -59,7 +67,10 @@ const AGAIN = {
   changed: { say: "Changed my mind", reply: "Good. That’s the match doing its job." },
 };
 
-export function Lessons({ topic, verses }: { topic: Topic; verses: LessonVerse[] }) {
+type Props = { topic: Topic; theme: Level; verses: LessonVerse[] };
+
+export function Lessons({ topic, theme, verses }: Props) {
+  const router = useRouter();
   const total = topic.lessons.length;
   const place = usePlace(total);
   const { match } = place;
@@ -99,6 +110,15 @@ export function Lessons({ topic, verses }: { topic: Topic; verses: LessonVerse[]
     goTo(match, "meaning");
   }, [topic.slug, match]);
 
+  // Back does what the browser's button does. Someone who opened a shared link has nothing
+  // to go back to, so they get the screen before this one, or the theme.
+  function goBack() {
+    const before = STEPS[STEPS.indexOf(step) - 1];
+    if (cameFromOurSite()) window.history.back();
+    else if (before) window.location.replace(`#${match}-${before}`);
+    else router.replace(theme.href);
+  }
+
   const numbers = topic.lessons.map((_, i) => i + 1);
   const litCount = numbers.filter(isLit).length;
   const allLit = litCount === total;
@@ -109,17 +129,27 @@ export function Lessons({ topic, verses }: { topic: Topic; verses: LessonVerse[]
 
   return (
     <main className="lesson" data-step={step}>
-      <header className="lesson-top">
-        <Link href="/">Close the box</Link>
-        <div className="lesson-matches" role="img" aria-label={`Match ${match} of ${total}, ${litCount} lit`}>
-          {numbers.map((n) => (
-            <span key={n} className={n === match ? "now" : undefined}>
-              <Match lit={isLit(n)} flame={n === match && step === "meaning"} />
-            </span>
-          ))}
+      <TopBar levels={[theme]}>
+        <div className="lesson-moves">
+          <button type="button" className="back" onClick={goBack}>
+            Back
+          </button>
+          {/* Each match opens its own lesson, in any order. */}
+          <nav className="lesson-matches" aria-label="The five lessons">
+            {numbers.map((n) => (
+              <a
+                key={n}
+                href={`#${n}-situation`}
+                aria-label={`Lesson ${n}${isLit(n) ? ", match lit" : ""}`}
+                aria-current={n === match ? "step" : undefined}
+              >
+                <Match lit={isLit(n)} flame={n === match && step === "meaning"} />
+                <span>{n}</span>
+              </a>
+            ))}
+          </nav>
         </div>
-        <ThemeButton />
-      </header>
+      </TopBar>
 
       {/* On a laptop this side stays put. On a phone it only shows on the verse screen. */}
       <section className="lesson-art">
@@ -174,6 +204,18 @@ export function Lessons({ topic, verses }: { topic: Topic; verses: LessonVerse[]
               Verse {verse.id}
             </h1>
             <Striker onLit={onLit} />
+            {isLit(match) && (
+              <button
+                type="button"
+                className="text-link skip"
+                onClick={() => {
+                  setJustStruck(false);
+                  goTo(match, "meaning");
+                }}
+              >
+                Skip to the meaning
+              </button>
+            )}
           </>
         )}
 

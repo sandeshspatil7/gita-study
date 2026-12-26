@@ -1,8 +1,8 @@
 // One theme, such as "/themes/work-and-purpose". It lists the boxes that are ready to open.
 
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BoxLink } from "../../../components/BoxLink.tsx";
+import { TopBar } from "../../../components/TopBar.tsx";
 import { themes, writtenBoxes } from "../../../data/themes.ts";
 
 type Props = { params: Promise<{ theme: string }> };
@@ -29,9 +29,7 @@ export default async function ThemePage(props: Props) {
 
   return (
     <main className="page split">
-      <Link href="/themes" className="back">
-        All themes
-      </Link>
+      <TopBar levels={[{ href: "/themes", title: "Themes" }]} />
       <div>
         <h1 className="poster">{theme.title}</h1>
         <p>Each box has five short lessons.</p>

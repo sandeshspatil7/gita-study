@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RememberPlace } from "../../../../components/RememberPlace.tsx";
-import { ThemeButton } from "../../../../components/ThemeButton.tsx";
+import { TopBar } from "../../../../components/TopBar.tsx";
 import { chapterLines } from "../../../../data/chapters.ts";
 import sources from "../../../../data/sources.json";
 import { themes, writtenBoxes } from "../../../../data/themes.ts";
@@ -42,7 +42,10 @@ export default async function VersePage({ params }: Props) {
   });
 
   const last = place === all.length - 1;
-  const back = place > 0 ? verseAddress(all[place - 1].id) : `/chapters/${chapter}`;
+  const previous =
+    place > 0
+      ? { href: verseAddress(all[place - 1].id), words: "Previous" }
+      : { href: `/chapters/${chapter}`, words: `Chapter ${chapter}` };
   let next = { href: "/", words: "That’s the whole Gita" };
   if (!last) next = { href: verseAddress(all[place + 1].id), words: "Next verse" };
   else if (Number(chapter) < chapterLines.length) {
@@ -52,18 +55,17 @@ export default async function VersePage({ params }: Props) {
   return (
     <main className="lesson reader">
       <RememberPlace place={`verse:${record.id}`} />
-      <header className="lesson-top">
-        <Link href={`/chapters/${chapter}`} className="back">
-          Chapter {chapter}
-        </Link>
-        <h1 className="small">
-          <span className="only-for-screen-readers">Verse </span>
-          {verse} of {all.length}
-        </h1>
-        <ThemeButton />
-      </header>
+      <TopBar
+        levels={[
+          { href: "/chapters", title: "Chapters" },
+          { href: `/chapters/${chapter}`, title: `Chapter ${chapter}` },
+        ]}
+      />
 
       <section className="reader-verse">
+        <h1 className="small">
+          Verse {verse} of {all.length}
+        </h1>
         <p className="sanskrit" lang="sa">
           {record.sanskrit.text.split("\n").map((line) => (
             <span key={line}>{line}</span>
@@ -102,7 +104,7 @@ export default async function VersePage({ params }: Props) {
           </a>
         ))}
         <nav className="turn" aria-label="Verses">
-          <Link href={back}>Back</Link>
+          <Link href={previous.href}>{previous.words}</Link>
           <Link href={next.href} className="main-button">
             {next.words}
           </Link>
