@@ -1,4 +1,4 @@
-// The home page, at the address "/". A manga page: the scene, what the site is, one example, then places to start.
+// The home page, at the address "/". The scene, what the site is, one example, then places to start.
 
 import Link from "next/link";
 import { Art } from "../components/Art.tsx";
@@ -19,54 +19,49 @@ export default function HomePage() {
         <ThemeButton />
       </div>
 
-      <div className="manga">
-        <figure className="frame scene">
+      <section className="opening">
+        <div className="frame scene">
           <Art
             name="chariot"
             nightToo
             alt="Arjuna sits in his chariot with his head in his hand and his bow slipping. Krishna stands behind him, holding the reins, with a calm smile."
           />
-          <blockquote className="bubble">
+        </div>
+        <div>
+          <h1 className="poster">The hero can’t get up.</h1>
+          <blockquote>
             “{arjunaSays.words}…” <cite>Arjuna, {arjunaSays.verse}</cite>
           </blockquote>
-        </figure>
-
-        <header className="opening">
-          <h1 className="poster">The hero can’t get up.</h1>
           <p>His charioteer is Krishna. What they say to each other next is the Bhagavad Gita.</p>
-        </header>
+        </div>
+      </section>
 
-        <figure className="frame field">
-          <Art name="armies" alt="Two huge armies face each other, with one small chariot alone in the middle." />
-          <figcaption className="caption">Two armies. Everyone is waiting for him.</figcaption>
-        </figure>
+      <section>
+        <h2>What is this site?</h2>
+        <p>
+          The Gita is one long conversation: 18 chapters, 701 verses. Here you listen in a few minutes at a time. Pick
+          what’s bothering you, read one verse, and see what it means in plain words.
+        </p>
+      </section>
 
-        <section className="about">
-          <h2>What is this site?</h2>
-          <p>
-            The Bhagavad Gita is one long conversation: 18 chapters, 701 verses. Arjuna is stuck. Krishna helps him see.
-            This site lets you listen in, a few minutes at a time, starting from whatever you’re stuck on.
-          </p>
-          <ol>
-            <li>Pick what’s bothering you.</li>
-            <li>Read one verse.</li>
-            <li>See what it means, in plain words.</li>
-          </ol>
-        </section>
-
-        <section className="frame example" aria-label="An example">
-          <p className="caption">You: {example.situation}</p>
-          <blockquote className="bubble">
+      <section className="example">
+        <h2>For example</h2>
+        <p>{example.situation}</p>
+        <div className="answer">
+          <div className="frame">
+            <Art name="krishna-blue" nightToo alt="Krishna, smiling, with one hand open as he explains." />
+          </div>
+          <blockquote>
             “{krishnaSays.words}…”
             <cite>Krishna to Arjuna, {krishnaSays.verse}, in Annie Besant’s English</cite>
           </blockquote>
-          <Art name="krishna-blue" nightToo alt="Krishna, smiling, with one hand open as he explains." />
-          <p className="caption ours">In our words: {example.meaning.lead}</p>
-        </section>
-      </div>
+        </div>
+        <p className="ours">In our words: {example.meaning.lead}</p>
+      </section>
 
-      <h2>Where are you stuck?</h2>
-      <ul className="starts">
+      <section>
+        <h2>Where are you stuck?</h2>
+        <ul className="starts">
         {starts.map((start) => (
           <li key={start.href}>
             <Link href={start.href} className="start">
@@ -75,7 +70,8 @@ export default function HomePage() {
             </Link>
           </li>
         ))}
-      </ul>
+        </ul>
+      </section>
 
       <section className="surprise">
         <div>
