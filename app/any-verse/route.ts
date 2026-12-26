@@ -1,4 +1,4 @@
-// One small file with every verse in English, made when the site is built. The "Surprise me" match picks from it.
+// One small file with every verse in English, made when the site is built. "Open any verse" picks from it.
 
 import verses from "../../data/verses.json";
 import type { VerseRecord } from "../../scripts/verse-record.ts";

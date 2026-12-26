@@ -1,4 +1,4 @@
-// One theme, such as "/themes/work-and-purpose". It lists the boxes that are ready to open.
+// One theme, such as "/themes/work-and-purpose". It lists the topics that are ready to open.
 
 import type { Metadata } from "next";
 import { BoxLink } from "../../../components/BoxLink.tsx";
@@ -33,19 +33,19 @@ export default async function ThemePage(props: Props) {
       <TopBar levels={[{ href: "/themes", title: "Themes" }]} />
       <div>
         <h1 className="poster">{theme.title}</h1>
-        <p>Each box has five short lessons.</p>
+        <p>Each topic has five short lessons.</p>
       </div>
       <div>
         <ul className="stack">
           {writtenBoxes(theme).map((box) => (
             <li key={box.slug}>
-              <BoxLink slug={box.slug} title={box.title} lessons={box.lessons.length} colour={theme.colour} />
+              <BoxLink slug={box.slug} title={box.title} lessons={box.lessons.length} />
               <StartOver slug={box.slug} title={box.title} />
             </li>
           ))}
         </ul>
         {later.length > 0 && <p className="small">Coming later: {later.join(", ")}.</p>}
-        <p className="small">We picked the verses for each box. The Gita doesn’t group them this way.</p>
+        <p className="small">We picked the verses for each topic. The Gita doesn’t group them this way.</p>
       </div>
     </main>
   );

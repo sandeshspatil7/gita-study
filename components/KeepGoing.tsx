@@ -4,29 +4,29 @@
 
 import { themes, writtenBoxes } from "../data/themes.ts";
 import { usePlace, useProgress } from "../lib/progress.ts";
-import { Match } from "./Match.tsx";
+import { Panel } from "./Panels.tsx";
 
 const boxes = themes.flatMap(writtenBoxes);
 
 export function KeepGoing() {
   const [kind, name] = usePlace()?.split(":") ?? [];
   const box = kind === "box" ? boxes.find((topic) => topic.slug === name) : undefined;
-  const { isLit, daysShownUp } = useProgress(box?.slug ?? "");
+  const { isDone, daysShownUp } = useProgress(box?.slug ?? "");
 
   if (box) {
     const numbers = box.lessons.map((_, i) => i + 1);
-    const next = numbers.find((n) => !isLit(n));
-    const left = numbers.filter((n) => !isLit(n)).length;
+    const next = numbers.find((n) => !isDone(n));
+    const left = numbers.filter((n) => !isDone(n)).length;
     return (
       <a className="keep-going" href={next ? `/${box.slug}#${next}-situation` : "/themes"}>
         <span>
-          <b>{next ? "Keep going" : "All five matches are lit"}</b>
+          <b>{next ? "Keep going" : "All five lessons done"}</b>
           {next ? `${box.title}, ${left} to go.` : box.title}
           {daysShownUp > 1 && ` You showed up ${daysShownUp} days.`}
         </span>
-        <span className="lesson-matches">
+        <span className="panels">
           {numbers.map((n) => (
-            <Match key={n} lit={isLit(n)} />
+            <Panel key={n} done={isDone(n)} />
           ))}
         </span>
       </a>

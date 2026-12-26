@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Anek_Devanagari, Khand, Tiro_Devanagari_Sanskrit } from "next/font/google";
-import { InkFilters } from "../components/Label.tsx";
+import { Comic_Neue, Dela_Gothic_One, Tiro_Devanagari_Sanskrit } from "next/font/google";
 import "./globals.css";
 
 // The title shown in the browser tab and in search results.
@@ -9,9 +8,9 @@ export const metadata: Metadata = {
   description: "The Bhagavad Gita for real life, one verse at a time.",
 };
 
-// Three typefaces, all made for Indian scripts. Next.js downloads them once, when the site is built.
-const khand = Khand({ weight: ["600", "700"], subsets: ["devanagari", "latin"], variable: "--font-poster" });
-const anek = Anek_Devanagari({ subsets: ["devanagari", "latin", "latin-ext"], variable: "--font-text" });
+// Three typefaces: a heavy one for titles, a comic one for text, and one made for Sanskrit verses. Next.js downloads them once, when the site is built.
+const dela = Dela_Gothic_One({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-poster" });
+const comic = Comic_Neue({ weight: "700", subsets: ["latin"], variable: "--font-text" });
 const tiro = Tiro_Devanagari_Sanskrit({
   weight: "400",
   subsets: ["devanagari", "latin", "latin-ext"],
@@ -28,13 +27,12 @@ const applyTheme = `
 // The frame around every page. Each page is placed where {children} is.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${khand.variable} ${anek.variable} ${tiro.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${dela.variable} ${comic.variable} ${tiro.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: applyTheme }} />
       </head>
       <body>
         {children}
-        <InkFilters />
       </body>
     </html>
   );

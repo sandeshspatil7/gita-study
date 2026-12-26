@@ -1,10 +1,10 @@
-// Remembers lit matches, and the last place the reader was, in the reader's own browser. Nothing is sent anywhere.
+// Remembers finished lessons, and the last place the reader was, in the reader's own browser. Nothing is sent anywhere.
 
 import { useSyncExternalStore } from "react";
 
 type Progress = {
-  lit: string[]; // "fear-of-failure/1" means match 1 of that box is lit
-  days: string[]; // the dates a match was struck, like "2026-12-26"
+  lit: string[]; // "fear-of-failure/1" means lesson 1 is done. Called "lit" since lessons were matches; renaming it would lose saved progress
+  days: string[]; // the dates a lesson was finished, like "2026-12-26"
   place?: string; // the last thing opened: "box:fear-of-failure" or "verse:2.47"
 };
 
@@ -49,21 +49,21 @@ export function rememberPlace(place: string) {
   save({ ...parse(read()), place });
 }
 
-export function lightMatch(topic: string, match: number) {
+export function finishLesson(topic: string, lesson: number) {
   const { lit, days, place } = parse(read());
   const today = new Date().toLocaleDateString("en-CA"); // en-CA writes dates as 2026-12-26
   save({
-    lit: [...new Set([...lit, `${topic}/${match}`])],
+    lit: [...new Set([...lit, `${topic}/${lesson}`])],
     days: [...new Set([...days, today])],
     place,
   });
 }
 
-// "Start over" on one box. Its matches go out, and the home page stops offering to continue it.
+// "Start over" on one topic. Its panels empty, and the home page stops offering to continue it.
 export function clearBox(topic: string) {
   const { lit, days, place } = parse(read());
   save({
-    lit: lit.filter((match) => !match.startsWith(`${topic}/`)),
+    lit: lit.filter((lesson) => !lesson.startsWith(`${topic}/`)),
     days,
     place: place === `box:${topic}` ? undefined : place,
   });
@@ -88,16 +88,16 @@ export function useSaved(): Progress {
   return parse(useSyncExternalStore(subscribe, read, () => EMPTY));
 }
 
-// Gives a component the lit matches of one box, and redraws it when one more is lit.
+// Gives a component the finished lessons of one topic, and redraws it when one more is done.
 export function useProgress(topic: string) {
   const { lit, days } = useSaved();
   return {
-    isLit: (match: number) => lit.includes(`${topic}/${match}`),
+    isDone: (lesson: number) => lit.includes(`${topic}/${lesson}`),
     daysShownUp: days.length,
   };
 }
 
-// The last place the reader was. People who lit a match before places were saved go back to that box.
+// The last place the reader was. People who finished a lesson before places were saved go back to that topic.
 export function usePlace(): string | undefined {
   const { lit, place } = useSaved();
   return place ?? (lit.length > 0 ? `box:${lit[lit.length - 1].split("/")[0]}` : undefined);
