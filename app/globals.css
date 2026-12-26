@@ -1018,3 +1018,276 @@ a.box-side:not(.open)::after {
     border-color: currentColor;
   }
 }
+
+/* 11. The three home pages to choose from */
+
+.switch {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #1b2350;
+  color: #fbfbf6;
+}
+
+.switch button {
+  min-height: 44px;
+  padding: 0.3rem 0.9rem 0;
+}
+
+.switch [aria-pressed="true"] {
+  font-weight: 700;
+  box-shadow: inset 0 -4px #ffd21c;
+}
+
+.ink-a {
+  --ground: #d3222a;
+  --on: #ffffff;
+  --label-disc: #ffd21c;
+  --label-petal: #d3222a;
+}
+
+.ink-b {
+  --ground: #ffd21c;
+  --on: #1b2350;
+  --label-disc: #fbfbf6;
+  --label-petal: #d3222a;
+}
+
+.ink-c {
+  --ground: #3aa6a0;
+  --on: #151a3d;
+  --label-disc: #ffd21c;
+  --label-petal: #d3222a;
+}
+
+.ink-d {
+  --ground: #2c3577;
+  --on: #ffffff;
+  --label-disc: #ffd21c;
+  --label-petal: #d3222a;
+}
+
+.new-home {
+  padding: 1.25rem 1.5rem 2.5rem;
+  max-width: 82rem;
+  margin: 0 auto;
+}
+
+.new-home .hello {
+  display: none;
+}
+
+.new-home .keep-going {
+  margin-top: 1rem;
+}
+
+.new-home h2 {
+  font: 700 2.2rem/1 var(--font-poster), sans-serif;
+}
+
+.new-home > h2 {
+  margin-top: 2.25rem;
+}
+
+.new-home > p {
+  max-width: 38rem;
+  margin-top: 0.5rem;
+  text-wrap: pretty;
+}
+
+.print {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The story is a comic strip. On a phone you swipe it, and the next picture peeks in. */
+.story {
+  list-style: none;
+  margin: 1.25rem -1.5rem 0;
+  padding: 0 1.5rem;
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 1.5rem;
+}
+
+.story li {
+  flex: 0 0 82%;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  border: 3px solid #1b2350;
+  background: var(--ground);
+}
+
+.story .print {
+  padding: 0.75rem 1.5rem 0.5rem;
+}
+
+.story p {
+  flex: 1;
+  padding: 0.8rem 1rem 0.6rem;
+  border-top: 3px solid #1b2350;
+  background: #fbfbf6;
+  color: #1b2350;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.story small {
+  font-size: 0.9375rem;
+  color: #565d7c;
+  white-space: nowrap;
+}
+
+.starts {
+  list-style: none;
+  margin-top: 1.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.start,
+.what summary {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+  border: 3px solid #1b2350;
+  background: var(--ground);
+  color: var(--on);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.start b,
+.what summary b {
+  display: block;
+  margin-bottom: 0.2rem;
+  font: 700 1.7rem/1 var(--font-poster), sans-serif;
+}
+
+.surprise {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 3px solid #1b2350;
+  background: #fbfbf6;
+  color: #1b2350;
+  display: grid;
+  gap: 1rem;
+}
+
+.any-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.any-moves .text-link {
+  text-decoration: underline;
+}
+
+.what {
+  margin-top: 1.25rem;
+}
+
+.what summary {
+  height: auto;
+  background: #fbfbf6;
+  color: #1b2350;
+  list-style: none;
+  cursor: pointer;
+}
+
+.what summary::-webkit-details-marker {
+  display: none;
+}
+
+.shelf .starts {
+  margin-top: 0.6rem;
+}
+
+.new-home .short {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.strike .surprise {
+  background: #ffd21c;
+  padding: 1.5rem 1.25rem;
+}
+
+.strike .surprise .striker-strip {
+  height: 84px;
+}
+
+.strike .surprise .striker-match {
+  top: 38px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .start:hover .print,
+  .what summary:hover .print {
+    transform: rotate(-5deg) scale(1.05);
+  }
+}
+
+@media (min-width: 900px) {
+  .new-home {
+    padding: 2rem 3rem 4rem;
+  }
+
+  .story {
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .story li {
+    flex: 1;
+  }
+
+  .story p {
+    font-size: 1.0625rem;
+  }
+
+  .starts {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .starts li {
+    grid-column: span 2;
+  }
+
+  /* The first two boxes are the biggest, so five fill the rows evenly. */
+  .starts li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .starts li:nth-child(-n + 2) .start {
+    grid-template-columns: 11rem 1fr;
+    font-size: 1.25rem;
+  }
+
+  .starts li:nth-child(-n + 2) b {
+    font-size: 2.4rem;
+  }
+
+  .surprise {
+    grid-template-columns: 1fr 1.6fr;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 1.75rem 2rem;
+  }
+
+  .strike .surprise {
+    padding: 3rem 2.5rem;
+  }
+}
