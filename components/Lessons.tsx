@@ -1,9 +1,9 @@
 "use client";
 
 // Runs the lessons of one topic, one screen at a time:
-// situation → reply → verse → (Krishna turns blue) → meaning → again → done
+// situation → reply → verse → (dusk turns to daylight) → meaning → again → done
 //
-// The address remembers the screen, like /fear-of-failure#2-verse,
+// The address remembers the screen, like /fear-of-failure#2-verse, and a reply's pick, like #2-reply-1,
 // so the phone's back button and our own Back both go back one screen.
 
 import Link from "next/link";
@@ -12,10 +12,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Topic } from "../data/topics/topic.ts";
 import { finishLesson, rememberPlace, useProgress } from "../lib/progress.ts";
 import type { Chunk } from "../scripts/verse-record.ts";
-import { Art } from "./Art.tsx";
 import { GoDeeper } from "./GoDeeper.tsx";
-import { Panel } from "./Panels.tsx";
 import { StartOver } from "./StartOver.tsx";
+import { Sun } from "./Sun.tsx";
 import { type Level, TopBar } from "./TopBar.tsx";
 
 // Only the parts of a verse record that a lesson shows.
@@ -31,8 +30,8 @@ export type LessonVerse = {
 const STEPS = ["situation", "reply", "verse", "meaning", "again", "done"] as const;
 type Step = (typeof STEPS)[number];
 
-function goTo(current: number, step: Step) {
-  window.location.hash = `${current}-${step}`;
+function goTo(current: number, step: Step, pick?: number) {
+  window.location.hash = pick === undefined ? `${current}-${step}` : `${current}-${step}-${pick + 1}`;
 }
 
 // True when the page before this one was also ours, so going back stays on the site.
@@ -48,17 +47,17 @@ function subscribeToAddress(update: () => void) {
 }
 
 // Reads "#2-verse" from the address. Anything unexpected starts at the first situation.
-function usePlace(total: number): { current: number; step: Step } {
+function usePlace(total: number): { current: number; step: Step; pick?: number } {
   const hash = useSyncExternalStore(
     subscribeToAddress,
     () => window.location.hash,
     () => "",
   );
-  const [number, name] = hash.slice(1).split("-");
+  const [number, name, choice] = hash.slice(1).split("-");
   const current = Number(number);
   const step = STEPS.find((s) => s === name);
   if (!Number.isInteger(current) || current < 1 || current > total) return { current: 1, step: "situation" };
-  return { current, step: step ?? "situation" };
+  return { current, step: step ?? "situation", pick: choice ? Number(choice) - 1 : undefined };
 }
 
 const AGAIN = {
@@ -80,10 +79,11 @@ export function Lessons({ topic, theme, verses }: Props) {
   // What the reader chose, by lesson number. Only needed until the page is closed.
   const [picks, setPicks] = useState<Record<number, number>>({});
   const [answers, setAnswers] = useState<Record<number, keyof typeof AGAIN>>({});
-  const pick = lesson.picks[picks[current]];
+  const pickNumber = place.pick ?? picks[current];
+  const pick = lesson.picks[pickNumber];
   const answer = AGAIN[answers[current]];
 
-  // After a refresh there is no pick to reply to, so ask again.
+  // Without a pick there is nothing to reply to, so ask first.
   let step = place.step;
   if (step === "reply" && !pick) step = "situation";
   if (step === "done" && !answer) step = "again";
@@ -102,13 +102,18 @@ export function Lessons({ topic, theme, verses }: Props) {
   // The home page offers to continue from here.
   useEffect(() => rememberPlace(`box:${topic.slug}`), [topic.slug]);
 
+  function showVerse() {
+    setPicks({ ...picks, [current]: pickNumber });
+    goTo(current, "verse");
+  }
+
   function showMeaning() {
     finishLesson(topic.slug, current);
     goTo(current, "meaning");
   }
 
-  const krishnaSpeaks = step !== "situation" && step !== "reply";
-  const inColour = krishnaSpeaks && step !== "verse";
+  const verseShown = step !== "situation" && step !== "reply";
+  const sky = verseShown && step !== "verse" ? "day" : "dusk";
 
   // Back does what the browser's button does. Someone who opened a shared link has nothing
   // to go back to, so they get the screen before this one, or the theme.
@@ -128,14 +133,14 @@ export function Lessons({ topic, theme, verses }: Props) {
     : (numbers.find((n) => n > current && !isDone(n)) ?? numbers.find((n) => !isDone(n)));
 
   return (
-    <main className="lesson" data-step={step}>
+    <main className="lesson" data-step={step} data-sky={sky}>
       <TopBar levels={[theme]}>
         <div className="lesson-moves">
           <button type="button" className="back" onClick={goBack}>
             Back
           </button>
-          {/* Each panel opens its own lesson, in any order. */}
-          <nav className="panels" aria-label="The five lessons">
+          {/* Each sun opens its own lesson, in any order. */}
+          <nav className="suns" aria-label="The five lessons">
             {numbers.map((n) => (
               <a
                 key={n}
@@ -143,7 +148,7 @@ export function Lessons({ topic, theme, verses }: Props) {
                 aria-label={`Lesson ${n}${isDone(n) ? ", done" : ""}`}
                 aria-current={n === current ? "step" : undefined}
               >
-                <Panel done={isDone(n)} />
+                <Sun done={isDone(n)} />
                 <span>{n}</span>
               </a>
             ))}
@@ -151,28 +156,22 @@ export function Lessons({ topic, theme, verses }: Props) {
         </div>
       </TopBar>
 
-      {/* On a laptop this side stays put. On a phone it only shows on the verse screen. */}
-      <section className={inColour ? "lesson-art in-colour" : "lesson-art"}>
-        {krishnaSpeaks ? (
-          <>
-            <blockquote className="bubble">
-              <p className="sanskrit" lang="sa">
-                {verse.lines.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </p>
-              <cite>Krishna to Arjuna, {verse.id}</cite>
-            </blockquote>
-            {/* The same picture twice. The blue one lies on top and fades in with the meaning. */}
-            <div className="frame krishna">
-              <Art name="krishna-ink" nightToo alt="Krishna, smiling, with one hand open as he explains." />
-              <Art name="krishna-blue" nightToo alt="" className="blue" />
-            </div>
-          </>
-        ) : (
-          <div className="frame arjuna">
-            <Art name="arjuna" alt="Arjuna, worn out, with his head in his hand." />
-          </div>
+      {/* On a laptop the verse stays beside the lesson. On a phone it only shows on its own screen. */}
+      <section className="lesson-art">
+        {/* The same picture in two lights. Daylight lies on top and fades in with the meaning. */}
+        <div className="scene">
+          <img src="/art/lesson-dusk.webp" alt="Krishna holds the reins and looks back at Arjuna, who sits with his face in his hand." />
+          <img src="/art/lesson-day.webp" alt="" className="daylight" />
+        </div>
+        {verseShown && (
+          <blockquote className="lesson-verse">
+            <p className="sanskrit" lang="sa">
+              {verse.lines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </p>
+            <cite>Krishna to Arjuna, {verse.id}</cite>
+          </blockquote>
         )}
       </section>
 
@@ -188,10 +187,7 @@ export function Lessons({ topic, theme, verses }: Props) {
                   key={option.say}
                   type="button"
                   className="choice"
-                  onClick={() => {
-                    setPicks({ ...picks, [current]: i });
-                    goTo(current, "reply");
-                  }}
+                  onClick={() => goTo(current, "reply", i)}
                 >
                   {option.say}
                 </button>
@@ -205,7 +201,7 @@ export function Lessons({ topic, theme, verses }: Props) {
             <h1 ref={heading} tabIndex={-1}>
               {pick.reply}
             </h1>
-            <button type="button" className="main-button" onClick={() => goTo(current, "verse")}>
+            <button type="button" className="main-button" onClick={showVerse}>
               See what Krishna says
             </button>
           </>
@@ -224,13 +220,13 @@ export function Lessons({ topic, theme, verses }: Props) {
 
         {step === "meaning" && (
           <>
-            <div className="ours meaning">
+            <div className="ours">
+              <p className="ours-label">In our words</p>
               <h1 ref={heading} tabIndex={-1}>
                 {lesson.meaning.lead}
               </h1>
               <p className="rest">{lesson.meaning.rest}</p>
               {lesson.honestNote && <p className="honest-note">{lesson.honestNote}</p>}
-              <p className="small">Verse {verse.id}, in our words</p>
             </div>
             <GoDeeper lesson={lesson} verse={verse} />
             <button type="button" className="main-button" onClick={() => goTo(current, "again")}>
@@ -290,11 +286,7 @@ export function Lessons({ topic, theme, verses }: Props) {
               />
             )}
             {next ? (
-              <button
-                type="button"
-                className="main-button"
-                onClick={() => goTo(next, "situation")}
-              >
+              <button type="button" className="main-button" onClick={() => goTo(next, "situation")}>
                 Next lesson
               </button>
             ) : (

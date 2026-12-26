@@ -1,4 +1,4 @@
-// "/themes": the five broader themes, one panel each.
+// "/themes": the five broader themes, one box each.
 
 import type { Metadata } from "next";
 import Link from "next/link";

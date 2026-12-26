@@ -30,7 +30,7 @@ export default async function ThemePage(props: Props) {
 
   return (
     <main className="page split">
-      <TopBar levels={[{ href: "/themes", title: "Themes" }]} />
+      <TopBar levels={[{ href: "/themes", title: "Topics" }]} />
       <div>
         <h1 className="poster">{theme.title}</h1>
         <p>Each topic has five short lessons.</p>

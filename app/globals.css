@@ -1,24 +1,35 @@
-/* 1. Colours. Black ink on white paper, or white ink on black paper at night.
-   Blue belongs to Krishna, and to what the reader has finished. Yellow means "in our words". */
+/* 1. Colours. Warm paper by day and a dusk sky by night, with one gold accent for buttons and progress.
+   data-sky="dusk" gives one part of a page the dusk colours, whatever the reader's theme is. */
 
 :root {
-  --paper: #ffffff;
-  --ink: #111111;
-  --quiet: #595959;
-  --line: #c4c4c4;
-  --blue: #548ff2;
-  --yellow: #ffe14a;
-  --button: var(--ink);
-  --button-text: var(--paper);
+  --paper: #f8f3ea;
+  --card: #fffdf9;
+  --ink: #241a14;
+  --quiet: #6f6156;
+  --line: #dfd3c2;
+  --gold: #e8a33f;
+  --on-gold: #22130a;
+  --ours: #ffe9b8;
+  --ours-label: #854609;
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --paper: #111111;
-  --ink: #ffffff;
-  --quiet: #bdbdbd;
-  --line: #4a4a4a;
+:root[data-theme="dark"],
+[data-sky="dusk"] {
+  --paper: #120907;
+  --card: #21130d;
+  --ink: #fbf1e2;
+  --quiet: #c9b59d;
+  --line: #5b4536;
+  --ours: #3d2612;
+  --ours-label: #f0b75f;
   color-scheme: dark;
+}
+
+/* Morning for someone reading in the dark: lighter than dusk, but easy on the eyes. */
+:root[data-theme="dark"] [data-sky="day"] {
+  --paper: #24160e;
+  --card: #2f1e14;
 }
 
 /* 2. Basics */
@@ -31,7 +42,7 @@
 body {
   background: var(--paper);
   color: var(--ink);
-  font: 700 1.125rem/1.5 var(--font-text), sans-serif;
+  font: 400 1.125rem/1.55 var(--font-text), sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -68,9 +79,10 @@ h1:focus {
   display: block;
   width: 100%;
   padding: 1.05rem 1rem;
-  background: var(--button);
-  color: var(--button-text);
-  font: 400 1.15rem/1.2 var(--font-poster), sans-serif;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--on-gold);
+  font: 600 1.125rem/1.3 var(--font-text), sans-serif;
   text-align: center;
   text-decoration: none;
 }
@@ -85,7 +97,8 @@ h1:focus {
   flex: none;
   min-height: 44px;
   font-size: 1rem;
-  }
+  font-weight: 600;
+}
 
 .theme-button span {
   display: flex;
@@ -106,91 +119,49 @@ h1:focus {
   clip-path: inset(50%);
 }
 
-/* 3. Manga parts: frames, speech bubbles and progress panels */
-
-.frame {
-  position: relative;
-  overflow: hidden;
-  border: 2px solid var(--ink);
-}
-
-.frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Only the verses go in a bubble. */
-.bubble {
-  position: relative;
-  z-index: 1;
-  padding: 0.9rem 1rem;
-  border: 2px solid #111;
-  border-radius: 2.6rem;
-  background: #fff;
-  color: #111;
-  text-align: center;
-  line-height: 1.35;
-}
-
-.bubble::after {
-  content: "";
-  position: absolute;
-  left: 5rem;
-  bottom: -13px;
-  width: 22px;
-  height: 22px;
-  background: #fff;
-  border: solid #111;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg) skew(10deg, 10deg);
-}
-
-.bubble cite {
-  position: relative;
-  z-index: 1; /* above the tail */
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 0.9375rem;
-  font-style: normal;
-}
-
-:root[data-theme="dark"] .bubble,
-:root[data-theme="dark"] .bubble::after {
-  border-color: #fff;
-}
+/* 3. Our own words, and the suns that show progress */
 
 .ours {
-  background: var(--yellow);
-  color: #111;
+  padding: 1.25rem;
+  border-radius: 10px;
+  background: var(--ours);
 }
 
-.panels {
+.ours-label {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ours-label);
+}
+
+.suns {
   display: flex;
-  gap: 5px;
+  gap: 7px;
 }
 
-.panel {
+.sun {
   display: block;
-  width: 22px;
-  height: 28px;
-  border: 2px solid var(--ink);
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--quiet);
+  border-radius: 50%;
 }
 
-.panel-done {
-  background: var(--blue);
+.sun-up {
+  border-color: var(--gold);
+  background: var(--gold);
 }
 
-/* In a lesson, each panel is a link, with room around it for a thumb. */
-.lesson-moves .panels {
+/* In a lesson, each sun is a link, with room around it for a thumb. */
+.lesson-moves .suns {
   gap: 0;
 }
 
-.panels a {
+.suns a {
   display: grid;
   justify-items: center;
-  width: 38px;
+  gap: 2px;
+  width: 36px;
   padding: 0.5rem 0 0.2rem;
   font-size: 0.875rem;
   line-height: 1.3;
@@ -198,49 +169,44 @@ h1:focus {
   text-decoration: none;
 }
 
-.panels a:hover span:last-child {
+.suns a:hover span:last-child {
   text-decoration: underline;
 }
 
-.panels [aria-current] {
+.suns [aria-current] {
   color: var(--ink);
+  font-weight: 600;
 }
 
-.panels [aria-current] .panel {
-  transform: translateY(-5px);
+.suns [aria-current] .sun {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
 }
 
 /* 4. Titles, and the button back to where you stopped */
 
 .poster {
-  font: 400 2.1rem/1.12 var(--font-poster), sans-serif;
+  font: 400 2.4rem/1.15 var(--font-verse), serif;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 .keep-going {
-  flex: 1;
-  max-width: 29rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.7rem 1rem;
-  border: 2px solid #111;
-  background: var(--yellow);
-  color: #111;
-  line-height: 1.3;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  line-height: 1.35;
   text-decoration: none;
 }
 
 .keep-going b {
   display: block;
-  font: 400 1.15rem/1.2 var(--font-poster), sans-serif;
-}
-
-.keep-going .panel {
-  border-color: #111;
-  width: 16px;
-  height: 22px;
+  font-weight: 600;
 }
 
 /* 5. Theme and chapter pages */
@@ -273,7 +239,7 @@ h1:focus {
 
 .levels a {
   padding: 0.6rem 0;
-    text-decoration: none;
+  text-decoration: none;
 }
 
 .levels a:hover,
@@ -314,21 +280,23 @@ h1:focus {
   gap: 1rem;
   min-height: 64px;
   padding: 0.8rem 1rem;
-  border: 2px solid var(--ink);
-  font: 400 1.2rem/1.2 var(--font-poster), sans-serif;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  font: 400 1.35rem/1.25 var(--font-verse), serif;
   text-decoration: none;
 }
 
 .not-yet {
   align-items: center;
-  border: 2px dashed var(--line);
+  background: none;
   color: var(--quiet);
 }
 
 .not-yet small {
   white-space: nowrap;
   padding: 0.2rem 1rem 0;
-  font: 700 0.9375rem/1 var(--font-text), sans-serif;
+  font: 400 0.9375rem/1 var(--font-text), sans-serif;
 }
 
 .chapters {
@@ -342,7 +310,7 @@ h1:focus {
   grid-template-columns: 2.75rem 1fr;
   gap: 0.2rem 0.6rem;
   padding: 0.9rem 0 0.7rem;
-  border-top: 2px solid var(--line);
+  border-top: 1px solid var(--line);
   line-height: 1.35;
   text-decoration: none;
 }
@@ -354,11 +322,11 @@ h1:focus {
 
 .chapters b {
   grid-row: span 2;
-  font: 400 1.6rem/1.2 var(--font-poster), sans-serif;
+  font: 400 1.7rem/1.1 var(--font-verse), serif;
 }
 
 .chapter .poster {
-  font-size: 2.6rem;
+  font-size: 2.75rem;
 }
 
 .chapter-line {
@@ -378,8 +346,8 @@ h1:focus {
   display: grid;
   place-items: center;
   height: 44px;
-  padding-top: 3px;
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   text-decoration: none;
 }
 
@@ -391,7 +359,7 @@ h1:focus {
 
 .reader-verse h1 {
   margin-bottom: 0.75rem;
-    text-align: center;
+  text-align: center;
 }
 
 .reader-verse {
@@ -399,7 +367,8 @@ h1:focus {
 }
 
 .speaker {
-  }
+  font-weight: 600;
+}
 
 .english {
   margin: 0.25rem 0 0.75rem;
@@ -417,12 +386,7 @@ h1:focus {
 .text-link {
   align-self: flex-start;
   padding: 0.6rem 0;
-    text-underline-offset: 4px;
-}
-
-.skip {
-  align-self: center;
-  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .turn {
@@ -436,9 +400,10 @@ h1:focus {
 .turn a:first-child {
   display: grid;
   place-items: center;
-  padding: 0.2rem 1.25rem 0;
-  border: 2px solid var(--line);
-    text-decoration: none;
+  padding: 0 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-decoration: none;
 }
 
 /* 7. The lesson. Phone first: one column, one thing at a time. */
@@ -447,6 +412,9 @@ h1:focus {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color 0.9s;
 }
 
 .lesson .top-bar {
@@ -455,7 +423,12 @@ h1:focus {
   z-index: 1;
 }
 
-/* On a phone, Back and the panels get a line of their own. */
+/* The first screens are always at dusk, so there is no light or dark to choose yet. */
+.lesson[data-sky="dusk"] .theme-button {
+  visibility: hidden;
+}
+
+/* On a phone, Back and the suns get a line of their own. */
 .lesson-moves {
   order: 1;
   width: 100%;
@@ -464,65 +437,48 @@ h1:focus {
   justify-content: space-between;
 }
 
-/* The picture. On a phone it is short while there is a lot to read. */
-.lesson-art {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 0.5rem 1.5rem 0;
+/* The picture melts into the page at its edges. */
+.scene {
+  position: relative;
+  height: 30svh;
+  min-height: 190px;
+  mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent);
 }
 
-.lesson-art .frame {
-  align-self: flex-start;
-  width: 11rem;
-  height: 8rem;
-}
-
-.lesson-art .bubble {
-  display: none;
-}
-
-.krishna img {
-  object-position: 72% 0;
-}
-
-.arjuna img {
-  object-position: 40% 15%;
-}
-
-/* Krishna's colour. It waits on top of the ink drawing until the meaning is shown. */
-.krishna .blue {
+.scene img {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.daylight {
   opacity: 0;
+  transition: opacity 0.9s;
 }
 
-.in-colour .krishna .blue {
+[data-sky="day"] .daylight {
   opacity: 1;
-  transition: opacity 0.9s ease-in;
 }
 
-[data-step="verse"] .lesson-art {
-  flex: 1;
+.lesson-verse {
+  display: none;
+  padding: 1.25rem 1.5rem 0;
+  text-align: center;
 }
 
-[data-step="verse"] .lesson-art .bubble {
+.lesson-verse cite {
   display: block;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  font-style: normal;
+  color: var(--quiet);
 }
 
-[data-step="verse"] .lesson-side {
-  flex: none;
-}
-
-/* Our words, in the yellow box. */
-.meaning {
-  padding: 1rem;
-  border: 2px solid var(--ink);
-}
-
-.meaning .small,
-.meaning .honest-note {
-  color: #111;
+[data-step="verse"] .lesson-verse {
+  display: block;
 }
 
 .sanskrit {
@@ -543,8 +499,7 @@ h1:focus {
 }
 
 .lesson-side h1 {
-  font-size: 1.75rem;
-    line-height: 1.25;
+  font: 400 1.75rem/1.25 var(--font-verse), serif;
   text-wrap: pretty;
 }
 
@@ -559,8 +514,7 @@ h1:focus {
 
 /* Buttons sit at the bottom, where the thumb is. */
 .lesson-side .main-button,
-.lesson-side .choices,
-.lesson-side .striker {
+.lesson-side .choices {
   margin-top: auto;
 }
 
@@ -571,23 +525,27 @@ h1:focus {
 }
 
 .choice {
-  padding: 0.9rem 1rem;
-  border: 2px solid var(--ink);
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  font-weight: 600;
   text-align: left;
+  text-decoration: none;
   line-height: 1.35;
 }
 
 .choice:active {
-  background: var(--yellow);
-  border-color: var(--yellow);
-  color: #111;
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--on-gold);
 }
 
 .your-pick {
   margin-top: 1rem;
   padding: 0.45rem 1rem;
-  background: var(--yellow);
-  color: #111;
+  border-radius: 8px;
+  background: var(--ours);
   align-self: flex-start;
 }
 
@@ -616,18 +574,20 @@ h1:focus {
 
 .deeper {
   margin: 1.25rem 0 1.5rem;
-  border-block: 2px solid var(--line);
+  border-block: 1px solid var(--line);
 }
 
 .deeper summary {
-  padding: 0.8rem 0 0.65rem;
-    cursor: pointer;
+  padding: 0.8rem 0;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .deeper h2 {
   margin: 1rem 0 0.25rem;
   font-size: 1rem;
-  }
+  font-weight: 600;
+}
 
 .deeper blockquote,
 .iast {
@@ -658,8 +618,7 @@ h1:focus {
 }
 
 .chunks button[aria-pressed="true"] {
-  background: var(--yellow);
-  color: #111;
+  background: var(--ours);
   border-bottom-style: solid;
 }
 
@@ -682,7 +641,7 @@ h1:focus {
   padding: 0.75rem 0 1rem;
 }
 
-/* 10. Laptop: the picture and verse stay on the left, the lesson moves on the right. */
+/* 9. Laptop: the picture and verse stay on the left, the lesson moves on the right. */
 
 @media (min-width: 900px) {
   .poster,
@@ -755,44 +714,24 @@ h1:focus {
     margin-right: 1rem;
   }
 
-  .lesson-art,
-  [data-step="verse"] .lesson-art {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 1rem 3rem 4rem;
+  .lesson-art {
+    align-self: center;
+    padding: 0 0 3rem 3rem;
   }
 
-  /* There is room for the picture on every screen here. */
-  .lesson[data-step] .lesson-art {
-    display: flex;
-    gap: 1rem;
+  .scene {
+    height: 46svh;
+    min-height: 300px;
+    mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent),
+      linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    mask-composite: intersect;
   }
 
-  .lesson[data-step] .lesson-art .frame {
-    width: 17rem;
-    height: 12.5rem;
-  }
-
-  .lesson[data-step] .lesson-art .arjuna {
-    align-self: flex-end;
-  }
-
-  .krishna img {
-    object-position: 60% 0;
-  }
-
-  .lesson-art .bubble {
+  .lesson-verse {
     display: block;
-    padding: 1.25rem 1.5rem;
-  }
-
-  .lesson-art .bubble::after {
-    left: 9rem;
   }
 
   .sanskrit {
-    margin-top: 1.5rem;
     font-size: clamp(1.4rem, 2.1vw, 1.9rem);
   }
 
@@ -812,8 +751,6 @@ h1:focus {
     margin-top: 0;
   }
 
-  .meaning + .go-deeper,
-  .meaning + .main-button,
   .lesson-side .rest + .main-button,
   .lesson-side h1 + .main-button,
   .lesson-side .text-link + .main-button {
@@ -825,117 +762,128 @@ h1:focus {
   }
 }
 
-/* 9. The home page: one calm column, small pictures, and space between the parts */
+/* 10. The home page */
 
-.home {
-  max-width: 54rem;
-  margin: 0 auto;
-  padding: 0.75rem 1.5rem 3rem;
-}
-
-.home-top {
+.hero {
+  position: relative;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* On a phone the picture comes after the words. On a laptop it is the whole sky behind them. */
+.hero picture {
+  order: 1;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: 320px;
+  margin-top: 0.5rem;
+  object-fit: cover;
+  mask-image: linear-gradient(transparent, #000 35%);
+}
+
+.site-bar {
+  display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  gap: 1.1rem;
+  padding: 0.6rem 1.4rem;
 }
 
-.home-top .theme-button {
-  margin-left: auto;
+.site-name {
+  margin-right: auto;
+  font: 400 1.3rem/1 var(--font-verse), serif;
+  white-space: nowrap;
 }
 
-.home section {
-  margin-bottom: 3.5rem;
+.site-bar a {
+  padding: 0.6rem 0;
+  text-decoration: none;
+}
+
+.site-bar a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hero-words {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem 1.4rem 0;
+}
+
+.hero-words > p {
+  max-width: 27em;
+  color: #e9d9c4;
+}
+
+.hero-buttons {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.second {
+  border: 1px solid var(--quiet);
+  background: none;
+  color: inherit;
+}
+
+.home section,
+.home footer {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 4rem 1.4rem 0;
+}
+
+.home footer {
+  padding-bottom: 2.5rem;
 }
 
 .home h2 {
-  font: 400 1.35rem/1.25 var(--font-poster), sans-serif;
+  font: 400 1.8rem/1.25 var(--font-verse), serif;
   text-wrap: balance;
 }
 
 .home h2 + p {
   margin-top: 0.6rem;
+  max-width: 27em;
 }
 
-.home section > p {
-  max-width: 38rem;
-}
-
-.home cite {
-  display: block;
-  margin-top: 0.25rem;
-  font-size: 0.9375rem;
-  font-style: normal;
-  color: var(--quiet);
-}
-
-.opening {
-  display: grid;
-  gap: 1.5rem;
-}
-
-.scene {
-  width: 11rem;
-  height: 13.75rem;
-}
-
-.opening blockquote {
-  margin: 1rem 0;
-}
-
-/* Krishna and his words, side by side. */
-.answer {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  margin: 1.25rem 0;
-}
-
-.answer .frame {
-  flex: none;
-  width: 6.5rem;
-  height: 6.5rem;
-}
-
-.answer img {
-  object-position: 78% 0;
-}
-
-.example .ours {
-  width: fit-content;
-  padding: 0.4rem 0.75rem;
+.question .choices {
+  padding-top: 1.5rem;
 }
 
 .starts {
   list-style: none;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
   padding: 0;
-  border-top: 1px solid var(--line);
 }
 
-.start {
-  display: block;
+.starts a {
+  display: grid;
   padding: 1rem 0;
-  border-bottom: 1px solid var(--line);
-  line-height: 1.4;
+  border-top: 1px solid var(--line);
   text-decoration: none;
 }
 
-.start b {
-  display: block;
-  font: 400 1.05rem/1.4 var(--font-poster), sans-serif;
+.starts b {
+  font: 400 1.3rem/1.35 var(--font-verse), serif;
 }
 
-.start:hover b {
+.starts a:hover b {
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-a.box-side:hover {
-  outline: 2px solid var(--blue);
+a.box-side:hover,
+a.choice:hover {
+  border-color: var(--gold);
 }
 
-.surprise {
+.any {
   display: grid;
   gap: 1rem;
 }
@@ -950,45 +898,94 @@ a.box-side:hover {
   text-decoration: underline;
 }
 
-.art-note {
-  margin-top: 1.5rem;
-}
-
 @media (min-width: 900px) {
-  .home {
-    padding-top: 1.25rem;
+  .hero {
+    min-height: min(92svh, 860px);
+  }
+
+  .hero picture {
+    order: 0;
+  }
+
+  .hero img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    margin: 0;
+    object-position: 100% 100%;
+    mask-image: none;
+  }
+
+  .site-bar {
+    position: relative;
+    gap: 2rem;
+    padding: 1rem 4rem;
+  }
+
+  .hero-words {
+    position: relative;
+    width: 41rem;
+    margin: auto 0;
+    padding: 0 4rem 4rem;
+  }
+
+  .hero .poster {
+    font-size: 3.6rem;
+    line-height: 1.12;
+  }
+
+  .hero-words > p {
+    font-size: 1.25rem;
+  }
+
+  .hero-buttons {
+    display: flex;
+  }
+
+  .hero-buttons .main-button {
+    width: auto;
+    padding: 0.85rem 1.4rem;
+    white-space: nowrap;
+  }
+
+  .home .keep-going {
+    width: fit-content;
+    gap: 2.5rem;
   }
 
   .home section {
-    margin-bottom: 5rem;
+    padding: 6.5rem 2rem 0;
+  }
+
+  .home footer {
+    padding: 4rem 2rem 3rem;
   }
 
   .home h2 {
-    font-size: 1.6rem;
+    font-size: 2.3rem;
   }
 
-  .opening {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 3.5rem;
-  }
-
-  .opening .scene {
-    order: 1;
-    width: 17rem;
-    height: 21.25rem;
-  }
-
-  .start {
+  .question,
+  .any {
     display: grid;
-    grid-template-columns: 17rem 1fr;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 4.5rem;
+  }
+
+  .question .choices {
+    padding-top: 0.4rem;
+  }
+
+  .starts a {
+    grid-template-columns: 1fr 1.6fr;
     align-items: baseline;
   }
 
-  .surprise .main-button {
+  .any .main-button {
     width: auto;
     justify-self: start;
-    padding-inline: 2.5rem;
+    padding-inline: 2rem;
   }
 }
 
