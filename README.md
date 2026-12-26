@@ -1,6 +1,6 @@
 # Bhagavad Gita study site
 
-A site for reading and studying the Bhagavad Gita, verse by verse. The site is one "hello" page so far. The verse data is being built, with chapters 1 to 10 done so far.
+A site for reading and studying the Bhagavad Gita, verse by verse. The site is one "hello" page so far. The data for all 701 verses is built.
 
 ## Run it on your computer
 
