@@ -1,6 +1,6 @@
 # Bhagavad Gita study site
 
-A site for reading and studying the Bhagavad Gita, verse by verse. The first topic box, "Fear of failure", has five short lessons. The verse data is being built, with chapters 1 to 10 done so far.
+A site for reading and studying the Bhagavad Gita, verse by verse. The first topic box, "Fear of failure", has five short lessons. The data for all 701 verses is built.
 
 ## Run it on your computer
 

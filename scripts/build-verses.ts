@@ -17,7 +17,7 @@ type RawWords = {
 };
 type Difference = { verse: string; ours: string; theirs: string; source: string; note: string; readerNote: string | null };
 
-const chaptersToBuild = Array.from({ length: 10 }, (_, i) => i + 1);
+const chaptersToBuild = Array.from({ length: 18 }, (_, i) => i + 1);
 
 const readJson = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 
@@ -46,6 +46,7 @@ function cleanSanskrit(text: string): string {
     .replace(/।।\s*\d+\.\d+\s*।+/, "॥") // the verse number at the end
     .replace(/^(\S+ उवाच|श्री भगवानुवाच)(?=\S)/, "$1\n") // "Arjuna said" glued to the verse
     .replace(/।(?=[^।\n])/g, "।\n") // the second line glued to the first
+    .replace(/ {3,}/g, "\n") // in chapter 15, wide gaps stand for line breaks
     .split("\n")
     .map((line) => line.trim())
     .filter((line) => line !== "")

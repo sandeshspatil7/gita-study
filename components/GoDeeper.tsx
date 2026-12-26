@@ -51,7 +51,7 @@ export function GoDeeper({ lesson, verse }: { lesson: Lesson; verse: LessonVerse
 }
 
 // ourPlainLine is optional: some words have our own simpler wording beside the book's.
-function WordMeaning({ word, note }: { word: Word & { ourPlainLine?: string }; note: Lesson["wordNote"] }) {
+function WordMeaning({ word, note }: { word: Word; note: Lesson["wordNote"] }) {
   return (
     <div>
       <dt>
