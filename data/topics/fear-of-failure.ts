@@ -1,4 +1,4 @@
-// The five lessons in the "Fear of failure" box. Sandesh reviewed these lines on 26 December 2026.
+// The five lessons in "Fear of failure". Everyday examples are welcome, jokes are not.
 // To change a line on the site, change it here. (\u00a0 is a space that never breaks onto a new line.)
 
 import type { Topic } from "./topic.ts";
@@ -6,21 +6,20 @@ import type { Topic } from "./topic.ts";
 export const fearOfFailure: Topic = {
   slug: "fear-of-failure",
   title: "Fear of failure",
-  pictureFrom: "5.10",
   closing:
-    "Five matches, all lit. If a setback is sitting heavily on you, tell someone you trust. The box will be here.",
+    "All five panels, in full colour. If a setback is sitting heavily on you, tell someone you trust. These lessons will be here.",
   lessons: [
     {
       verse: "2.47",
       name: "The night before",
       situation: "Placement results come out tomorrow morning. It’s 1\u00a0am. What are you doing?",
       picks: [
-        { say: "Refreshing the portal, just in case", reply: "The portal is asleep. You should be too." },
+        { say: "Refreshing the portal, just in case", reply: "The result won’t change tonight. Rest will help you more." },
         {
           say: "Replaying every answer I gave",
-          reply: "The interview ended. Only your brain is still in the room.",
+          reply: "The interview is over. Going through it again can’t change an answer.",
         },
-        { say: "Deciding I never wanted that job", reply: "Nice try. We’ve all used that one." },
+        { say: "Deciding I never wanted that job", reply: "Sometimes it feels easier to stop wanting something than to wait for it." },
       ],
       meaning: {
         lead: "You control the prep. You don’t control the placement committee.",
@@ -35,11 +34,11 @@ export const fearOfFailure: Topic = {
       picks: [
         { say: "Type “congrats!!” and mute the chat", reply: "Both halves of that are honest." },
         { say: "Work out why it was unfair", reply: "Maybe it was. It can wait until tomorrow." },
-        { say: "Announce I’m starting a business", reply: "Bold. Sleep on it first." },
+        { say: "Decide this career isn’t for me", reply: "Maybe. But one result is too little to decide that on." },
       ],
       meaning: {
         lead: "Success and failure will both knock on your door.",
-        rest: "Staying level through both is what this verse calls yoga. No mat needed. We don’t read it as feeling nothing. We read it as not letting either one drive.",
+        rest: "Staying level through both is what this verse calls yoga. We don’t read it as feeling nothing. We read it as not letting either one drive.",
       },
       translationNote:
         "Our words leave out Besant’s “union with the divine”. It is part of the verse, and the main schools of thought explain it differently.",
@@ -82,7 +81,7 @@ export const fearOfFailure: Topic = {
           say: "Expecting nothing, so nothing can hurt",
           reply: "That’s armour. It’s heavy to interview in.",
         },
-        { say: "With my lucky pen", reply: "Respect. Bring one that works too." },
+        { say: "Thinking about the last rejection", reply: "That was a different room, on a different day." },
       ],
       meaning: {
         lead: "A lotus leaf sits in water all day and the water doesn’t soak in.",
@@ -99,7 +98,7 @@ export const fearOfFailure: Topic = {
       picks: [
         {
           say: "“Great!” and change the subject",
-          reply: "Smooth. They may not have noticed, but you did.",
+          reply: "They may not have noticed, but you did.",
         },
         { say: "“I failed”", reply: "You stopped. That doesn’t make you a failure." },
         { say: "“I’m on a break”", reply: "Maybe you are. Breaks can end." },

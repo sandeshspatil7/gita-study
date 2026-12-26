@@ -37,14 +37,14 @@ function AskFirst({ label, question, yes, onYes }: AskProps) {
   );
 }
 
-// Puts out the matches of one box. Other boxes and the reading place in the chapters stay.
+// Clears the lessons of one topic. Other topics and the reading place in the chapters stay.
 export function StartOver({ slug, title, onDone }: { slug: string; title: string; onDone?: () => void }) {
   const { lit } = useSaved();
-  if (!lit.some((match) => match.startsWith(`${slug}/`))) return null;
+  if (!lit.some((lesson) => lesson.startsWith(`${slug}/`))) return null;
   return (
     <AskFirst
       label="Start over"
-      question={`Put out all the matches in ${title}?`}
+      question={`Clear your progress in ${title}?`}
       yes="Yes, start over"
       onYes={() => {
         clearBox(slug);
@@ -63,7 +63,7 @@ export function ResetAll() {
       <p className="small">Your progress is saved in this browser, on this device. We never see it.</p>
       <AskFirst
         label="Reset all"
-        question="Clear every lit match and your place in the chapters? You can’t undo this."
+        question="Clear every finished lesson and your place in the chapters? You can’t undo this."
         yes="Yes, reset all"
         onYes={clearAll}
       />

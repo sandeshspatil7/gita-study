@@ -1,4 +1,4 @@
-// "/themes": the five broader themes, stacked like matchboxes seen from the side.
+// "/themes": the five broader themes, one panel each.
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -22,7 +22,7 @@ export default function ThemesPage() {
         {themes.map((theme) => (
           <li key={theme.slug}>
             {writtenBoxes(theme).length > 0 ? (
-              <Link href={`/themes/${theme.slug}`} className={`box-side ${theme.colour}`}>
+              <Link href={`/themes/${theme.slug}`} className="box-side open">
                 <span>{theme.title}</span>
               </Link>
             ) : (

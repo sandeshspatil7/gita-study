@@ -1,4 +1,4 @@
-// The shape of one topic box. Every box on the shelf fills in the same blanks.
+// The shape of one topic. Every topic fills in the same blanks.
 
 export type Pick = { say: string; reply: string };
 
@@ -20,7 +20,6 @@ export type Lesson = {
 export type Topic = {
   slug: string; // the address: /fear-of-failure
   title: string;
-  pictureFrom: string; // the verse the drawing on the box comes from
-  closing: string; // shown when every match is lit
+  closing: string; // shown when every lesson is done
   lessons: Lesson[];
 };

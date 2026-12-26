@@ -7,7 +7,6 @@ import type { Topic } from "./topics/topic.ts";
 export type Theme = {
   slug: string; // the address: /themes/work-and-purpose
   title: string;
-  colour: "yellow" | "red" | "navy" | "paper" | "teal";
   topics: { title: string; box?: Topic }[];
 };
 
@@ -17,7 +16,6 @@ export const themes: Theme[] = [
   {
     slug: "my-mind",
     title: "My mind",
-    colour: "yellow",
     topics: notWrittenYet(
       "Anger",
       "Restless mind",
@@ -30,7 +28,6 @@ export const themes: Theme[] = [
   {
     slug: "work-and-purpose",
     title: "Work and purpose",
-    colour: "red",
     topics: [
       { title: fearOfFailure.title, box: fearOfFailure },
       ...notWrittenYet(
@@ -47,7 +44,6 @@ export const themes: Theme[] = [
   {
     slug: "people-around-me",
     title: "People around me",
-    colour: "navy",
     topics: notWrittenYet(
       "Unfair people",
       "Comparison and envy",
@@ -59,13 +55,11 @@ export const themes: Theme[] = [
   {
     slug: "loss-and-change",
     title: "Loss and change",
-    colour: "paper",
     topics: notWrittenYet("Losing someone", "Fear of death"),
   },
   {
     slug: "the-big-questions",
     title: "The big questions",
-    colour: "teal",
     topics: notWrittenYet(
       "Doubting my faith",
       "Who am I really",
