@@ -92,12 +92,6 @@ export default async function VersePage({ params }: Props) {
               ? ". Some editions leave this verse without a number"
               : `. Some editions number this verse ${record.alsoNumbered}`)}
         </p>
-        <details className="deeper">
-          <summary>Say it aloud</summary>
-          <p className="iast" lang="sa-Latn">
-            {record.iast.text}
-          </p>
-        </details>
         {lessons.map((lesson) => (
           <a key={lesson.href} className="text-link" href={lesson.href}>
             See it in real life: {lesson.title}
