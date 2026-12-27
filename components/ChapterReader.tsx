@@ -7,6 +7,7 @@
 
 import Link from "next/link";
 import { Fragment, useEffect, useSyncExternalStore } from "react";
+import type { Chapter } from "../data/chapters.ts";
 import type { Passage } from "../data/passages.ts";
 import type { PlainWords } from "../data/plain-words.ts";
 import type { Lesson } from "../data/topics/topic.ts";
@@ -32,14 +33,14 @@ export type ReaderVerse = {
   };
 };
 
-type Props = { chapter: number; lines: string[]; passages: Passage[]; verses: ReaderVerse[] };
+type Props = { chapter: number; chapters: Chapter[]; passages: Passage[]; verses: ReaderVerse[] };
 
 function subscribeToAddress(update: () => void) {
   window.addEventListener("hashchange", update);
   return () => window.removeEventListener("hashchange", update);
 }
 
-export function ChapterReader({ chapter, lines, passages, verses }: Props) {
+export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
   const hash = useSyncExternalStore(
     subscribeToAddress,
     () => window.location.hash,
@@ -103,10 +104,10 @@ export function ChapterReader({ chapter, lines, passages, verses }: Props) {
       <nav className="reader-chapters" aria-label="All 18 chapters">
         <h2>Chapters</h2>
         <ol>
-          {lines.map((line, i) => (
-            <li key={line}>
+          {chapters.map(({ name }, i) => (
+            <li key={name}>
               <Link href={`/chapters/${i + 1}`} prefetch={false} aria-current={i + 1 === chapter ? "page" : undefined}>
-                <b>{i + 1}</b> <span>{line}</span>
+                <b>{i + 1}</b> <span>{name}</span>
               </Link>
             </li>
           ))}
@@ -120,8 +121,9 @@ export function ChapterReader({ chapter, lines, passages, verses }: Props) {
         <p className="small">
           Chapter {chapter} of 18, {verses.length} verses
         </p>
-        <h1>{lines[chapter - 1]}</h1>
-        <p>Tap any verse to look closer.</p>
+        <h1>{chapters[chapter - 1].name}</h1>
+        <p className="chapter-line">{chapters[chapter - 1].line}</p>
+        <p className="small">Tap any verse to look closer.</p>
         <details className="deeper only-phone">
           <summary>In this chapter</summary>
           {jumps}

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { RememberPlace } from "../../../../components/RememberPlace.tsx";
 import { TopBar } from "../../../../components/TopBar.tsx";
-import { chapterLines } from "../../../../data/chapters.ts";
+import { chapters } from "../../../../data/chapters.ts";
 import sources from "../../../../data/sources.json";
 import { themes, writtenBoxes } from "../../../../data/themes.ts";
 import { verseAddress, versesIn } from "../../../../lib/verses.ts";
@@ -13,7 +13,7 @@ type Props = { params: Promise<{ chapter: string; verse: string }> };
 
 // The list for the "mail merge": every chapter and verse number we have.
 export function generateStaticParams() {
-  return chapterLines.flatMap((_, i) =>
+  return chapters.flatMap((_, i) =>
     versesIn(i + 1).map((verse) => ({ chapter: String(verse.chapter), verse: String(verse.verse) })),
   );
 }
@@ -48,7 +48,7 @@ export default async function VersePage({ params }: Props) {
       : { href: `/chapters/${chapter}`, words: `Chapter ${chapter}` };
   let next = { href: "/", words: "That’s the whole Gita" };
   if (!last) next = { href: verseAddress(all[place + 1].id), words: "Next verse" };
-  else if (Number(chapter) < chapterLines.length) {
+  else if (Number(chapter) < chapters.length) {
     next = { href: `/chapters/${Number(chapter) + 1}`, words: `On to chapter ${Number(chapter) + 1}` };
   }
 

@@ -3,7 +3,7 @@
 
 import type { Metadata } from "next";
 import { ChapterReader, type ReaderVerse } from "../../../components/ChapterReader.tsx";
-import { chapterLines } from "../../../data/chapters.ts";
+import { chapters } from "../../../data/chapters.ts";
 import { passages } from "../../../data/passages.ts";
 import { plainWords } from "../../../data/plain-words.ts";
 import { themes, writtenBoxes } from "../../../data/themes.ts";
@@ -14,15 +14,15 @@ type Props = { params: Promise<{ chapter: string }> };
 
 // Tells Next.js to build this page 18 times, once for each chapter.
 export function generateStaticParams() {
-  return chapterLines.map((_, i) => ({ chapter: String(i + 1) }));
+  return chapters.map((_, i) => ({ chapter: String(i + 1) }));
 }
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { chapter } = await params;
   return {
-    title: `Chapter ${chapter} | Bhagavad Gita study site`,
-    description: chapterLines[Number(chapter) - 1],
+    title: `Chapter ${chapter}: ${chapters[Number(chapter) - 1].name} | Bhagavad Gita study site`,
+    description: chapters[Number(chapter) - 1].line,
   };
 }
 
@@ -54,7 +54,7 @@ export default async function ChapterPage({ params }: Props) {
   return (
     <ChapterReader
       chapter={chapter}
-      lines={chapterLines}
+      chapters={chapters}
       passages={passages[chapter] ?? []}
       verses={versesIn(chapter).map(forReader)}
     />

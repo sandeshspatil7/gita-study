@@ -23,10 +23,10 @@ Then open http://localhost:3000.
 | `app/fear-of-failure/page.tsx` | The topic's page. Picks its five verses out of the data |
 | `app/layout.tsx` | The frame around every page: the menu, and the three typefaces |
 | `app/globals.css` | The look: all the colours, sizes and layouts. Everything hangs from a line, the way Devanagari letters do |
-| `components/` | The pieces of a page: the menu, the progress marks, the 18 chapter bars, the lesson, "Go deeper" |
+| `components/` | The pieces of a page: the menu, the progress marks, the 18 chapters, the lesson, "Go deeper" |
 | `data/topics/` | The words of each lesson. Edit a line here to change it on the site |
 | `data/themes.ts` | The five themes and 28 topics. A topic opens once its lessons are written |
-| `data/chapters.ts` | One plain line on each chapter |
+| `data/chapters.ts` | A name and one plain line for each chapter. Each name comes from a verse inside it |
 | `data/passages.ts` | Where each chapter changes subject. Only chapter 2 so far |
 | `data/plain-words.ts` | Verses in our own simple words. Edit a line here to change it on the site |
 | `lib/progress.ts` | Remembers finished lessons and the last place, in the reader's own browser |

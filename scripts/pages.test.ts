@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { chapterLines } from "../data/chapters.ts";
+import { chapters } from "../data/chapters.ts";
 import { passages } from "../data/passages.ts";
 import { plainWords } from "../data/plain-words.ts";
 import { themes, writtenBoxes } from "../data/themes.ts";
@@ -24,9 +24,10 @@ test("at least one box is ready, and each has its own address", () => {
   assert.equal(new Set(slugs).size, slugs.length);
 });
 
-test("every chapter has a line, and its verses count up from 1 without a gap", () => {
-  assert.equal(chapterLines.length, 18);
-  chapterLines.forEach((_, i) => {
+test("every chapter has a name from one of its own verses, and its verses count up from 1 without a gap", () => {
+  assert.equal(chapters.length, 18);
+  chapters.forEach(({ nameFrom }, i) => {
+    assert.ok(records.some((r) => r.id === nameFrom && r.chapter === i + 1), nameFrom);
     const numbers = records.filter((r) => r.chapter === i + 1).map((r) => r.verse);
     assert.deepEqual(numbers, numbers.map((_, n) => n + 1));
   });
