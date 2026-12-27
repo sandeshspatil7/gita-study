@@ -27,6 +27,8 @@ Then open http://localhost:3000.
 | `data/topics/` | The words of each lesson. Edit a line here to change it on the site |
 | `data/themes.ts` | The five themes and 28 topics. A topic opens once its lessons are written |
 | `data/chapters.ts` | One plain line on each chapter |
+| `data/passages.ts` | Where each chapter changes subject. Only chapter 2 so far |
+| `data/plain-words.ts` | Verses in our own simple words. Edit a line here to change it on the site |
 | `lib/progress.ts` | Remembers finished lessons and the last place, in the reader's own browser |
 | `lib/verses.ts` | Finds verses in the data while the site is being built |
 | `next.config.ts` | Tells Next.js to build plain files |

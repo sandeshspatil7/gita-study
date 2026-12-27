@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { Fragment, useEffect, useSyncExternalStore } from "react";
 import type { Passage } from "../data/passages.ts";
+import type { PlainWords } from "../data/plain-words.ts";
 import type { Lesson } from "../data/topics/topic.ts";
 import { rememberPlace } from "../lib/progress.ts";
 import type { Chunk } from "../scripts/verse-record.ts";
@@ -20,6 +21,7 @@ export type ReaderVerse = {
   english: string;
   editionNote?: string;
   chunks?: Chunk[]; // word meanings, where we have them
+  plain?: PlainWords; // our own words, for verses without a lesson
   lesson?: {
     lead: string;
     rest: string;
@@ -154,7 +156,7 @@ export function ChapterReader({ chapter, lines, passages, verses }: Props) {
                     ))}
                   </span>
                   <span className="english">{verse.english}</span>
-                  {verse.lesson && <span className="small">Explained in our words</span>}
+                  {(verse.lesson || verse.plain) && <span className="small">Explained in our words</span>}
                 </span>
               </a>
             </Fragment>
@@ -197,7 +199,7 @@ export function ChapterReader({ chapter, lines, passages, verses }: Props) {
 type CloseUpProps = { chapter: number; verse: ReaderVerse; last: number; onClose: () => void };
 
 function CloseUp({ chapter, verse, last, onClose }: CloseUpProps) {
-  const { number, lesson } = verse;
+  const { number, lesson, plain } = verse;
   return (
     <>
       <div className="close-up-moves">
@@ -234,6 +236,12 @@ function CloseUp({ chapter, verse, last, onClose }: CloseUpProps) {
           <a className="text-link" href={lesson.href}>
             See it in real life: {lesson.title}
           </a>
+        </div>
+      ) : plain ? (
+        <div className="ours">
+          <p className="small">In our words</p>
+          <p>{plain.text}</p>
+          {plain.note && <p className="small">{plain.note}</p>}
         </div>
       ) : (
         <p className="small">We haven’t written this verse in our own words yet.</p>

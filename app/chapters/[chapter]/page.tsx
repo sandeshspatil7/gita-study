@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { ChapterReader, type ReaderVerse } from "../../../components/ChapterReader.tsx";
 import { chapterLines } from "../../../data/chapters.ts";
 import { passages } from "../../../data/passages.ts";
+import { plainWords } from "../../../data/plain-words.ts";
 import { themes, writtenBoxes } from "../../../data/themes.ts";
 import { versesIn } from "../../../lib/verses.ts";
 import type { VerseRecord } from "../../../scripts/verse-record.ts";
@@ -36,6 +37,7 @@ function forReader(record: VerseRecord): ReaderVerse {
     english: record.translations.find((t) => t.source === "besant-1922")!.text,
     editionNote: record.textDifferences.find((difference) => difference.readerNote)?.readerNote ?? undefined,
     chunks: record.words.status === "done" ? record.words.chunks : undefined,
+    plain: plainWords[record.id],
     lesson: box &&
       lesson && {
         ...lesson.meaning,

@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { chapterLines } from "../data/chapters.ts";
 import { passages } from "../data/passages.ts";
+import { plainWords } from "../data/plain-words.ts";
 import { themes, writtenBoxes } from "../data/themes.ts";
 import type { VerseRecord } from "./verse-record.ts";
 
@@ -43,5 +44,13 @@ test("a chapter's passages cover every verse once, in order", () => {
     assert.equal(parts[0].from, 1);
     assert.equal(parts.at(-1)!.to, count);
     parts.slice(1).forEach((part, i) => assert.equal(part.from, parts[i].to + 1, part.title));
+  }
+});
+
+test("our plain words belong to real verses, and never to one that a lesson already explains", () => {
+  const inLessons = themes.flatMap(writtenBoxes).flatMap((box) => box.lessons.map((lesson) => lesson.verse));
+  for (const id of Object.keys(plainWords)) {
+    assert.ok(records.some((r) => r.id === id), id);
+    assert.ok(!inLessons.includes(id), id);
   }
 });
