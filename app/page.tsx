@@ -1,7 +1,6 @@
-// The home page, at the address "/". A manga page: the scene, what the site is, one example, then places to start.
+// The home page, at the address "/". The opening, what the site is, one example, then places to start.
 
 import Link from "next/link";
-import { Art } from "../components/Art.tsx";
 import { AnyVerse } from "../components/home/AnyVerse.tsx";
 import { arjunaSays, krishnaSays, starts } from "../components/home/content.ts";
 import { KeepGoing } from "../components/KeepGoing.tsx";
@@ -20,26 +19,14 @@ export default function HomePage() {
       </div>
 
       <div className="manga">
-        <figure className="frame scene">
-          <Art
-            name="chariot"
-            nightToo
-            alt="Arjuna sits in his chariot with his head in his hand and his bow slipping. Krishna stands behind him, holding the reins, with a calm smile."
-          />
+        <header className="opening">
           <blockquote className="bubble">
             “{arjunaSays.words}…” <cite>Arjuna, {arjunaSays.verse}</cite>
           </blockquote>
-        </figure>
-
-        <header className="opening">
           <h1 className="poster">The hero can’t get up.</h1>
           <p>His charioteer is Krishna. What they say to each other next is the Bhagavad Gita.</p>
+          <p>Two armies. Everyone is waiting for him.</p>
         </header>
-
-        <figure className="frame field">
-          <Art name="armies" alt="Two huge armies face each other, with one small chariot alone in the middle." />
-          <figcaption className="caption">Two armies. Everyone is waiting for him.</figcaption>
-        </figure>
 
         <section className="about">
           <h2>What is this site?</h2>
@@ -60,7 +47,6 @@ export default function HomePage() {
             “{krishnaSays.words}…”
             <cite>Krishna to Arjuna, {krishnaSays.verse}, in Annie Besant’s English</cite>
           </blockquote>
-          <Art name="krishna-blue" nightToo alt="Krishna, smiling, with one hand open as he explains." />
           <p className="caption ours">In our words: {example.meaning.lead}</p>
         </section>
       </div>
@@ -86,7 +72,7 @@ export default function HomePage() {
       </section>
 
       <ResetAll />
-      <p className="small art-note">The pictures on this site are made with AI. The English verses are Annie Besant’s, from 1922.</p>
+      <p className="small source-note">The English verses are Annie Besant’s, from 1922.</p>
     </main>
   );
 }
