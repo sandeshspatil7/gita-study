@@ -21,9 +21,9 @@ Then open http://localhost:3000.
 | `app/themes/` | The five themes, and the topics inside each one |
 | `app/chapters/` | The chapter list, the chapter pages and the verse pages. A folder in square brackets, like `[verse]`, is a template filled once for each verse |
 | `app/fear-of-failure/page.tsx` | The topic's page. Picks its five verses out of the data |
-| `app/layout.tsx` | The frame around every page: the menu, and the typeface for Sanskrit |
-| `app/globals.css` | All the colours, sizes and layouts, for phone and laptop |
-| `components/` | The pieces of a page: the menu, the progress squares, the lesson, "Go deeper" |
+| `app/layout.tsx` | The frame around every page: the menu, and the three typefaces |
+| `app/globals.css` | The look: all the colours, sizes and layouts. Everything hangs from a line, the way Devanagari letters do |
+| `components/` | The pieces of a page: the menu, the progress marks, the 18 chapter bars, the lesson, "Go deeper" |
 | `data/topics/` | The words of each lesson. Edit a line here to change it on the site |
 | `data/themes.ts` | The five themes and 28 topics. A topic opens once its lessons are written |
 | `data/chapters.ts` | One plain line on each chapter |

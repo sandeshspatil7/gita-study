@@ -53,7 +53,7 @@ export default async function VersePage({ params }: Props) {
   }
 
   return (
-    <main className="page">
+    <main className="lesson">
       <RememberPlace place={`verse:${record.id}`} />
       <TopBar
         levels={[
@@ -62,48 +62,52 @@ export default async function VersePage({ params }: Props) {
         ]}
       />
 
-      <section>
-        <h1 className="small">
-          Verse {verse} of {all.length}
-        </h1>
-        <p className="sanskrit" lang="sa">
-          {record.sanskrit.text.split("\n").map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </p>
-      </section>
+      <div className="line" aria-hidden="true" />
 
-      <section>
-        <p className="speaker">
-          {record.speaker}
-          {record.speakerChangesTo && `, then ${record.speakerChangesTo}`}
-        </p>
-        <blockquote className="english">{besant.text}</blockquote>
-        {note && (
-          <details className="edition-note">
-            <summary aria-label="About this translation">ⓘ</summary>
-            <p className="small">{note}</p>
-          </details>
-        )}
-        <p className="small">
-          <a href={sources["besant-1922"].link}>Annie Besant’s translation, 1922</a>
-          {record.alsoNumbered &&
-            (record.alsoNumbered === "unnumbered"
-              ? ". Some editions leave this verse without a number"
-              : `. Some editions number this verse ${record.alsoNumbered}`)}
-        </p>
-        {lessons.map((lesson) => (
-          <a key={lesson.href} className="text-link" href={lesson.href}>
-            See it in real life: {lesson.title}
-          </a>
-        ))}
-        <nav className="turn" aria-label="Verses">
-          <Link href={previous.href}>{previous.words}</Link>
-          <Link href={next.href} className="main-button">
-            {next.words}
-          </Link>
-        </nav>
-      </section>
+      <div className="lesson-step">
+        <section className="lotus">
+          <h1>
+            Verse {verse} of {all.length}
+          </h1>
+          <p className="sanskrit" lang="sa">
+            {record.sanskrit.text.split("\n").map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </p>
+        </section>
+
+        <section>
+          <p className="speaker">
+            {record.speaker}
+            {record.speakerChangesTo && `, then ${record.speakerChangesTo}`}
+          </p>
+          <blockquote className="english">{besant.text}</blockquote>
+          {note && (
+            <details className="edition-note">
+              <summary aria-label="About this translation">ⓘ</summary>
+              <p className="small">{note}</p>
+            </details>
+          )}
+          <p className="small">
+            <a href={sources["besant-1922"].link}>Annie Besant’s translation, 1922</a>
+            {record.alsoNumbered &&
+              (record.alsoNumbered === "unnumbered"
+                ? ". Some editions leave this verse without a number"
+                : `. Some editions number this verse ${record.alsoNumbered}`)}
+          </p>
+          {lessons.map((lesson) => (
+            <a key={lesson.href} className="text-link" href={lesson.href}>
+              See it in real life: {lesson.title}
+            </a>
+          ))}
+          <nav className="turn" aria-label="Verses">
+            <Link href={previous.href}>{previous.words}</Link>
+            <Link href={next.href} className="main-button">
+              {next.words}
+            </Link>
+          </nav>
+        </section>
+      </div>
     </main>
   );
 }

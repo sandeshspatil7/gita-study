@@ -158,6 +158,11 @@ export function Lessons({ topic, theme, verses }: Props) {
         <button type="button" className="back" onClick={goBack}>
           Back
         </button>
+        <p className="small">
+          {topic.title}, lesson {current} of {total}
+          <br />
+          {STEP_NAMES[step]}
+        </p>
         {/* Each number opens its own lesson, in any order. */}
         <nav className="panels" aria-label="The five lessons">
           {numbers.map((n) => (
@@ -173,18 +178,17 @@ export function Lessons({ topic, theme, verses }: Props) {
           ))}
         </nav>
       </div>
-      <p className="small">
-        {topic.title}, lesson {current} of {total}
-        <br />
-        {STEP_NAMES[step]}
-      </p>
+      {/* The line grows with each step, and is whole when the lesson is finished. */}
+      <div className={`line step-${step}`} aria-hidden="true" />
 
       <section key={screen} className="lesson-step">
         {step === "situation" && (
           <>
-            <h1 ref={heading} tabIndex={-1}>
-              {lesson.situation}
-            </h1>
+            <div className="leaf">
+              <h1 ref={heading} tabIndex={-1}>
+                {lesson.situation}
+              </h1>
+            </div>
             <div className="choices">
               {lesson.picks.map((option, i) => (
                 <button
@@ -205,22 +209,28 @@ export function Lessons({ topic, theme, verses }: Props) {
 
         {step === "reply" && (
           <>
-            <h1 ref={heading} tabIndex={-1}>
-              {pick.reply}
-            </h1>
-            <button type="button" className="main-button" onClick={() => goTo(current, "verse")}>
-              See what Krishna says
-            </button>
+            <div className="leaf">
+              <h1 ref={heading} tabIndex={-1}>
+                {pick.reply}
+              </h1>
+            </div>
+            <div>
+              <button type="button" className="main-button" onClick={() => goTo(current, "verse")}>
+                See what Krishna says
+              </button>
+            </div>
           </>
         )}
 
         {step === "verse" && (
           <>
-            <p className="wide">Arjuna can’t bring himself to fight. Krishna, his charioteer, is answering him.</p>
-            <h1 ref={heading} tabIndex={-1} className="only-for-screen-readers">
-              Verse {verse.id}
-            </h1>
-            <div>{sanskrit}</div>
+            <div className="lotus">
+              <p>Arjuna can’t bring himself to fight. Krishna, his charioteer, is answering him.</p>
+              <h1 ref={heading} tabIndex={-1} className="only-for-screen-readers">
+                Verse {verse.id}
+              </h1>
+              {sanskrit}
+            </div>
             <div>
               <p className="ask">Tap the words that stand out to you.</p>
               <TapWords text={verse.besant.text} marked={marked} onTap={tapWord} />
@@ -234,12 +244,12 @@ export function Lessons({ topic, theme, verses }: Props) {
 
         {step === "meaning" && (
           <>
-            <div>
+            <div className="lotus">
               {sanskrit}
               <TapWords text={verse.besant.text} marked={marked} />
             </div>
             <div>
-              <div className="ours">
+              <div className="ours leaf">
                 <p className="small">Verse {verse.id}, in our words</p>
                 <h1 ref={heading} tabIndex={-1}>
                   {lesson.meaning.lead}
@@ -257,10 +267,12 @@ export function Lessons({ topic, theme, verses }: Props) {
 
         {step === "again" && (
           <>
-            <h1 ref={heading} tabIndex={-1} className="wide">
-              Read it once more, on your own.
-            </h1>
-            <div>{sanskrit}</div>
+            <div className="lotus">
+              <h1 ref={heading} tabIndex={-1}>
+                Read it once more, on your own.
+              </h1>
+              {sanskrit}
+            </div>
             <div>
               <p className="english">{verse.besant.text}</p>
               <button type="button" className="main-button" onClick={finish}>
@@ -272,7 +284,7 @@ export function Lessons({ topic, theme, verses }: Props) {
 
         {step === "done" && (
           <>
-            <div>
+            <div className="lotus">
               <h1 ref={heading} tabIndex={-1}>
                 You’ve read from {nameChapters(chaptersRead)} of the Gita.
               </h1>

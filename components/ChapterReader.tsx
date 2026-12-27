@@ -118,10 +118,10 @@ export function ChapterReader({ chapter, lines, passages, verses }: Props) {
           All 18 chapters
         </Link>
         <p className="small">
-          Chapter {chapter} of 18 · {verses.length} verses
+          Chapter {chapter} of 18, {verses.length} verses
         </p>
         <h1>{lines[chapter - 1]}</h1>
-        <p className="small">Tap any verse to look closer.</p>
+        <p>Tap any verse to look closer.</p>
         <details className="deeper only-phone">
           <summary>In this chapter</summary>
           {jumps}
@@ -226,7 +226,7 @@ function CloseUp({ chapter, verse, last, onClose }: CloseUpProps) {
       )}
 
       {lesson ? (
-        <div className="ours">
+        <div className="ours leaf">
           <p className="small">In our words</p>
           <p>
             <b>{lesson.lead}</b>
@@ -238,7 +238,7 @@ function CloseUp({ chapter, verse, last, onClose }: CloseUpProps) {
           </a>
         </div>
       ) : plain ? (
-        <div className="ours">
+        <div className="ours leaf">
           <p className="small">In our words</p>
           <p>{plain.text}</p>
           {plain.note && <p className="small">{plain.note}</p>}
