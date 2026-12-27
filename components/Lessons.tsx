@@ -1,7 +1,7 @@
 "use client";
 
 // Runs the lessons of one topic, one screen at a time:
-// situation → reply → verse → (Krishna turns blue) → meaning → again → done
+// situation → reply → verse → meaning → again → done
 //
 // The address remembers the screen, like /fear-of-failure#2-verse,
 // so the phone's back button and our own Back both go back one screen.
@@ -12,7 +12,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Topic } from "../data/topics/topic.ts";
 import { finishLesson, rememberPlace, useProgress } from "../lib/progress.ts";
 import type { Chunk } from "../scripts/verse-record.ts";
-import { Art } from "./Art.tsx";
 import { GoDeeper } from "./GoDeeper.tsx";
 import { Panel } from "./Panels.tsx";
 import { StartOver } from "./StartOver.tsx";
@@ -108,7 +107,6 @@ export function Lessons({ topic, theme, verses }: Props) {
   }
 
   const krishnaSpeaks = step !== "situation" && step !== "reply";
-  const inColour = krishnaSpeaks && step !== "verse";
 
   // Back does what the browser's button does. Someone who opened a shared link has nothing
   // to go back to, so they get the screen before this one, or the theme.
@@ -151,30 +149,19 @@ export function Lessons({ topic, theme, verses }: Props) {
         </div>
       </TopBar>
 
-      {/* On a laptop this side stays put. On a phone it only shows on the verse screen. */}
-      <section className={inColour ? "lesson-art in-colour" : "lesson-art"}>
-        {krishnaSpeaks ? (
-          <>
-            <blockquote className="bubble">
-              <p className="sanskrit" lang="sa">
-                {verse.lines.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </p>
-              <cite>Krishna to Arjuna, {verse.id}</cite>
-            </blockquote>
-            {/* The same picture twice. The blue one lies on top and fades in with the meaning. */}
-            <div className="frame krishna">
-              <Art name="krishna-ink" nightToo alt="Krishna, smiling, with one hand open as he explains." />
-              <Art name="krishna-blue" nightToo alt="" className="blue" />
-            </div>
-          </>
-        ) : (
-          <div className="frame arjuna">
-            <Art name="arjuna" alt="Arjuna, worn out, with his head in his hand." />
-          </div>
-        )}
-      </section>
+      {/* On a laptop the verse stays beside the lesson. On a phone it only shows on the verse screen. */}
+      {krishnaSpeaks && (
+        <section className="lesson-verse">
+          <blockquote className="bubble">
+            <p className="sanskrit" lang="sa">
+              {verse.lines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </p>
+            <cite>Krishna to Arjuna, {verse.id}</cite>
+          </blockquote>
+        </section>
+      )}
 
       <section key={screen} className="lesson-side">
         {step === "situation" && (
