@@ -36,7 +36,7 @@ export function KeepGoing() {
   const [chapter, verse] = kind === "verse" ? name.split(".") : [];
   if (verse) {
     return (
-      <a className="keep-going" href={`/chapters/${chapter}/${verse}`}>
+      <a className="keep-going" href={`/chapters/${chapter}#${verse}`}>
         <span>
           <b>Keep reading</b>
           Chapter {chapter}, verse {verse}

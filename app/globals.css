@@ -1,4 +1,5 @@
-/* A plain version on purpose: black text on white paper, one column, no decoration.
+/* A plain version on purpose: black text on white paper, no decoration.
+   One column on a phone. On a laptop, columns side by side fill the width.
    The look comes later, once the flow is right. */
 
 /* 1. Colours, for day and night */
@@ -82,12 +83,10 @@ a {
   clip-path: inset(50%);
 }
 
-/* Every page is one column, narrow enough to read easily on a laptop. */
+/* Every page uses the full width. Laptop columns keep the lines short enough to read. */
 .page,
 .site-menu {
   width: 100%;
-  max-width: 42rem;
-  margin: 0 auto;
   padding: 0.75rem 1.25rem;
 }
 
@@ -536,9 +535,122 @@ a:hover,
   margin-top: 1.5rem;
 }
 
-/* 11. Laptop: the menu fits on one line, and buttons are only as wide as they need to be. */
+/* 11. A whole chapter. On a phone it is one column, and a tapped verse covers the page. */
 
-@media (min-width: 700px) {
+.reader-text {
+  padding: 0.75rem 1.25rem 3rem;
+}
+
+.reader-text h1 {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.passage {
+  margin-top: 2rem;
+  padding: 1.25rem 0 0.5rem;
+  border-top: 2px solid var(--ink);
+  scroll-margin-top: 1rem;
+}
+
+.speaker {
+  margin-top: 1.5rem;
+  font-weight: 700;
+}
+
+.verse {
+  display: grid;
+  gap: 0.25rem 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin: 1rem;
+  text-decoration: none;
+}
+
+.verse:hover {
+  text-decoration: none;
+}
+
+.verse:hover > .small,
+.verse[aria-current] > .small {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.verse .sanskrit,
+.verse .english {
+  display: block;
+  margin: 0 0 0.5rem;
+}
+
+.verse .sanskrit {
+  font-size: 1.35rem;
+}
+
+.verse .english {
+  font-size: 1.125rem;
+}
+
+.passages {
+  padding: 0.25rem 0 0.75rem 1.4rem;
+}
+
+.passages li {
+  padding: 0.35rem 0;
+}
+
+.passages .small {
+  display: block;
+}
+
+.reader-chapters,
+.reader-side {
+  display: none;
+}
+
+.reader-side.open {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow-y: auto;
+  padding: 0.75rem 1.25rem 3rem;
+  background: var(--paper);
+}
+
+.reader-side h3 {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+}
+
+.close-up-moves {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.close-up-moves > * {
+  padding: 0.6rem 0;
+}
+
+.close-up-moves button {
+  margin-left: auto;
+  text-decoration: underline;
+}
+
+/* 12. Laptop: columns side by side, from edge to edge. */
+
+@media (min-width: 900px) {
+  .page,
+  .site-menu {
+    padding-inline: 2.5rem;
+  }
+
+  .page {
+    padding-top: 1.75rem;
+  }
+
   .site-menu nav {
     width: auto;
   }
@@ -547,12 +659,8 @@ a:hover,
     order: 1;
   }
 
-  .page {
-    padding-top: 1.5rem;
-  }
-
   h1 {
-    font-size: 2.1rem;
+    font-size: 2.25rem;
   }
 
   .main-button,
@@ -565,5 +673,127 @@ a:hover,
   .buttons {
     display: flex;
     flex-wrap: wrap;
+  }
+
+  .only-phone {
+    display: none;
+  }
+
+  /* Home: the opening across the top, then the sections in rows of three. */
+  .home {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 3rem;
+  }
+
+  .home > .wide,
+  .home > .keep-going {
+    grid-column: 1 / -1;
+  }
+
+  .home h1 {
+    font-size: 3rem;
+  }
+
+  /* Lists of topics and chapters fill the width too. */
+  .stack {
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  }
+
+  .home .stack {
+    grid-template-columns: 1fr;
+  }
+
+  .chapters {
+    display: grid;
+    grid-template: repeat(6, auto) / repeat(3, 1fr);
+    grid-auto-flow: column;
+    column-gap: 3rem;
+  }
+
+  /* A lesson has two halves: the verse on the left, what to do with it on the right. */
+  .lesson-step {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 4rem;
+    align-items: start;
+    margin-top: 2.5rem;
+  }
+
+  .lesson-step > .wide {
+    grid-column: 1 / -1;
+  }
+
+  .lesson-step > .choices,
+  .lesson-step > .main-button {
+    margin-top: 0;
+  }
+
+  .lesson-step > .main-button {
+    justify-self: start;
+  }
+
+  .lesson-step > div > .sanskrit {
+    margin-top: 0;
+    font-size: 1.9rem;
+  }
+
+  .lesson-step .english {
+    font-size: 1.4rem;
+  }
+
+  .lesson-step > div > .main-button {
+    margin-top: 1.5rem;
+  }
+
+  .lesson-step > div > .ours,
+  .lesson-step > div > .buttons {
+    margin-top: 0;
+  }
+
+  /* The chapter: all chapters, the verses, and the verse you tapped. The sides stay in view. */
+  .reader {
+    display: grid;
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.6fr) minmax(20rem, 1.5fr);
+  }
+
+  .reader-chapters,
+  .reader-side,
+  .reader-side.open {
+    display: block;
+    position: sticky;
+    inset: 0 auto auto;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 1.5rem;
+  }
+
+  .reader-text {
+    padding: 1.5rem 2.5rem 3rem;
+    border-inline: 1px solid var(--line);
+  }
+
+  .reader-chapters ol {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.5rem;
+  }
+
+  .reader-chapters a {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    padding: 0.5rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .reader-chapters [aria-current] {
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .verse {
+    grid-template-columns: 3rem 1fr;
   }
 }

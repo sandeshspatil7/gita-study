@@ -216,85 +216,98 @@ export function Lessons({ topic, theme, verses }: Props) {
 
         {step === "verse" && (
           <>
-            <p>Arjuna can’t bring himself to fight. Krishna, his charioteer, is answering him.</p>
+            <p className="wide">Arjuna can’t bring himself to fight. Krishna, his charioteer, is answering him.</p>
             <h1 ref={heading} tabIndex={-1} className="only-for-screen-readers">
               Verse {verse.id}
             </h1>
-            {sanskrit}
-            <p className="ask">Tap the words that stand out to you.</p>
-            <TapWords text={verse.besant.text} marked={marked} onTap={tapWord} />
-            <p className="small">Verse {verse.id}, in Annie Besant’s English</p>
-            <button type="button" className="main-button" onClick={() => goTo(current, "meaning")}>
-              Show me what it means
-            </button>
+            <div>{sanskrit}</div>
+            <div>
+              <p className="ask">Tap the words that stand out to you.</p>
+              <TapWords text={verse.besant.text} marked={marked} onTap={tapWord} />
+              <p className="small">Verse {verse.id}, in Annie Besant’s English</p>
+              <button type="button" className="main-button" onClick={() => goTo(current, "meaning")}>
+                Show me what it means
+              </button>
+            </div>
           </>
         )}
 
         {step === "meaning" && (
           <>
-            <TapWords text={verse.besant.text} marked={marked} />
-            <div className="ours">
-              <p className="small">Verse {verse.id}, in our words</p>
-              <h1 ref={heading} tabIndex={-1}>
-                {lesson.meaning.lead}
-              </h1>
-              <p>{lesson.meaning.rest}</p>
-              {lesson.honestNote && <p className="small">{lesson.honestNote}</p>}
+            <div>
+              {sanskrit}
+              <TapWords text={verse.besant.text} marked={marked} />
             </div>
-            <GoDeeper lesson={lesson} verse={verse} />
-            <button type="button" className="main-button" onClick={() => goTo(current, "again")}>
-              Read the verse again
-            </button>
+            <div>
+              <div className="ours">
+                <p className="small">Verse {verse.id}, in our words</p>
+                <h1 ref={heading} tabIndex={-1}>
+                  {lesson.meaning.lead}
+                </h1>
+                <p>{lesson.meaning.rest}</p>
+                {lesson.honestNote && <p className="small">{lesson.honestNote}</p>}
+              </div>
+              <GoDeeper lesson={lesson} verse={verse} />
+              <button type="button" className="main-button" onClick={() => goTo(current, "again")}>
+                Read the verse again
+              </button>
+            </div>
           </>
         )}
 
         {step === "again" && (
           <>
-            <h1 ref={heading} tabIndex={-1}>
+            <h1 ref={heading} tabIndex={-1} className="wide">
               Read it once more, on your own.
             </h1>
-            {sanskrit}
-            <p className="english">{verse.besant.text}</p>
-            <button type="button" className="main-button" onClick={finish}>
-              I’ve read it
-            </button>
+            <div>{sanskrit}</div>
+            <div>
+              <p className="english">{verse.besant.text}</p>
+              <button type="button" className="main-button" onClick={finish}>
+                I’ve read it
+              </button>
+            </div>
           </>
         )}
 
         {step === "done" && (
           <>
-            <h1 ref={heading} tabIndex={-1}>
-              You’ve read from {nameChapters(chaptersRead)} of the Gita.
-            </h1>
-            <p>{allDone ? topic.closing : `${doneCount} of ${total} lessons done.`}</p>
-            <div className="buttons">
-              {next ? (
-                <button type="button" className="main-button" onClick={() => goTo(next, "situation")}>
-                  Next lesson
-                </button>
-              ) : (
-                <Link href="/chapters/1" className="main-button">
-                  Open the book at chapter 1
-                </Link>
-              )}
-              <Link href="/" className="other-button">
-                Done for today
-              </Link>
+            <div>
+              <h1 ref={heading} tabIndex={-1}>
+                You’ve read from {nameChapters(chaptersRead)} of the Gita.
+              </h1>
+              <p>{allDone ? topic.closing : `${doneCount} of ${total} lessons done.`}</p>
             </div>
-            <Link className="text-link" href={`/chapters/${verse.id.replace(".", "/")}`}>
-              Read {verse.id} in its chapter
-            </Link>
-            {allDone && (
-              <StartOver
-                slug={topic.slug}
-                title={topic.title}
-                onDone={() => {
-                  setPicks({});
-                  setMarks({});
-                  goTo(1, "situation");
-                }}
-              />
-            )}
+            <div>
+              <div className="buttons">
+                {next ? (
+                  <button type="button" className="main-button" onClick={() => goTo(next, "situation")}>
+                    Next lesson
+                  </button>
+                ) : (
+                  <Link href="/chapters/1" className="main-button">
+                    Open the book at chapter 1
+                  </Link>
+                )}
+                <Link href="/" className="other-button">
+                  Done for today
+                </Link>
+              </div>
+              <a className="text-link" href={`/chapters/${verse.id.replace(".", "#")}`}>
+                Read {verse.id} in its chapter
+              </a>
+              {allDone && (
+                <StartOver
+                  slug={topic.slug}
+                  title={topic.title}
+                  onDone={() => {
+                    setPicks({});
+                    setMarks({});
+                    goTo(1, "situation");
+                  }}
+                />
+              )}
+            </div>
           </>
         )}
       </section>

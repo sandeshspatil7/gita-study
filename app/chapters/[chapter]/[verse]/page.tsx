@@ -53,7 +53,7 @@ export default async function VersePage({ params }: Props) {
   }
 
   return (
-    <main className="page reader">
+    <main className="page">
       <RememberPlace place={`verse:${record.id}`} />
       <TopBar
         levels={[

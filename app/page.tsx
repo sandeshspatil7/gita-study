@@ -13,7 +13,7 @@ export default function HomePage() {
     <main className="page home">
       <KeepGoing />
 
-      <section>
+      <section className="wide">
         <h1>Read the Bhagavad Gita. You don’t need to know anything first.</h1>
         <p>All 701 verses, in Sanskrit and English, with short lessons that link them to everyday life.</p>
         <div className="buttons">

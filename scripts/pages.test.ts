@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { chapterLines } from "../data/chapters.ts";
+import { passages } from "../data/passages.ts";
 import { themes, writtenBoxes } from "../data/themes.ts";
 import type { VerseRecord } from "./verse-record.ts";
 
@@ -33,5 +34,14 @@ test("every chapter has a line, and its verses count up from 1 without a gap", (
 test("every verse has Besant's English, which its page shows", () => {
   for (const record of records) {
     assert.ok(record.translations.some((t) => t.source === "besant-1922" && t.text), record.id);
+  }
+});
+
+test("a chapter's passages cover every verse once, in order", () => {
+  for (const [chapter, parts] of Object.entries(passages)) {
+    const count = records.filter((r) => r.chapter === Number(chapter)).length;
+    assert.equal(parts[0].from, 1);
+    assert.equal(parts.at(-1)!.to, count);
+    parts.slice(1).forEach((part, i) => assert.equal(part.from, parts[i].to + 1, part.title));
   }
 });
