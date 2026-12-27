@@ -17,13 +17,13 @@ Then open http://localhost:3000.
 
 | File | Job |
 |---|---|
-| `app/page.tsx` | The home page: the opening, what the site is, an example, then the places to start. The quotes and links are in `components/home/content.ts` |
+| `app/page.tsx` | The home page: what the site is, how it works, what the Gita is, then the places to start |
 | `app/themes/` | The five themes, and the topics inside each one |
 | `app/chapters/` | The chapter list, the chapter pages and the verse pages. A folder in square brackets, like `[verse]`, is a template filled once for each verse |
 | `app/fear-of-failure/page.tsx` | The topic's page. Picks its five verses out of the data |
-| `app/layout.tsx` | The frame around every page, and the typefaces |
+| `app/layout.tsx` | The frame around every page: the menu, and the typeface for Sanskrit |
 | `app/globals.css` | All the colours, sizes and layouts, for phone and laptop |
-| `components/` | The pieces of a page: the progress panels, the lesson, "Go deeper" |
+| `components/` | The pieces of a page: the menu, the progress squares, the lesson, "Go deeper" |
 | `data/topics/` | The words of each lesson. Edit a line here to change it on the site |
 | `data/themes.ts` | The five themes and 28 topics. A topic opens once its lessons are written |
 | `data/chapters.ts` | One plain line on each chapter |

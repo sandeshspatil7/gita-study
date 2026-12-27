@@ -53,7 +53,7 @@ export default async function VersePage({ params }: Props) {
   }
 
   return (
-    <main className="lesson reader">
+    <main className="page reader">
       <RememberPlace place={`verse:${record.id}`} />
       <TopBar
         levels={[
@@ -62,7 +62,7 @@ export default async function VersePage({ params }: Props) {
         ]}
       />
 
-      <section className="reader-verse">
+      <section>
         <h1 className="small">
           Verse {verse} of {all.length}
         </h1>
@@ -73,7 +73,7 @@ export default async function VersePage({ params }: Props) {
         </p>
       </section>
 
-      <section className="lesson-side">
+      <section>
         <p className="speaker">
           {record.speaker}
           {record.speakerChangesTo && `, then ${record.speakerChangesTo}`}

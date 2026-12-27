@@ -7,7 +7,7 @@ export const fearOfFailure: Topic = {
   slug: "fear-of-failure",
   title: "Fear of failure",
   closing:
-    "All five panels, in full colour. If a setback is sitting heavily on you, tell someone you trust. These lessons will be here.",
+    "That’s all five lessons. If a setback is sitting heavily on you, tell someone you trust. These lessons will be here.",
   lessons: [
     {
       verse: "2.47",

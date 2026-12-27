@@ -1,21 +1,19 @@
-/* 1. Colours. Black ink on white paper, or white ink on black paper at night.
-   Blue belongs to Krishna, and to what the reader has finished. Yellow means "in our words". */
+/* A plain version on purpose: black text on white paper, one column, no decoration.
+   The look comes later, once the flow is right. */
+
+/* 1. Colours, for day and night */
 
 :root {
   --paper: #ffffff;
   --ink: #111111;
   --quiet: #595959;
   --line: #c4c4c4;
-  --blue: #548ff2;
-  --yellow: #ffe14a;
-  --button: var(--ink);
-  --button-text: var(--paper);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
   --paper: #111111;
-  --ink: #ffffff;
+  --ink: #f2f2f2;
   --quiet: #bdbdbd;
   --line: #4a4a4a;
   color-scheme: dark;
@@ -31,8 +29,24 @@
 body {
   background: var(--paper);
   color: var(--ink);
-  font: 700 1.125rem/1.5 var(--font-text), sans-serif;
+  font: 400 1.125rem/1.55 system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+h2 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+/* Headings are focused by code, to help screen readers. They need no outline. */
+h1:focus {
+  outline: none;
 }
 
 button {
@@ -46,6 +60,7 @@ button {
 
 a {
   color: inherit;
+  text-underline-offset: 4px;
 }
 
 :focus-visible {
@@ -53,39 +68,65 @@ a {
   outline-offset: 3px;
 }
 
-/* Headings are focused by code, to help screen readers. They need no outline. */
-h1:focus {
-  outline: none;
-}
-
 .small {
   font-size: 0.9375rem;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--quiet);
 }
 
-.main-button {
-  display: block;
+.only-for-screen-readers {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Every page is one column, narrow enough to read easily on a laptop. */
+.page,
+.site-menu {
   width: 100%;
-  padding: 1.05rem 1rem;
-  background: var(--button);
-  color: var(--button-text);
-  font: 400 1.15rem/1.2 var(--font-poster), sans-serif;
-  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+}
+
+.page {
+  padding-bottom: 3rem;
+}
+
+/* 3. The menu */
+
+.site-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-name {
+  flex: 1;
+  padding: 0.5rem 0;
+  font-weight: 700;
   text-decoration: none;
 }
 
-/* Things that belong to one version only. */
-:root[data-theme="light"] .only-night,
-:root[data-theme="dark"] .only-day {
-  display: none;
+/* On a phone the links get a line of their own. */
+.site-menu nav {
+  display: flex;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.site-menu nav a {
+  padding: 0.5rem 0;
 }
 
 .theme-button {
-  flex: none;
   min-height: 44px;
   font-size: 1rem;
-  }
+}
 
 .theme-button span {
   display: flex;
@@ -98,188 +139,89 @@ h1:focus {
   height: 18px;
 }
 
-.only-for-screen-readers {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+/* The button names the version you will get, so only one name shows. */
+:root[data-theme="light"] .only-night,
+:root[data-theme="dark"] .only-day {
+  display: none;
 }
 
-/* 3. Frames, speech bubbles, caption boxes and progress panels */
+/* 4. Buttons and links */
 
-.frame {
-  border: 4px solid var(--ink);
-}
-
-/* Only the verses go in a bubble. */
-.bubble {
+.main-button,
+.other-button {
+  display: block;
+  width: 100%;
   padding: 0.9rem 1rem;
-  border: 4px solid #111;
-  border-radius: 2.6rem;
-  background: #fff;
-  color: #111;
-  text-align: center;
-  line-height: 1.35;
-}
-
-.bubble cite {
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 0.9375rem;
-  font-style: normal;
-}
-
-:root[data-theme="dark"] .bubble {
-  border-color: #fff;
-}
-
-.caption {
-  padding: 0.5rem 0.8rem;
-  border: 4px solid #111;
-  background: #fff;
-  color: #111;
-  line-height: 1.35;
-}
-
-.ours {
-  background: var(--yellow);
-  color: #111;
-}
-
-.panels {
-  display: flex;
-  gap: 5px;
-}
-
-.panel {
-  display: block;
-  width: 22px;
-  height: 28px;
-  border: 3px solid var(--ink);
-}
-
-.panel-done {
-  background: var(--blue);
-}
-
-/* In a lesson, each panel is a link, with room around it for a thumb. */
-.lesson-moves .panels {
-  gap: 0;
-}
-
-.panels a {
-  display: grid;
-  justify-items: center;
-  width: 38px;
-  padding: 0.5rem 0 0.2rem;
-  font-size: 0.875rem;
+  border: 2px solid var(--ink);
+  font-weight: 700;
   line-height: 1.3;
-  color: var(--quiet);
+  text-align: center;
   text-decoration: none;
 }
 
-.panels a:hover span:last-child {
+.main-button {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.buttons {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.text-link {
+  display: block;
+  width: fit-content;
+  padding: 0.6rem 0;
   text-decoration: underline;
 }
 
-.panels [aria-current] {
-  color: var(--ink);
+/* 5. The home page: one section after another */
+
+.home section {
+  padding: 1.75rem 0;
 }
 
-.panels [aria-current] .panel {
-  transform: translateY(-5px);
+.home section + section {
+  border-top: 1px solid var(--line);
 }
 
-/* 4. Titles, and the button back to where you stopped */
+.home h1 + p,
+.home h2 + p,
+.home h2 + ol {
+  margin-top: 0.6rem;
+}
 
-.poster {
-  font: 400 2.1rem/1.12 var(--font-poster), sans-serif;
-  text-wrap: balance;
+.home ol {
+  padding-left: 1.4rem;
 }
 
 .keep-going {
-  flex: 1;
-  max-width: 29rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.7rem 1rem;
-  border: 4px solid #111;
-  background: var(--yellow);
-  color: #111;
-  line-height: 1.3;
+  margin-top: 0.75rem;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--ink);
   text-decoration: none;
 }
 
 .keep-going b {
   display: block;
-  font: 400 1.15rem/1.2 var(--font-poster), sans-serif;
 }
 
-.keep-going .panel {
-  border-color: #111;
-  width: 16px;
-  height: 22px;
-}
+/* 6. Topic and chapter lists */
 
-/* 5. Theme and chapter pages */
-
-.page {
-  min-height: 100svh;
-  padding: 0.75rem 1.5rem 2rem;
-}
-
-/* The way out, on every page but home. */
-.top-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 0.75rem;
-}
-
-.levels {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.4rem;
-  align-items: center;
-}
-
-.levels span {
-  color: var(--quiet);
-}
-
-.levels a {
-  padding: 0.6rem 0;
-    text-decoration: none;
-}
-
-.levels a:hover,
-.back:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.back {
-  min-height: 44px;
-  padding-right: 1rem;
-  }
-
-.back::before {
-  content: "‹ ";
-}
-
-.page .poster {
-  margin: 0.75rem 0 0.5rem;
+.poster {
+  margin: 1rem 0 0.5rem;
 }
 
 .stack {
   list-style: none;
   padding: 0;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   display: grid;
   gap: 0.6rem;
 }
@@ -293,59 +235,52 @@ h1:focus {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 64px;
-  padding: 0.8rem 1rem;
-  border: 4px solid var(--ink);
-  font: 400 1.2rem/1.2 var(--font-poster), sans-serif;
+  min-height: 56px;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--ink);
+  font-weight: 700;
   text-decoration: none;
 }
 
 .not-yet {
-  align-items: center;
-  border: 2px dashed var(--line);
+  border: 1px dashed var(--line);
   color: var(--quiet);
+  font-weight: 400;
 }
 
-.not-yet small {
-  white-space: nowrap;
-  padding: 0.2rem 1rem 0;
-  font: 700 0.9375rem/1 var(--font-text), sans-serif;
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
+  align-items: center;
+}
+
+.levels a {
+  padding: 0.5rem 0;
 }
 
 .chapters {
   list-style: none;
   padding: 0;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 
 .chapters a {
   display: grid;
-  grid-template-columns: 2.75rem 1fr;
-  gap: 0.2rem 0.6rem;
-  padding: 0.9rem 0 0.7rem;
-  border-top: 2px solid var(--line);
-  line-height: 1.35;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.1rem 0.6rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
   text-decoration: none;
-}
-
-.chapters a:hover span:not(.small) {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .chapters b {
   grid-row: span 2;
-  font: 400 1.6rem/1.2 var(--font-poster), sans-serif;
-}
-
-.chapter .poster {
-  font-size: 2.6rem;
 }
 
 .chapter-line {
-  margin-bottom: 1.5rem;
-  font-size: 1.375rem;
-  line-height: 1.35;
+  margin-bottom: 1.25rem;
 }
 
 .jump {
@@ -359,33 +294,44 @@ h1:focus {
   display: grid;
   place-items: center;
   height: 44px;
-  padding-top: 3px;
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   text-decoration: none;
 }
 
-.jump a:hover {
-  border-color: currentColor;
+a:hover,
+.back:hover {
+  text-decoration: underline;
 }
 
-/* 6. One verse in its chapter. It shares its frame with the lesson below. */
+/* 7. A verse, in a lesson or in its chapter */
 
-.reader-verse h1 {
-  margin-bottom: 0.75rem;
-    text-align: center;
+.sanskrit {
+  margin: 1.25rem 0;
+  font: 400 1.5rem/1.6 var(--font-verse), serif;
 }
 
-.reader-verse {
-  padding: 1.5rem 1.5rem 0;
+.sanskrit span {
+  display: block;
+  text-wrap: balance;
 }
-
-.speaker {
-  }
 
 .english {
-  margin: 0.25rem 0 0.75rem;
-  font: 400 1.25rem/1.6 var(--font-verse), serif;
+  margin: 0.5rem 0;
+  font-size: 1.25rem;
+  line-height: 1.6;
   white-space: pre-line;
+}
+
+/* The words a reader tapped. */
+.english button[aria-pressed="true"],
+.english mark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.english button,
+.english mark {
+  padding: 0.15rem 0.1rem;
 }
 
 .edition-note summary {
@@ -395,200 +341,142 @@ h1:focus {
   cursor: pointer;
 }
 
-.text-link {
-  align-self: flex-start;
-  padding: 0.6rem 0;
-    text-underline-offset: 4px;
-}
-
-.skip {
-  align-self: center;
-  text-decoration: underline;
-}
-
 .turn {
-  margin-top: auto;
-  padding-top: 1rem;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.6rem;
+  margin-top: 1.5rem;
 }
 
 .turn a:first-child {
   display: grid;
   place-items: center;
-  padding: 0.2rem 1.25rem 0;
-  border: 2px solid var(--line);
-    text-decoration: none;
+  padding: 0 1.25rem;
+  border: 1px solid var(--line);
+  text-decoration: none;
 }
 
-/* 7. The lesson. Phone first: one column, one thing at a time. */
+/* 8. The lesson: one thing on each screen */
 
-.lesson {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-}
-
-.lesson .top-bar {
-  padding: 0.75rem 1.5rem 0.5rem;
-  position: relative;
-  z-index: 1;
-}
-
-/* On a phone, Back and the panels get a line of their own. */
 .lesson-moves {
-  order: 1;
-  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-/* The verse. On a phone it has the verse screen to itself. */
-.lesson-verse {
-  display: none;
+.back {
+  min-height: 44px;
+  padding-right: 1rem;
 }
 
-[data-step="verse"] .lesson-verse {
-  flex: 1;
-  display: grid;
-  align-content: center;
-  padding: 0.5rem 1.5rem 0;
+.back::before {
+  content: "‹ ";
 }
 
-[data-step="verse"] .lesson-side {
-  flex: none;
-}
-
-/* Our words, in the yellow box. */
-.meaning {
-  padding: 1rem;
-  border: 4px solid var(--ink);
-}
-
-.meaning .small,
-.meaning .honest-note {
-  color: #111;
-}
-
-.sanskrit {
-  font: 400 1.6rem/1.6 var(--font-verse), serif;
-  text-align: center;
-}
-
-.sanskrit span {
-  display: block;
-  text-wrap: balance;
-}
-
-.lesson-side {
-  flex: 1;
+.panels {
   display: flex;
-  flex-direction: column;
-  padding: 1.5rem;
+  gap: 5px;
 }
 
-.lesson-side h1 {
-  font-size: 1.75rem;
-    line-height: 1.25;
-  text-wrap: pretty;
+.panel {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink);
 }
 
-/* Screens with one line of text can say it louder. */
-[data-step="situation"] h1,
-[data-step="reply"] h1,
-[data-step="again"] h1,
-[data-step="done"] h1 {
-  font-size: 2rem;
-  line-height: 1.2;
+.panel-done {
+  background: var(--ink);
 }
 
-/* Buttons sit at the bottom, where the thumb is. */
-.lesson-side .main-button,
-.lesson-side .choices,
-.lesson-side .striker {
-  margin-top: auto;
+/* In a lesson, each square is a link, with room around it for a thumb. */
+.lesson-moves .panels {
+  gap: 0;
+}
+
+.panels a {
+  display: grid;
+  justify-items: center;
+  width: 38px;
+  padding: 0.6rem 0 0.2rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+.panels [aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.lesson-step {
+  margin-top: 1.5rem;
+}
+
+.lesson-step h1 + p {
+  margin-top: 0.75rem;
+}
+
+.lesson-step > .main-button,
+.lesson-step > .buttons,
+.choices {
+  margin-top: 1.5rem;
 }
 
 .choices {
   display: grid;
   gap: 0.6rem;
-  padding-top: 2rem;
 }
 
 .choice {
-  padding: 0.9rem 1rem;
-  border: 3px solid var(--ink);
+  min-height: 44px;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--ink);
   text-align: left;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
-.choice:active {
-  background: var(--yellow);
-  border-color: var(--yellow);
-  color: #111;
+.ask {
+  font-weight: 700;
 }
 
-.your-pick {
-  margin-top: 1rem;
-  padding: 0.45rem 1rem;
-  background: var(--yellow);
-  color: #111;
-  align-self: flex-start;
+/* Our words, kept apart from the verse by a line down the side. */
+.ours {
+  margin-top: 1.25rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--ink);
 }
 
-.rest {
-  margin-top: 1rem;
-  font-size: 1.1875rem;
+.ours h1 {
+  margin: 0.25rem 0 0;
+  font-size: 1.4rem;
 }
 
-.honest-note {
-  margin-top: 1rem;
-  color: var(--quiet);
+.ours p + .small {
+  margin-top: 0.75rem;
 }
 
-.lesson-side > .small {
-  margin-top: 1rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* 8. Go deeper */
+/* 9. Go deeper */
 
 .deeper {
-  margin: 1.25rem 0 1.5rem;
-  border-block: 2px solid var(--line);
+  margin: 1.25rem 0;
+  border-block: 1px solid var(--line);
 }
 
 .deeper summary {
-  padding: 0.8rem 0 0.65rem;
-    cursor: pointer;
+  padding: 0.75rem 0;
+  cursor: pointer;
 }
 
 .deeper h2 {
   margin: 1rem 0 0.25rem;
   font-size: 1rem;
-  }
-
-.deeper blockquote,
-.iast {
-  font-weight: 400;
-  font-family: var(--font-verse), serif;
-  line-height: 1.6;
 }
 
 .iast {
   white-space: pre-line;
-}
-
-.deeper blockquote + .small {
-  margin-top: 0.5rem;
 }
 
 .chunks {
@@ -605,9 +493,8 @@ h1:focus {
 }
 
 .chunks button[aria-pressed="true"] {
-  background: var(--yellow);
-  color: #111;
-  border-bottom-style: solid;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .words {
@@ -617,8 +504,11 @@ h1:focus {
 }
 
 .words dt {
-  font-weight: 400;
   font-family: var(--font-verse), serif;
+}
+
+.words dd {
+  margin: 0;
 }
 
 .words dt span {
@@ -629,324 +519,7 @@ h1:focus {
   padding: 0.75rem 0 1rem;
 }
 
-/* 10. Laptop: the verse stays on the left, the lesson moves on the right. */
-
-@media (min-width: 900px) {
-  .poster,
-  .chapter .poster {
-    font-size: 3.4rem;
-  }
-
-  .page {
-    padding: 1.25rem clamp(2rem, 6vw, 6rem) 3rem;
-  }
-
-  /* The name on the left, the boxes on the right. */
-  .split {
-    display: grid;
-    grid-template: auto 1fr / 5fr 6fr;
-    column-gap: clamp(2.5rem, 7vw, 7rem);
-    align-items: center;
-  }
-
-  .split .top-bar {
-    grid-column: 1 / -1;
-  }
-
-  .chapters {
-    display: grid;
-    grid-template: repeat(9, auto) / 1fr 1fr;
-    grid-auto-flow: column;
-    column-gap: 4rem;
-  }
-
-  .chapter .main-button {
-    width: auto;
-    display: inline-block;
-    padding-inline: 2.5rem;
-  }
-
-  .reader-verse {
-    display: grid;
-    align-content: center;
-    padding: 1rem 3rem 4rem;
-  }
-
-  .reader .sanskrit {
-    margin: 0;
-    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
-  }
-
-  .english {
-    font-size: 1.4rem;
-  }
-
-  .turn {
-    margin-top: 0;
-  }
-
-  .lesson {
-    display: grid;
-    grid-template: auto 1fr / 1fr 1fr;
-  }
-
-  .lesson .top-bar {
-    grid-column: 1 / -1;
-    padding: 1.25rem 3rem 0.5rem;
-  }
-
-  .lesson-moves {
-    order: 0;
-    width: auto;
-    gap: 1rem;
-    margin-right: 1rem;
-  }
-
-  .lesson .lesson-verse {
-    display: grid;
-    align-content: center;
-    padding: 1rem 3rem 4rem;
-  }
-
-  .lesson-verse .bubble {
-    padding: 1.25rem 1.5rem;
-  }
-
-  /* No verse yet, so the lesson sits alone in the middle. */
-  .lesson-side:only-of-type {
-    grid-column: 1 / -1;
-    width: 100%;
-    max-width: 44rem;
-    margin: 0 auto;
-  }
-
-  .sanskrit {
-    margin-top: 1.5rem;
-    font-size: clamp(1.4rem, 2.1vw, 1.9rem);
-  }
-
-  .lesson-side {
-    justify-content: center;
-    padding: 1rem max(3rem, calc(50vw - 38rem)) 4rem 3rem;
-  }
-
-  .lesson .lesson-side h1 {
-    font-size: 2.25rem;
-    line-height: 1.2;
-  }
-
-  /* No thumb to reach for, so buttons follow the text. */
-  .lesson-side .main-button,
-  .lesson-side .choices {
-    margin-top: 0;
-  }
-
-  .meaning + .go-deeper,
-  .meaning + .main-button,
-  .lesson-side .rest + .main-button,
-  .lesson-side h1 + .main-button,
-  .lesson-side .text-link + .main-button {
-    margin-top: 2rem;
-  }
-
-  .choice:hover {
-    border-color: currentColor;
-  }
-}
-
-/* 9. The home page */
-
-.home {
-  max-width: 86rem;
-  margin: 0 auto;
-  padding: 0.75rem 1rem 2.5rem;
-}
-
-.home-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
-}
-
-.home-top .theme-button {
-  margin-left: auto;
-}
-
-.home h2 {
-  font: 400 1.6rem/1.2 var(--font-poster), sans-serif;
-  text-wrap: balance;
-}
-
-.home > h2 {
-  margin-top: 2rem;
-}
-
-.manga {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.opening .bubble {
-  width: fit-content;
-  margin-bottom: 1.25rem;
-}
-
-.opening p {
-  margin-top: 0.6rem;
-  font-size: 1.25rem;
-  line-height: 1.4;
-}
-
-.about {
-  padding: 1.4rem 1.25rem;
-  background: #111;
-  color: #fff;
-}
-
-:root[data-theme="dark"] .about {
-  border: 4px solid #fff;
-}
-
-.home h2 + p {
-  margin-top: 0.6rem;
-}
-
-.about ol {
-  margin: 1rem 0 0;
-  padding-left: 1.4rem;
-}
-
-.about li {
-  margin-top: 0.35rem;
-}
-
-.example {
-  display: grid;
-  gap: 0.75rem;
-  padding: 0.75rem;
-}
-
-.starts {
-  list-style: none;
-  margin-top: 0.75rem;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.start {
-  display: block;
-  height: 100%;
-  padding: 1rem 1.1rem;
-  border: 4px solid var(--ink);
-  line-height: 1.35;
-  text-decoration: none;
-}
-
-.start b {
-  display: block;
-  margin-bottom: 0.3rem;
-  font: 400 1.3rem/1.2 var(--font-poster), sans-serif;
-}
-
-/* The one with lessons to do right now. */
-.starts li:first-child .start {
-  background: var(--blue);
-  color: #111;
-}
-
-.start:hover,
-a.box-side:hover {
-  outline: 4px solid var(--blue);
-}
-
-.surprise {
-  display: grid;
-  gap: 1rem;
-  margin-top: 0.75rem;
-  padding: 1.1rem;
-  border: 4px solid var(--ink);
-}
-
-.any-moves {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-}
-
-.any-moves .text-link {
-  text-decoration: underline;
-}
-
-.source-note {
-  margin-top: 1.5rem;
-}
-
-@media (min-width: 900px) {
-  .home {
-    padding: 1rem 2.5rem 4rem;
-  }
-
-  .manga {
-    grid-template-columns: 5fr 7fr;
-  }
-
-  .opening {
-    grid-column: 1 / -1;
-    padding: 1rem 0 1.5rem;
-  }
-
-  .opening .poster {
-    font-size: clamp(2.6rem, 4.6vw, 4.25rem);
-  }
-
-  .opening p {
-    max-width: 40rem;
-    font-size: 1.4rem;
-  }
-
-  .about {
-    padding: 2rem;
-    font-size: 1.2rem;
-  }
-
-  .home h2 {
-    font-size: 2rem;
-  }
-
-  .example {
-    align-content: center;
-    padding: 1.5rem;
-  }
-
-  .starts {
-    grid-template-columns: repeat(6, 1fr);
-  }
-
-  .starts li {
-    grid-column: span 2;
-  }
-
-  /* The first two are the biggest, so five fill the rows evenly. */
-  .starts li:nth-child(-n + 2) {
-    grid-column: span 3;
-  }
-
-  .surprise {
-    grid-template-columns: 1fr 1.6fr;
-    align-items: center;
-    gap: 2.5rem;
-    padding: 1.5rem;
-  }
-}
-
-/* 11. Resetting progress */
-
-.reset {
-  text-decoration: underline;
-}
+/* 10. Resetting progress */
 
 .ask-first {
   display: flex;
@@ -959,11 +532,38 @@ a.box-side:hover {
   width: 100%;
 }
 
-.ask-first .choice {
-  min-height: 44px;
-  padding: 0.6rem 1rem 0.45rem;
-}
-
 .saved-note {
   margin-top: 1.5rem;
+}
+
+/* 11. Laptop: the menu fits on one line, and buttons are only as wide as they need to be. */
+
+@media (min-width: 700px) {
+  .site-menu nav {
+    width: auto;
+  }
+
+  .site-menu .theme-button {
+    order: 1;
+  }
+
+  .page {
+    padding-top: 1.5rem;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  .main-button,
+  .other-button {
+    display: inline-block;
+    width: auto;
+    padding-inline: 2rem;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+  }
 }

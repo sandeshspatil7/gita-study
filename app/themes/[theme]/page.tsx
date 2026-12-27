@@ -29,7 +29,7 @@ export default async function ThemePage(props: Props) {
   const later = theme.topics.filter((topic) => !topic.box).map((topic) => topic.title);
 
   return (
-    <main className="page split">
+    <main className="page">
       <TopBar levels={[{ href: "/themes", title: "Themes" }]} />
       <div>
         <h1 className="poster">{theme.title}</h1>
