@@ -2072,7 +2072,7 @@ a.box-side:hover > span:first-child {
 /* On a big screen, a lesson lines up with the menu, and its answers get room to breathe. */
 @media (min-width: 900px) {
   :root {
-    --side: max(var(--edge), calc((100% - var(--wide)) / 2 + var(--edge)));
+    --side: max(var(--edge), calc((100vw - 15px - var(--wide)) / 2 + var(--edge)));
   }
 
   .lesson-moves,
