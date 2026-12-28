@@ -1,4 +1,4 @@
-// The home page, at the address "/". It gives a piece of the Gita first: the story, then one verse with its meaning.
+// The home page, at the address "/". It gives a piece of the Gita first: the story, and beside it one verse with its meaning.
 // Then where to start, how a lesson works, and the whole book.
 
 import Link from "next/link";
@@ -48,19 +48,15 @@ export default function HomePage() {
           </p>
           <blockquote className="english">{besant.text}</blockquote>
           <figcaption className="small">Krishna to Arjuna, verse {verse.id}, in Annie Besant’s English</figcaption>
+          <div className="ours">
+            <p className="small">In our words</p>
+            <p className="lead">{lesson.meaning.lead}</p>
+            <p>{lesson.meaning.rest}</p>
+            <a className="text-link" href={`/chapters/${verse.id.replace(".", "#")}`}>
+              Read it in its chapter
+            </a>
+          </div>
         </figure>
-      </section>
-
-      <section className="meaning">
-        <h2>What Krishna is telling him</h2>
-        <div className="ours">
-          <p className="small">In our words</p>
-          <p className="lead">{lesson.meaning.lead}</p>
-          <p>{lesson.meaning.rest}</p>
-          <a className="text-link" href={`/chapters/${verse.id.replace(".", "#")}`}>
-            Read it in its chapter
-          </a>
-        </div>
       </section>
 
       <div className="side-by-side">

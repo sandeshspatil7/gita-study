@@ -290,10 +290,11 @@ blockquote {
   padding: 2.75rem var(--edge);
 }
 
+/* A rule between sections, as wide as the words, not the screen. */
 .home > section + section,
 .home > .side-by-side,
 .home > .side-by-side + section {
-  border-top: 1px solid var(--rule);
+  background: linear-gradient(var(--rule), var(--rule)) center top / calc(100% - 2 * var(--edge)) 1px no-repeat;
 }
 
 .home h2 + p {
@@ -360,9 +361,8 @@ blockquote {
   }
 }
 
-.meaning .ours {
-  max-width: var(--measure);
-  margin-top: 1.25rem;
+.hero-verse .ours {
+  margin-top: 1.75rem;
 }
 
 .lead {
@@ -1182,12 +1182,16 @@ a.box-side:hover span:first-child {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: 5rem;
-    align-items: center;
+    align-items: start;
     padding-block: 5rem 5.5rem;
   }
 
+  .hero-words {
+    padding-top: 2rem;
+  }
+
   .hero-words h1 {
-    font-size: clamp(2.75rem, 4vw, 3.75rem);
+    font-size: clamp(2.75rem, 3.8vw, 3.5rem);
     line-height: 1.08;
   }
 
@@ -1210,18 +1214,8 @@ a.box-side:hover span:first-child {
     font-size: 1.3125rem;
   }
 
-  .meaning {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: 5rem;
-  }
-
-  .meaning .ours {
-    margin-top: 0.4rem;
-  }
-
-  .meaning .lead {
-    font-size: 1.75rem;
+  .hero-verse .lead {
+    font-size: 1.5rem;
   }
 
   .side-by-side {
