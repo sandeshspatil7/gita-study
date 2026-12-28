@@ -67,10 +67,6 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
     markSeen(`${chapter}.${open.number}`);
   }, [open, chapter]);
 
-  useEffect(() => {
-    arrived.current = true;
-  }, []);
-
   // Reading on: the verse crossing the middle of the screen is where you are. It lights up the guide and saves the place.
   useEffect(() => {
     const watcher = new IntersectionObserver(
@@ -195,14 +191,12 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
                       className="verse-face"
                       href={isOpen ? `/chapters/${chapter}` : `#${verse.number}`}
                       aria-expanded={isOpen}
-                      onClick={
-                        isOpen
-                          ? (event) => {
-                              event.preventDefault();
-                              close();
-                            }
-                          : undefined
-                      }
+                      onClick={(event) => {
+                        arrived.current = true;
+                        if (!isOpen) return;
+                        event.preventDefault();
+                        close();
+                      }}
                     >
                       <VerseText chapter={chapter} verse={verse} />
                       <span className="verse-hint">
