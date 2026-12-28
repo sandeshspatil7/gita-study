@@ -683,7 +683,9 @@ a.box-side:hover span:first-child {
 
 /* 8. The lesson: one step at a time, with a thin line that fills as you go */
 
-.lesson {
+.lesson,
+.page.lesson {
+  width: 100%;
   padding: 0;
 }
 
@@ -802,7 +804,7 @@ a.box-side:hover span:first-child {
   border-bottom: 1px solid var(--rule);
 }
 
-.lesson-step > .lotus > p:not(.sanskrit) {
+.lesson-step > .lotus > p:not(.sanskrit, .english) {
   color: var(--quiet);
 }
 
