@@ -1683,6 +1683,8 @@ a.box-side:hover span:first-child {
 
 .theme {
   position: relative;
+  display: flex;
+  flex-direction: column;
   padding: 1.5rem 1.5rem 1.6rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
@@ -1737,6 +1739,13 @@ a.box-side:hover span:first-child {
   border-radius: 999px;
   font-size: 0.875rem;
   color: var(--quiet);
+}
+
+.theme-go {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  font-weight: 500;
+  color: var(--accent);
 }
 
 .topic-names .open {
@@ -2057,5 +2066,41 @@ a.box-side:hover > span:first-child {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* On a big screen, a lesson lines up with the menu, and its answers get room to breathe. */
+@media (min-width: 900px) {
+  :root {
+    --side: max(var(--edge), calc((100% - var(--wide)) / 2 + var(--edge)));
+  }
+
+  .lesson-moves,
+  .lesson > .levels {
+    padding-inline: var(--side);
+  }
+
+  .lesson-step > :first-child {
+    padding-left: var(--side);
+  }
+
+  .lesson-step > :last-child {
+    padding-right: var(--side);
+  }
+
+  .lesson-step > * {
+    padding-block: 5rem;
+  }
+
+  .choices {
+    gap: 0.9rem;
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    min-height: 5rem;
+    padding-inline: 1.75rem;
+    font-size: 1.25rem;
   }
 }

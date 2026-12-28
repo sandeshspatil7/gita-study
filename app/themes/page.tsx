@@ -34,6 +34,7 @@ export default function ThemesPage() {
                   </li>
                 ))}
               </ul>
+              {ready > 0 && <p className="theme-go">Start with {writtenBoxes(theme)[0].title}</p>}
             </li>
           );
         })}
