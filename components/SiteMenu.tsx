@@ -10,6 +10,9 @@ export function SiteMenu() {
   return (
     <header className="site-menu">
       <Link href="/" className="site-name">
+        <span lang="sa" aria-hidden="true">
+          गीता
+        </span>
         Bhagavad Gita
       </Link>
       <ThemeButton />

@@ -23,50 +23,43 @@ export default function HomePage() {
     <main className="home">
       <KeepGoing />
 
-      <section className="hero lotus">
-        {/* The Gita's name. Its top stroke runs on as the line that the page hangs from. */}
-        <p className="hero-name" lang="sa" aria-hidden="true">
-          <span>भगवद्गीता</span>
-        </p>
+      <section className="hero">
         <div className="hero-words">
           <h1>Read the Bhagavad Gita. You don’t need to know anything first.</h1>
-          <div>
-            <p className="story">
-              Two armies are about to fight. Arjuna sees his own family on both sides and can’t go on. He turns to
-              Krishna, his charioteer, and asks what is right. Their conversation is the Gita.
-            </p>
-            <div className="buttons">
-              <a href={FIRST_LESSON} className="main-button">
-                Start with one verse
-              </a>
-              <Link href="/chapters" className="other-button">
-                See the 18 chapters
-              </Link>
-            </div>
+          <p className="story">
+            Two armies are about to fight. Arjuna sees his own family on both sides and can’t go on. He turns to
+            Krishna, his charioteer, and asks what is right. Their conversation is the Gita.
+          </p>
+          <div className="buttons">
+            <a href={FIRST_LESSON} className="main-button">
+              Start with one verse
+            </a>
+            <Link href="/chapters" className="other-button">
+              See the 18 chapters
+            </Link>
           </div>
         </div>
+
+        <figure className="hero-verse">
+          <p className="sanskrit" lang="sa">
+            {verse.sanskrit.text.split("\n").map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </p>
+          <blockquote className="english">{besant.text}</blockquote>
+          <figcaption className="small">Krishna to Arjuna, verse {verse.id}, in Annie Besant’s English</figcaption>
+        </figure>
       </section>
 
-      <section>
-        <h2>Here’s one thing Krishna tells him</h2>
-        <div className="first-verse">
-          <div className="lotus">
-            <p className="sanskrit" lang="sa">
-              {verse.sanskrit.text.split("\n").map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </p>
-            <p className="english">{besant.text}</p>
-            <p className="small">Verse {verse.id}, in Annie Besant’s English</p>
-          </div>
-          <div className="leaf">
-            <p className="small">In our words</p>
-            <p className="lead">{lesson.meaning.lead}</p>
-            <p>{lesson.meaning.rest}</p>
-            <a className="text-link" href={`/chapters/${verse.id.replace(".", "#")}`}>
-              Read it in its chapter
-            </a>
-          </div>
+      <section className="meaning">
+        <h2>What Krishna is telling him</h2>
+        <div className="ours">
+          <p className="small">In our words</p>
+          <p className="lead">{lesson.meaning.lead}</p>
+          <p>{lesson.meaning.rest}</p>
+          <a className="text-link" href={`/chapters/${verse.id.replace(".", "#")}`}>
+            Read it in its chapter
+          </a>
         </div>
       </section>
 
@@ -94,10 +87,12 @@ export default function HomePage() {
         </section>
       </div>
 
-      <section className="leaf">
-        <div className="whole-book">
-          <h2>Read the whole book</h2>
-          <p>All 701 verses in 18 chapters, in Sanskrit and English. The site remembers where you stopped.</p>
+      <section className="whole-book">
+        <div className="whole-book-top">
+          <div>
+            <h2>Read the whole book</h2>
+            <p>All 701 verses in 18 chapters, in Sanskrit and English. The site remembers where you stopped.</p>
+          </div>
           <Link href="/chapters/1" className="main-button">
             Begin at chapter 1
           </Link>
@@ -111,12 +106,7 @@ export default function HomePage() {
           It’s free, with no login. Your progress stays in this browser. The English is Annie Besant’s, from 1922. Lines
           marked “in our words” are ours.
         </p>
-        <div>
-          <a href={FIRST_LESSON} className="main-button">
-            Start with one verse
-          </a>
-          <ResetAll />
-        </div>
+        <ResetAll />
       </section>
     </main>
   );
