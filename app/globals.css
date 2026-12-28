@@ -3151,3 +3151,36 @@ details.layer h4 {
     grid-row: 3;
   }
 }
+
+.home > .continue {
+  width: 100%;
+  max-width: none;
+}
+
+.home > .continue + .hero {
+  border-top: 0;
+}
+
+.home > .continue + .hero::before {
+  content: none;
+}
+
+.concept-map text {
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 8px;
+  stroke-linejoin: round;
+  font-size: 20px;
+}
+
+@media (min-width: 900px) {
+  .library {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4rem;
+    align-items: start;
+  }
+
+  .library > .lib-block:last-child {
+    grid-column: 1 / -1;
+  }
+}
