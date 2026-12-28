@@ -11,7 +11,7 @@ import type { Chapter } from "../data/chapters.ts";
 import type { Passage } from "../data/passages.ts";
 import type { PlainWords } from "../data/plain-words.ts";
 import type { Lesson } from "../data/topics/topic.ts";
-import { rememberPlace } from "../lib/progress.ts";
+import { markSeen, rememberPlace } from "../lib/progress.ts";
 import type { Chunk } from "../scripts/verse-record.ts";
 import { WordByWord } from "./WordByWord.tsx";
 
@@ -48,11 +48,12 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
   );
   const open = verses.find((verse) => `#${verse.number}` === hash);
 
-  // Opening a verse brings it into view and saves the place.
+  // Opening a verse brings it into view, saves the place, and counts the verse as read.
   useEffect(() => {
     if (!open) return;
     document.getElementById(`v${open.number}`)?.scrollIntoView({ block: "nearest" });
     rememberPlace(`verse:${chapter}.${open.number}`);
+    markSeen(`${chapter}.${open.number}`);
   }, [open, chapter]);
 
   // Reading on without opening anything saves the place too: the last verse to cross the middle of the screen.

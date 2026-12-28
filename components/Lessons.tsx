@@ -11,7 +11,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Topic } from "../data/topics/topic.ts";
-import { finishLesson, rememberPlace, useProgress } from "../lib/progress.ts";
+import { finishLesson, rememberPlace, useProgress, useSaved } from "../lib/progress.ts";
 import type { Chunk } from "../scripts/verse-record.ts";
 import { GoDeeper } from "./GoDeeper.tsx";
 import { Panel } from "./Panels.tsx";
@@ -88,6 +88,7 @@ export function Lessons({ topic, theme, verses }: Props) {
   const lesson = topic.lessons[current - 1];
   const verse = verses[current - 1];
   const { isDone } = useProgress(topic.slug);
+  const { seen } = useSaved();
 
   // What the reader chose, by lesson number. Only needed until the page is closed.
   const [picks, setPicks] = useState<Record<number, number>>({});
@@ -119,7 +120,7 @@ export function Lessons({ topic, theme, verses }: Props) {
   }
 
   function finish() {
-    finishLesson(topic.slug, current);
+    finishLesson(topic.slug, current, verse.id);
     goTo(current, "done");
   }
 
@@ -289,6 +290,9 @@ export function Lessons({ topic, theme, verses }: Props) {
                 You’ve read from {nameChapters(chaptersRead)} of the Gita.
               </h1>
               <p>{allDone ? topic.closing : `${doneCount} of ${total} lessons done.`}</p>
+              <p className="collected-note">
+                Verse {verse.id} is one of your verses now. You’ve read {seen.length} of the Gita’s 701.
+              </p>
             </div>
             <div>
               <div className="buttons">
@@ -297,9 +301,9 @@ export function Lessons({ topic, theme, verses }: Props) {
                     Next lesson
                   </button>
                 ) : (
-                  <Link href="/chapters/1" className="main-button">
-                    Open the book at chapter 1
-                  </Link>
+                  <a href={`/chapters/${verse.id.replace(".", "#")}`} className="main-button">
+                    Read on in chapter {verse.id.split(".")[0]}
+                  </a>
                 )}
                 <Link href="/" className="other-button">
                   Done for today

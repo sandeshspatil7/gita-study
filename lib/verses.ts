@@ -4,7 +4,7 @@
 import data from "../data/verses.json";
 import type { VerseRecord } from "../scripts/verse-record.ts";
 
-const verses = data as VerseRecord[];
+export const verses = data as VerseRecord[];
 
 export const versesIn = (chapter: number) => verses.filter((verse) => verse.chapter === chapter);
 

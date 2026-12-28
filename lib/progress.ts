@@ -4,13 +4,14 @@ import { useSyncExternalStore } from "react";
 
 type Progress = {
   lit: string[]; // "fear-of-failure/1" means lesson 1 is done. Called "lit" since lessons were matches; renaming it would lose saved progress
-  days: string[]; // the dates a lesson was finished, like "2026-12-26"
+  days: string[]; // the dates a lesson was finished or a verse was read, like "2026-12-26"
+  seen: string[]; // the verses the reader has read, like "2.47": a lesson's verse, or one they opened in its chapter
   place?: string; // the last thing opened: "box:fear-of-failure" or "verse:2.47"
 };
 
 const KEY = "gita-study-progress";
 const CHANGED = "progress-changed";
-const EMPTY = '{"lit":[],"days":[]}';
+const EMPTY = '{"lit":[],"days":[],"seen":[]}';
 
 // Some browsers block storage in private mode. The lessons still work, they just aren't remembered.
 let memory = EMPTY;
@@ -25,9 +26,10 @@ function read(): string {
 
 function parse(saved: string): Progress {
   try {
-    const { lit, days, place } = JSON.parse(saved);
+    const { lit, days, seen, place } = JSON.parse(saved);
     if (Array.isArray(lit) && Array.isArray(days)) {
-      return { lit, days, place: typeof place === "string" ? place : undefined };
+      // Progress saved before verses were counted has no "seen" yet.
+      return { lit, days, seen: Array.isArray(seen) ? seen : [], place: typeof place === "string" ? place : undefined };
     }
   } catch {
     // Damaged data falls through to a fresh start.
@@ -49,23 +51,37 @@ export function rememberPlace(place: string) {
   save({ ...parse(read()), place });
 }
 
-export function finishLesson(topic: string, lesson: number) {
-  const { lit, days, place } = parse(read());
-  const today = new Date().toLocaleDateString("en-CA"); // en-CA writes dates as 2026-12-26
+const today = () => new Date().toLocaleDateString("en-CA"); // en-CA writes dates as 2026-12-26
+
+// A lesson is finished: it is marked done, its verse counts as read, and today counts as a day the reader showed up.
+export function finishLesson(topic: string, lesson: number, verse: string) {
+  const progress = parse(read());
   save({
-    lit: [...new Set([...lit, `${topic}/${lesson}`])],
-    days: [...new Set([...days, today])],
-    place,
+    ...progress,
+    lit: [...new Set([...progress.lit, `${topic}/${lesson}`])],
+    seen: [...new Set([...progress.seen, verse])],
+    days: [...new Set([...progress.days, today()])],
+  });
+}
+
+// A verse opened in its chapter counts as read, and so does the day.
+export function markSeen(verse: string) {
+  const progress = parse(read());
+  if (progress.seen.includes(verse) && progress.days.includes(today())) return;
+  save({
+    ...progress,
+    seen: [...new Set([...progress.seen, verse])],
+    days: [...new Set([...progress.days, today()])],
   });
 }
 
 // "Start over" on one topic. Its panels empty, and the home page stops offering to continue it.
 export function clearBox(topic: string) {
-  const { lit, days, place } = parse(read());
+  const progress = parse(read());
   save({
-    lit: lit.filter((lesson) => !lesson.startsWith(`${topic}/`)),
-    days,
-    place: place === `box:${topic}` ? undefined : place,
+    ...progress,
+    lit: progress.lit.filter((lesson) => !lesson.startsWith(`${topic}/`)),
+    place: progress.place === `box:${topic}` ? undefined : progress.place,
   });
 }
 

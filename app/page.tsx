@@ -4,12 +4,14 @@
 import Link from "next/link";
 import { Book } from "../components/Book.tsx";
 import { BoxLink } from "../components/BoxLink.tsx";
-import { KeepGoing } from "../components/KeepGoing.tsx";
+import { type DayVerse, TodayVerse } from "../components/TodayVerse.tsx";
+import { YourGita } from "../components/YourGita.tsx";
 import { FIRST_LESSON } from "../components/SiteMenu.tsx";
 import { ResetAll } from "../components/StartOver.tsx";
 import { chapters } from "../data/chapters.ts";
+import { plainWords } from "../data/plain-words.ts";
 import { themes, writtenBoxes } from "../data/themes.ts";
-import { versesIn } from "../lib/verses.ts";
+import { verses, versesIn } from "../lib/verses.ts";
 
 const boxes = themes.flatMap(writtenBoxes);
 
@@ -18,10 +20,26 @@ const lesson = boxes[0].lessons[0];
 const verse = versesIn(2).find((record) => record.id === lesson.verse)!;
 const besant = verse.translations.find((translation) => translation.source === "besant-1922")!;
 
+// Today's verse comes from the verses we've written in our own words: the lessons' verses, then the rest, in book order.
+const ourWords: Record<string, string> = Object.fromEntries([
+  ...Object.entries(plainWords).map(([id, words]) => [id, words.text]),
+  ...boxes.flatMap((box) => box.lessons.map((l) => [l.verse, `${l.meaning.lead} ${l.meaning.rest}`])),
+]);
+const dayVerses: DayVerse[] = verses
+  .filter((record) => ourWords[record.id])
+  .map((record) => ({
+    id: record.id,
+    // Leave out a line like "The Blessed Lord said", so the verse stands alone.
+    sanskrit: record.sanskrit.text.split("\n").filter((line) => !line.trim().endsWith("उवाच")),
+    english: record.translations.find((t) => t.source === "besant-1922")!.text,
+    ours: ourWords[record.id],
+  }));
+const verseCounts = chapters.map((_, i) => versesIn(i + 1).length);
+
 export default function HomePage() {
   return (
     <main className="home">
-      <KeepGoing />
+      <YourGita total={verses.length} />
 
       <section className="hero">
         <div className="hero-words">
@@ -38,6 +56,7 @@ export default function HomePage() {
               See the 18 chapters
             </Link>
           </div>
+          <p className="small hero-note">Your first lesson takes about three minutes. No sign-up, nothing to install.</p>
         </div>
 
         <figure className="hero-verse">
@@ -83,6 +102,8 @@ export default function HomePage() {
         </section>
       </div>
 
+      <TodayVerse pool={dayVerses} />
+
       <section className="whole-book">
         <div className="whole-book-top">
           <div>
@@ -93,7 +114,7 @@ export default function HomePage() {
             Begin at chapter 1
           </Link>
         </div>
-        <Book chapters={chapters} />
+        <Book chapters={chapters} counts={verseCounts} />
       </section>
 
       <section className="good-to-know">

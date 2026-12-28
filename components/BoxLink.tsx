@@ -14,7 +14,10 @@ export function BoxLink({ slug, title, lessons }: Props) {
 
   return (
     <a href={`/${slug}#${next}-situation`} className="box-side open">
-      <span>{title}</span>
+      <span>
+        {title}
+        <small>{lessons} short lessons, a few minutes each</small>
+      </span>
       <span className="panels" role="img" aria-label={`${numbers.filter(isDone).length} of ${lessons} lessons done`}>
         {numbers.map((n) => (
           <Panel key={n} done={isDone(n)} />
