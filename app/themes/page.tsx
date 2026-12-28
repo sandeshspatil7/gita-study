@@ -1,4 +1,4 @@
-// "/themes": the five broader themes, one panel each.
+// "/themes": the five broader themes, one card each, with the topics inside them. Topics that are ready stand out.
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -16,21 +16,27 @@ export default function ThemesPage() {
         <h1 className="poster">What’s on your mind?</h1>
         <p>Pick the one closest to today.</p>
       </div>
-      <ul className="stack">
-        {themes.map((theme) => (
-          <li key={theme.slug}>
-            {writtenBoxes(theme).length > 0 ? (
-              <Link href={`/themes/${theme.slug}`} className="box-side open">
-                <span>{theme.title}</span>
-              </Link>
-            ) : (
-              <p className="box-side not-yet">
-                <span>{theme.title}</span>
-                <small>Coming later</small>
+      <ul className="themes">
+        {themes.map((theme) => {
+          const ready = writtenBoxes(theme).length;
+          return (
+            <li key={theme.slug} className={ready ? "theme ready" : "theme"}>
+              <h2>
+                {ready > 0 ? <Link href={`/themes/${theme.slug}`}>{theme.title}</Link> : theme.title}
+              </h2>
+              <p className="small">
+                {ready > 0 ? `${ready} ready to start, more coming` : "Coming later"}
               </p>
-            )}
-          </li>
-        ))}
+              <ul className="topic-names">
+                {theme.topics.map((topic) => (
+                  <li key={topic.title} className={topic.box ? "open" : undefined}>
+                    {topic.title}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
       </ul>
     </main>
   );

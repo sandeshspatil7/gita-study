@@ -26,7 +26,7 @@ export function TodayVerse({ pool }: { pool: DayVerse[] }) {
         <h2>Today’s verse</h2>
         <p>A new one each day. Come back tomorrow for the next.</p>
       </div>
-      <figure>
+      <figure className="glow">
         <p className="sanskrit" lang="sa">
           {verse.sanskrit.map((line) => (
             <span key={line}>{line}</span>

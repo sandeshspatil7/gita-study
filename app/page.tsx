@@ -59,7 +59,7 @@ export default function HomePage() {
           <p className="small hero-note">Your first lesson takes about three minutes. No sign-up, nothing to install.</p>
         </div>
 
-        <figure className="hero-verse">
+        <figure className="hero-verse glow">
           <p className="sanskrit" lang="sa">
             {verse.sanskrit.text.split("\n").map((line) => (
               <span key={line}>{line}</span>

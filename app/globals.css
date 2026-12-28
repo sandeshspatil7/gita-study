@@ -1124,7 +1124,8 @@ a.box-side:hover span:first-child {
 
 @media (min-width: 900px) {
   :root {
-    --edge: 3rem;
+    --edge: clamp(3rem, 4.5vw, 6rem);
+    --wide: 112rem;
   }
 
   body {
@@ -1195,8 +1196,8 @@ a.box-side:hover span:first-child {
   }
 
   .hero-words h1 {
-    font-size: clamp(2.75rem, 3.8vw, 3.5rem);
-    line-height: 1.08;
+    font-size: clamp(2.75rem, 3.7vw, 4.75rem);
+    line-height: 1.06;
   }
 
   .story {
@@ -1211,7 +1212,7 @@ a.box-side:hover span:first-child {
   }
 
   .hero-verse .sanskrit {
-    font-size: clamp(1.6rem, 2.3vw, 2.25rem);
+    font-size: clamp(1.6rem, 2.1vw, 2.6rem);
   }
 
   .hero-verse .english {
@@ -1327,8 +1328,11 @@ a.box-side:hover span:first-child {
   }
 
   .lesson-step > :last-child {
-    max-width: 44rem;
     padding-left: 4rem;
+  }
+
+  .lesson-step > :last-child > * {
+    max-width: 46rem;
   }
 
   .lesson-step > .lotus {
@@ -1642,6 +1646,10 @@ a.box-side:hover span:first-child {
 
   .today figure {
     margin-top: 0.25rem;
+    padding: 2.5rem 3rem;
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
   }
 
   .today .sanskrit {
@@ -1661,4 +1669,393 @@ a.box-side:hover span:first-child {
 
 .home > .your-gita + .hero {
   background: none;
+}
+
+/* 14. Topics, as cards: each theme with the topics inside it */
+
+.themes {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding: 0;
+}
+
+.theme {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.6rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--raised);
+}
+
+.theme h2 {
+  font-size: 1.5rem;
+}
+
+.theme h2 a {
+  text-decoration: none;
+}
+
+/* The whole card opens the theme, not only its name. */
+.theme h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.theme > .small {
+  margin-top: 0.25rem;
+}
+
+.ready > .small {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.theme:not(.ready) {
+  background: transparent;
+}
+
+.theme:not(.ready) h2 {
+  color: var(--quiet);
+}
+
+.topic-names {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+  padding: 0;
+}
+
+.topic-names li {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--quiet);
+}
+
+.topic-names .open {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+@media (min-width: 900px) {
+  .page {
+    padding-top: 3.5rem;
+  }
+
+  .themes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .theme {
+    min-height: 15rem;
+    padding: 2rem 2rem 2.25rem;
+  }
+
+  .theme.ready {
+    grid-row: span 2;
+  }
+
+  .theme h2 {
+    font-size: 1.875rem;
+  }
+
+  .page > div > .poster {
+    font-size: clamp(2.75rem, 3.5vw, 4rem);
+  }
+
+  /* The menu lines up with the page under it. */
+  .site-menu {
+    padding-inline: max(var(--edge), calc((100% - var(--wide)) / 2 + var(--edge)));
+  }
+
+  .chapters,
+  .book {
+    column-gap: 4rem;
+  }
+}
+
+/* 15. The finish: light, texture and motion. All of it is quiet, and none of it is needed to read. */
+
+/* A faint paper grain over everything, so the page feels printed, not flat. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] body::before {
+  opacity: 0.08;
+  filter: invert(1);
+}
+
+/* Between home sections: the rule carries the double danda that ends every verse. */
+.home > section + section,
+.home > .side-by-side,
+.home > .side-by-side + section {
+  position: relative;
+}
+
+.home > section + section::before,
+.home > .side-by-side::before,
+.home > .side-by-side + section::before {
+  content: "॥";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  padding: 0 0.9rem;
+  background: var(--paper);
+  font:
+    400 1.25rem/1 var(--font-verse),
+    serif;
+  color: var(--accent);
+}
+
+.home > .your-gita + .hero::before {
+  content: none;
+}
+
+/* Cards that hold a verse sit up off the page, with a light that follows the pointer. */
+.hero-verse,
+.today figure {
+  position: relative;
+  isolation: isolate;
+}
+
+@media (min-width: 900px) {
+  .hero-verse,
+  .today figure {
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent),
+      0 30px 60px -35px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
+    transition: opacity 0.4s ease;
+  }
+
+  .glow:hover::after {
+    opacity: 1;
+  }
+}
+
+/* The menu gains a soft edge once the page moves under it. */
+@supports (animation-timeline: scroll()) {
+  .site-menu {
+    animation: menu-lift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 120px;
+  }
+}
+
+@keyframes menu-lift {
+  to {
+    box-shadow: 0 10px 30px -20px color-mix(in srgb, var(--ink) 40%, transparent);
+  }
+}
+
+/* Buttons answer a touch. */
+.main-button,
+.other-button,
+.choice,
+.collected a,
+.turn a:first-child {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.main-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.main-button:active,
+.other-button:active,
+.choice:active {
+  transform: scale(0.98);
+}
+
+.choice:hover {
+  transform: translateX(4px);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+/* Chapter rows: the name slides a touch and the row lights up. */
+.book a,
+.chapters a,
+.box-side,
+.reader-chapters a,
+.passages a {
+  transition:
+    background-color 0.3s ease,
+    color 0.2s ease;
+}
+
+.book strong,
+.chapters strong,
+a.box-side > span:first-child {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.2s ease;
+}
+
+.book a:hover,
+.chapters a:hover {
+  background: linear-gradient(90deg, var(--tint), transparent 85%);
+}
+
+.book a:hover strong,
+.chapters a:hover strong,
+a.box-side:hover > span:first-child {
+  transform: translateX(6px);
+}
+
+.book a:hover b,
+.chapters a:hover b {
+  color: var(--accent);
+}
+
+/* A verse in its chapter: a bar grows at its edge as the pointer comes near. */
+.verse {
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.verse:hover {
+  box-shadow: inset 2px 0 var(--accent);
+}
+
+.theme {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.theme.ready:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* The days this week: a filled day has a soft ring. */
+.week .came > span[aria-hidden] {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* Motion that runs on its own. Off for anyone who asks their device for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Things rise into place as they scroll into view, once. Browsers without this simply show them. */
+  @supports (animation-timeline: view()) {
+    .home > section:not(.hero),
+    .home > .side-by-side,
+    .book li,
+    .chapters li,
+    .themes > li,
+    .steps li {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+
+  /* On arrival, the opening words come in, then the verse beside them. */
+  .hero-words > * {
+    animation: arrive 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-words > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .hero-words > :nth-child(3),
+  .hero-words > :nth-child(4) {
+    animation-delay: 0.16s;
+  }
+
+  .hero-verse {
+    animation: arrive 1s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-verse .sanskrit span {
+    animation-delay: 0.35s;
+  }
+
+  .hero-verse .sanskrit span + span {
+    animation-delay: 0.55s;
+  }
+
+  /* A chapter's read line fills from empty when it first shows. */
+  .read-so-far > span {
+    animation: fill 1.2s 0.3s cubic-bezier(0.6, 0, 0.2, 1) both;
+    transform-origin: left;
+  }
+
+  .week li > span[aria-hidden] {
+    animation: arrive 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .week li:nth-child(2) > span[aria-hidden] { animation-delay: 0.04s; }
+  .week li:nth-child(3) > span[aria-hidden] { animation-delay: 0.08s; }
+  .week li:nth-child(4) > span[aria-hidden] { animation-delay: 0.12s; }
+  .week li:nth-child(5) > span[aria-hidden] { animation-delay: 0.16s; }
+  .week li:nth-child(6) > span[aria-hidden] { animation-delay: 0.2s; }
+  .week li:nth-child(7) > span[aria-hidden] { animation-delay: 0.24s; }
+
+  /* Each lesson screen settles in, so a step feels like turning a page. */
+  .lesson-step > * {
+    animation: arrive 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .lesson-step > :last-child {
+    animation-delay: 0.1s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

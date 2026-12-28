@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Literata, Mukta, Tiro_Devanagari_Sanskrit } from "next/font/google";
+import { PointerGlow } from "../components/PointerGlow.tsx";
 import { SiteMenu } from "../components/SiteMenu.tsx";
 import "./globals.css";
 
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SiteMenu />
         {children}
+        <PointerGlow />
       </body>
     </html>
   );
