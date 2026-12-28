@@ -810,6 +810,7 @@ a.box-side:hover span:first-child {
 
 .choices {
   display: grid;
+  align-content: start;
   gap: 0.6rem;
 }
 
