@@ -4,10 +4,14 @@
 // the verses they've read, and one button back to where they stopped. A first-time visitor sees nothing.
 // It only counts what was done. It never says what was missed.
 
+import { chapters as chapterNames } from "../data/chapters.ts";
 import { themes, writtenBoxes } from "../data/themes.ts";
+import { daysInARow, earned, milestones, readPerChapter } from "../lib/milestones.ts";
 import { usePlace, useSaved } from "../lib/progress.ts";
+import { Emblem } from "./Emblem.tsx";
 
 const boxes = themes.flatMap(writtenBoxes);
+export const lessonCounts = Object.fromEntries(boxes.map((box) => [box.slug, box.lessons.length]));
 const WEEK = ["M", "T", "W", "T", "F", "S", "S"];
 
 // This week's dates, Monday first, written like "2026-12-28".
@@ -27,8 +31,9 @@ function verseLink(id: string) {
   return `/chapters/${chapter}#${verse}`;
 }
 
-export function YourGita({ total }: { total: number }) {
-  const { lit, days, seen } = useSaved();
+export function YourGita({ total, counts }: { total: number; counts: number[] }) {
+  const saved = useSaved();
+  const { lit, days, seen } = saved;
   const place = usePlace();
   if (lit.length === 0 && seen.length === 0) return null;
 
@@ -50,6 +55,10 @@ export function YourGita({ total }: { total: number }) {
   const daysThisWeek = week.filter((day) => days.includes(day)).length;
   const chapters = [...new Set(seen.map((id) => Number(id.split(".")[0])))].sort((a, b) => a - b);
   const latest = [...seen].reverse().slice(0, 8);
+  const inARow = daysInARow(days);
+  const read = readPerChapter(seen, counts.length);
+  const marks = milestones(saved, lessonCounts, counts);
+  const got = marks.filter(earned).length;
 
   return (
     <section className="your-gita" aria-labelledby="your-gita">
@@ -61,6 +70,12 @@ export function YourGita({ total }: { total: number }) {
           {chapters.length > 1 && `, from ${chapters.length} chapters`}.
           {daysThisWeek > 0 && ` You’ve opened it on ${daysThisWeek} ${daysThisWeek === 1 ? "day" : "days"} this week.`}
         </p>
+        {inARow >= 2 && (
+          <p className="in-a-row">
+            <Emblem name="chapter-6" size={28} />
+            {inARow} days in a row
+          </p>
+        )}
         <ol className="week" aria-label="Days you read this week">
           {week.map((day, i) => (
             <li key={day} className={days.includes(day) ? "came" : undefined}>
@@ -88,6 +103,48 @@ export function YourGita({ total }: { total: number }) {
             </ul>
           </>
         )}
+      </div>
+
+      <div className="journey-wrap">
+        <h3>Your way through the 18 chapters</h3>
+        <ol className="journey">
+          {chapterNames.map((chapter, i) => {
+            const share = read[i] / counts[i];
+            return (
+              <li key={chapter.name} className={share > 0 ? "begun" : undefined}>
+                <a
+                  href={`/chapters/${i + 1}`}
+                  style={{ "--fill": `${Math.max(share > 0 ? 4 : 0, share * 100)}%` } as React.CSSProperties}
+                  aria-label={`Chapter ${i + 1}, ${chapter.name}: ${read[i]} of ${counts[i]} verses read`}
+                >
+                  <span className="journey-ring">
+                    <Emblem name={`chapter-${i + 1}`} size={30} />
+                  </span>
+                  <span className="journey-number">{i + 1}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <div className="marks-wrap">
+        <h3>
+          Milestones <span className="small">{got} of {marks.length}</span>
+        </h3>
+        <ul className="marks">
+          {marks.map((mark) => (
+            <li key={mark.id} className={earned(mark) ? "got" : undefined}>
+              <span className="mark-ring">
+                <Emblem name={mark.mark} size={30} />
+              </span>
+              <strong>{mark.title}</strong>
+              <span className="small">
+                {earned(mark) ? mark.line : `${mark.have} of ${mark.need}`}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

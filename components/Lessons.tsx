@@ -11,12 +11,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Topic } from "../data/topics/topic.ts";
+import { newlyEarned } from "../lib/milestones.ts";
 import { finishLesson, rememberPlace, useProgress, useSaved } from "../lib/progress.ts";
+import { Emblem } from "./Emblem.tsx";
 import type { Chunk } from "../scripts/verse-record.ts";
 import { GoDeeper } from "./GoDeeper.tsx";
 import { Panel } from "./Panels.tsx";
 import { StartOver } from "./StartOver.tsx";
 import { TapWords } from "./TapWords.tsx";
+import { lessonCounts } from "./YourGita.tsx";
 import type { Level } from "./TopBar.tsx";
 
 // Only the parts of a verse record that a lesson shows.
@@ -88,7 +91,8 @@ export function Lessons({ topic, theme, verses }: Props) {
   const lesson = topic.lessons[current - 1];
   const verse = verses[current - 1];
   const { isDone } = useProgress(topic.slug);
-  const { seen } = useSaved();
+  const saved = useSaved();
+  const { seen } = saved;
 
   // What the reader chose, by lesson number. Only needed until the page is closed.
   const [picks, setPicks] = useState<Record<number, number>>({});
@@ -293,6 +297,10 @@ export function Lessons({ topic, theme, verses }: Props) {
               <p className="collected-note">
                 Verse {verse.id} is one of your verses now. You’ve read {seen.length} of the Gita’s 701.
               </p>
+              <DoneMoment
+                chapter={Number(verse.id.split(".")[0])}
+                earnedNow={newlyEarned(saved, lessonCounts, `${topic.slug}/${current}`, verse.id)}
+              />
             </div>
             <div>
               <div className="buttons">
@@ -328,5 +336,29 @@ export function Lessons({ topic, theme, verses }: Props) {
         )}
       </section>
     </main>
+  );
+}
+
+// The end of a lesson: the chapter's mark draws itself in, and any milestone this lesson earned arrives beside it.
+function DoneMoment({ chapter, earnedNow }: { chapter: number; earnedNow: ReturnType<typeof newlyEarned> }) {
+  return (
+    <div className="done-moment">
+      <span className="done-ring">
+        <Emblem name={`chapter-${chapter}`} size={56} />
+      </span>
+      {earnedNow.length > 0 && (
+        <ul className="done-marks" aria-label="Milestones you just reached">
+          {earnedNow.map((mark) => (
+            <li key={mark.id}>
+              <Emblem name={mark.mark} size={28} />
+              <span>
+                <strong>{mark.title}</strong>
+                <span className="small">Milestone reached</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }

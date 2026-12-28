@@ -86,7 +86,7 @@ const canDo = [
 export default function HomePage() {
   return (
     <main className="home">
-      <YourGita total={verses.length} />
+      <YourGita total={verses.length} counts={verseCounts} />
 
       <section className="hero">
         <ChariotWheel className="hero-wheel" />
