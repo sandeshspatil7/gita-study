@@ -14,32 +14,12 @@ import Link from "next/link";
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Chapter } from "../data/chapters.ts";
 import type { Passage } from "../data/passages.ts";
-import type { PlainWords } from "../data/plain-words.ts";
-import type { Lesson } from "../data/topics/topic.ts";
 import { markSeen, rememberPlace } from "../lib/progress.ts";
-import type { Chunk } from "../scripts/verse-record.ts";
+import type { VerseView } from "../lib/verse-view.ts";
 import { Emblem } from "./Emblem.tsx";
-import { WordByWord } from "./WordByWord.tsx";
+import { VerseLayers, VerseText } from "./VerseLayers.tsx";
 
-export type ReaderVerse = {
-  number: number;
-  speaker: string;
-  sanskrit: string[];
-  english: string;
-  editionNote?: string;
-  chunks?: Chunk[]; // word meanings, where we have them
-  plain?: PlainWords; // our own words, for verses without a lesson
-  lesson?: {
-    lead: string;
-    rest: string;
-    honestNote?: string;
-    wordNote?: Lesson["wordNote"];
-    title: string;
-    href: string;
-  };
-};
-
-type Props = { chapter: number; chapters: Chapter[]; passages: Passage[]; verses: ReaderVerse[] };
+type Props = { chapter: number; chapters: Chapter[]; passages: Passage[]; verses: VerseView[] };
 
 function subscribeToAddress(update: () => void) {
   window.addEventListener("hashchange", update);
@@ -138,8 +118,8 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
         </div>
         <p className="chapter-line">{chapters[chapter - 1].line}</p>
         <p className="small">
-          {verses.length} verses.
-          {verses.some(hasMore) && " Tap a verse marked “Explained in our words” to open it."}
+          {verses.length} verses, in Sanskrit, transliteration and Annie Besant’s English (1922). Tap any verse
+          for where it comes in, our plain explanation and more.
         </p>
         <details className="deeper only-phone">
           <summary>In this chapter</summary>
@@ -190,29 +170,27 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
                   className={isOpen ? "verse open" : "verse"}
                   aria-label={`Verse ${chapter}.${verse.number}`}
                 >
-                  {hasMore(verse) ? (
-                    <a
-                      className="verse-face"
-                      href={isOpen ? `/chapters/${chapter}` : `#${verse.number}`}
-                      aria-expanded={isOpen}
-                      onClick={(event) => {
-                        arrived.current = true;
-                        if (!isOpen) return;
-                        event.preventDefault();
-                        close();
-                      }}
-                    >
-                      <VerseText chapter={chapter} verse={verse} />
-                      <span className="verse-hint">
-                        {isOpen ? "Close" : verse.lesson || verse.plain ? "Explained in our words" : "Word by word"}
-                      </span>
-                    </a>
-                  ) : (
-                    <div className="verse-face">
-                      <VerseText chapter={chapter} verse={verse} />
+                  <a
+                    className="verse-face"
+                    href={isOpen ? `/chapters/${chapter}` : `#${verse.number}`}
+                    aria-expanded={isOpen}
+                    onClick={(event) => {
+                      arrived.current = true;
+                      if (!isOpen) return;
+                      event.preventDefault();
+                      close();
+                    }}
+                  >
+                    <VerseText verse={verse} />
+                    <span className="verse-hint">
+                      {isOpen ? "Close" : verse.ours ? "Context and our plain explanation" : "Context and more"}
+                    </span>
+                  </a>
+                  {isOpen && (
+                    <div className="verse-more">
+                      <VerseLayers verse={verse} />
                     </div>
                   )}
-                  {isOpen && hasMore(verse) && <VerseMore verse={verse} onClose={close} />}
                 </section>
               </Fragment>
             );
@@ -242,75 +220,5 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
         </div>
       </div>
     </main>
-  );
-}
-
-// Only some verses have more to show so far: our own words, a lesson, or the words one by one.
-function hasMore(verse: ReaderVerse) {
-  return Boolean(verse.lesson || verse.plain || verse.chunks);
-}
-
-function VerseText({ chapter, verse }: { chapter: number; verse: ReaderVerse }) {
-  return (
-    <>
-      <span className="verse-number">
-        {chapter}.{verse.number}
-      </span>
-      <span className="sanskrit" lang="sa">
-        {verse.sanskrit.map((line) => (
-          <span key={line}>{line}</span>
-        ))}
-      </span>
-      <span className="english">{verse.english}</span>
-    </>
-  );
-}
-
-type MoreProps = { verse: ReaderVerse; onClose: () => void };
-
-// What opens under a verse you tap.
-function VerseMore({ verse, onClose }: MoreProps) {
-  const { lesson, plain } = verse;
-  return (
-    <div className="verse-more">
-      <div>
-        {lesson ? (
-          <div className="ours leaf">
-            <p className="small">In our words</p>
-            <p>
-              <b>{lesson.lead}</b>
-            </p>
-            <p>{lesson.rest}</p>
-            {lesson.honestNote && <p className="small">{lesson.honestNote}</p>}
-            <a className="text-link" href={lesson.href}>
-              See it in real life: {lesson.title}
-            </a>
-          </div>
-        ) : plain ? (
-          <div className="ours leaf">
-            <p className="small">In our words</p>
-            <p>{plain.text}</p>
-            {plain.note && <p className="small">{plain.note}</p>}
-          </div>
-        ) : (
-          <p className="small">We haven’t written this verse in our own words yet.</p>
-        )}
-        {verse.editionNote && <p className="small edition-line">{verse.editionNote}</p>}
-      </div>
-
-      {verse.chunks && (
-        <div>
-          <h3>Word by word</h3>
-          <WordByWord chunks={verse.chunks} note={lesson?.wordNote} />
-          <p className="small">
-            Word meanings: <a href="https://archive.org/details/wg1100">Besant and Das, 1905</a>
-          </p>
-        </div>
-      )}
-
-      <button type="button" className="verse-close" onClick={onClose}>
-        Close this verse
-      </button>
-    </div>
   );
 }

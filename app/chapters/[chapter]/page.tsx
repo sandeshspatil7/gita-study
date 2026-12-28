@@ -2,13 +2,11 @@
 // it collects the chapter's verses, and ChapterReader shows them.
 
 import type { Metadata } from "next";
-import { ChapterReader, type ReaderVerse } from "../../../components/ChapterReader.tsx";
+import { ChapterReader } from "../../../components/ChapterReader.tsx";
 import { chapters } from "../../../data/chapters.ts";
 import { passages } from "../../../data/passages.ts";
-import { plainWords } from "../../../data/plain-words.ts";
-import { themes, writtenBoxes } from "../../../data/themes.ts";
 import { versesIn } from "../../../lib/verses.ts";
-import type { VerseRecord } from "../../../scripts/verse-record.ts";
+import { view } from "../../../lib/verse-view.ts";
 
 type Props = { params: Promise<{ chapter: string }> };
 
@@ -26,29 +24,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Keeps only what the reader needs, so the page stays light.
-function forReader(record: VerseRecord): ReaderVerse {
-  const box = themes.flatMap(writtenBoxes).find((topic) => topic.lessons.some((l) => l.verse === record.id));
-  const lesson = box?.lessons.find((l) => l.verse === record.id);
-  return {
-    number: record.verse,
-    speaker: record.speakerChangesTo ? `${record.speaker}, then ${record.speakerChangesTo}` : record.speaker,
-    sanskrit: record.sanskrit.text.split("\n"),
-    english: record.translations.find((t) => t.source === "besant-1922")!.text,
-    editionNote: record.textDifferences.find((difference) => difference.readerNote)?.readerNote ?? undefined,
-    chunks: record.words.status === "done" ? record.words.chunks : undefined,
-    plain: plainWords[record.id],
-    lesson: box &&
-      lesson && {
-        ...lesson.meaning,
-        honestNote: lesson.honestNote,
-        wordNote: lesson.wordNote,
-        title: box.title,
-        href: `/${box.slug}#${box.lessons.indexOf(lesson) + 1}-situation`,
-      },
-  };
-}
-
 export default async function ChapterPage({ params }: Props) {
   const chapter = Number((await params).chapter);
   return (
@@ -56,7 +31,7 @@ export default async function ChapterPage({ params }: Props) {
       chapter={chapter}
       chapters={chapters}
       passages={passages[chapter] ?? []}
-      verses={versesIn(chapter).map(forReader)}
+      verses={versesIn(chapter).map(view)}
     />
   );
 }

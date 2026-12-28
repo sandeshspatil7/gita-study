@@ -1,10 +1,11 @@
-// The menu at the top of every page, so a reader always sees what the site has and how to get home.
+// The menu at the top of every page: three places, the text size and light or dark.
 
 import Link from "next/link";
 import { Emblem } from "./Emblem.tsx";
+import { TextSize } from "./TextSize.tsx";
 import { ThemeButton } from "./ThemeButton.tsx";
 
-// Where "Start here" and "Start with one verse" go: verse 2.47, the first lesson.
+// The guided lesson on 2.47, linked from the question about outcomes.
 export const FIRST_LESSON = "/fear-of-failure#1-situation";
 
 export function SiteMenu() {
@@ -16,20 +17,22 @@ export function SiteMenu() {
         </span>
         Bhagavad Gita
       </Link>
-      <ThemeButton />
+      <div className="menu-tools">
+        <TextSize />
+        <ThemeButton />
+      </div>
       <nav aria-label="Main menu">
-        {/* A plain link, because the lesson listens for changes to the part after the #. */}
-        <a href={FIRST_LESSON}>
-          <Emblem name="start" size={20} />
-          Start here
-        </a>
-        <Link href="/themes">
-          <Emblem name="topics" size={20} />
-          Topics
+        <Link href="/">
+          <Emblem name="day" size={20} />
+          Home
         </Link>
-        <Link href="/chapters">
+        <Link href="/explore">
+          <Emblem name="topics" size={20} />
+          Explore
+        </Link>
+        <Link href="/library">
           <Emblem name="book" size={20} />
-          Chapters
+          My Library
         </Link>
       </nav>
     </header>

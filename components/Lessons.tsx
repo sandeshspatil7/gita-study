@@ -11,7 +11,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Topic } from "../data/topics/topic.ts";
-import { newlyEarned } from "../lib/milestones.ts";
+import { conceptsOf } from "../data/explore.ts";
+import { newlyDiscovered } from "../lib/exploration.ts";
 import { finishLesson, rememberPlace, useProgress, useSaved } from "../lib/progress.ts";
 import { Emblem } from "./Emblem.tsx";
 import type { Chunk } from "../scripts/verse-record.ts";
@@ -19,7 +20,6 @@ import { GoDeeper } from "./GoDeeper.tsx";
 import { Panel } from "./Panels.tsx";
 import { StartOver } from "./StartOver.tsx";
 import { TapWords } from "./TapWords.tsx";
-import { lessonCounts } from "./YourGita.tsx";
 import type { Level } from "./TopBar.tsx";
 
 // Only the parts of a verse record that a lesson shows.
@@ -297,10 +297,7 @@ export function Lessons({ topic, theme, verses }: Props) {
               <p className="collected-note">
                 Verse {verse.id} is one of your verses now. You’ve read {seen.length} of the Gita’s 701.
               </p>
-              <DoneMoment
-                chapter={Number(verse.id.split(".")[0])}
-                earnedNow={newlyEarned(saved, lessonCounts, `${topic.slug}/${current}`, verse.id)}
-              />
+              <DoneMoment chapter={Number(verse.id.split(".")[0])} verse={verse.id} fresh={newlyDiscovered(saved.seen, verse.id)} />
             </div>
             <div>
               <div className="buttons">
@@ -339,25 +336,39 @@ export function Lessons({ topic, theme, verses }: Props) {
   );
 }
 
-// The end of a lesson: the chapter's mark draws itself in, and any milestone this lesson earned arrives beside it.
-function DoneMoment({ chapter, earnedNow }: { chapter: number; earnedNow: ReturnType<typeof newlyEarned> }) {
+// The end of a lesson: the chapter's mark draws itself in, with the ideas this verse belongs to.
+// It offers somewhere to go next and never asks for it.
+function DoneMoment({ chapter, verse, fresh }: { chapter: number; verse: string; fresh: ReturnType<typeof newlyDiscovered> }) {
+  const ideas = conceptsOf(verse);
+  const freshSlugs = new Set(fresh.map((c) => c.slug));
+  const next = ideas.flatMap((c) => c.verses).find((id) => id !== verse);
   return (
     <div className="done-moment">
       <span className="done-ring">
         <Emblem name={`chapter-${chapter}`} size={56} />
       </span>
-      {earnedNow.length > 0 && (
-        <ul className="done-marks" aria-label="Milestones you just reached">
-          {earnedNow.map((mark) => (
-            <li key={mark.id}>
-              <Emblem name={mark.mark} size={28} />
-              <span>
-                <strong>{mark.title}</strong>
-                <span className="small">Milestone reached</span>
-              </span>
+      {ideas.length > 0 && (
+        <ul className="done-marks" aria-label="Ideas this verse belongs to">
+          {ideas.map((idea) => (
+            <li key={idea.slug}>
+              <a href={`/explore/${idea.slug}`}>
+                <Emblem name={idea.mark} size={28} />
+                <span>
+                  <strong>{idea.title}</strong>
+                  <span className="small">
+                    {freshSlugs.has(idea.slug) ? "A new idea on your trail" : "Another perspective on this idea"}
+                  </span>
+                </span>
+              </a>
             </li>
           ))}
         </ul>
+      )}
+      {next && (
+        <p className="small done-next">
+          There’s a related teaching in{" "}
+          <a href={`/chapters/${next.replace(".", "#")}`}>verse {next}</a>, if you’d like to read on.
+        </p>
       )}
     </div>
   );

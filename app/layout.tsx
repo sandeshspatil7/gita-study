@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { Literata, Mukta, Tiro_Devanagari_Sanskrit } from "next/font/google";
-import { PointerGlow } from "../components/PointerGlow.tsx";
 import { SiteMenu } from "../components/SiteMenu.tsx";
 import "./globals.css";
 
 // The title shown in the browser tab and in search results.
 export const metadata: Metadata = {
   title: "Bhagavad Gita study site",
-  description: "The Bhagavad Gita for real life, one verse at a time.",
+  description: "Some questions are timeless. Explore the Bhagavad Gita one verse at a time, in Sanskrit and English.",
 };
 
 // Three typefaces, each with one job.
@@ -33,6 +32,8 @@ const applyTheme = `
   try { var saved = localStorage.getItem("gita-study-theme"); } catch (e) {}
   var night = matchMedia("(prefers-color-scheme: dark)").matches;
   document.documentElement.dataset.theme = saved || (night ? "dark" : "light");
+  try { var size = localStorage.getItem("gita-study-size"); } catch (e) {}
+  if (size) document.documentElement.dataset.size = size;
 `;
 
 // The frame around every page. Each page is placed where {children} is.
@@ -45,7 +46,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SiteMenu />
         {children}
-        <PointerGlow />
       </body>
     </html>
   );
