@@ -1,12 +1,17 @@
 "use client";
 
-// A whole chapter on one page. On a laptop it has three parts side by side:
-// all 18 chapters, the verses in order, and the verse you tapped. On a phone, the tapped verse covers the page.
+// A whole chapter on one page, read top to bottom like a book. The page has one scroll, and nothing
+// else on it scrolls on its own.
 //
-// The address remembers the open verse, like /chapters/2#47, so Back closes it.
+// Tapping a verse opens it right where it is: our own words, the lesson it belongs to, and the words
+// one by one. Tapping it again closes it. The address remembers the open verse, like /chapters/2#47,
+// so a link can open a verse and Back closes it.
+//
+// On a laptop a short guide stays beside the text: the parts of this chapter, the one you're in,
+// and the way to the chapters before and after.
 
 import Link from "next/link";
-import { Fragment, useEffect, useSyncExternalStore } from "react";
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Chapter } from "../data/chapters.ts";
 import type { Passage } from "../data/passages.ts";
 import type { PlainWords } from "../data/plain-words.ts";
@@ -47,16 +52,26 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
     () => "",
   );
   const open = verses.find((verse) => `#${verse.number}` === hash);
+  const [here, setHere] = useState(1); // the verse in the middle of the screen
+  const arrived = useRef(false);
 
   // Opening a verse brings it into view, saves the place, and counts the verse as read.
+  // Coming from another page, the verse goes to the top of the screen; tapping one here moves the page as little as it can.
   useEffect(() => {
     if (!open) return;
-    document.getElementById(`v${open.number}`)?.scrollIntoView({ block: "nearest" });
+    document
+      .getElementById(`v${open.number}`)
+      ?.scrollIntoView({ block: arrived.current ? "nearest" : "start" });
+    arrived.current = true;
     rememberPlace(`verse:${chapter}.${open.number}`);
     markSeen(`${chapter}.${open.number}`);
   }, [open, chapter]);
 
-  // Reading on without opening anything saves the place too: the last verse to cross the middle of the screen.
+  useEffect(() => {
+    arrived.current = true;
+  }, []);
+
+  // Reading on: the verse crossing the middle of the screen is where you are. It lights up the guide and saves the place.
   useEffect(() => {
     const watcher = new IntersectionObserver(
       (seen) => {
@@ -64,7 +79,9 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
           .filter((entry) => entry.isIntersecting)
           .at(-1)
           ?.target.id.slice(1);
-        if (verse && window.scrollY > 0) rememberPlace(`verse:${chapter}.${verse}`);
+        if (!verse) return;
+        setHere(Number(verse));
+        if (window.scrollY > 0) rememberPlace(`verse:${chapter}.${verse}`);
       },
       { rootMargin: "-50% 0px -50% 0px" },
     );
@@ -78,14 +95,19 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   }
 
-  const jumps =
+  const name = chapters[chapter - 1].name;
+  const before = chapter > 1 ? { number: chapter - 1, ...chapters[chapter - 2] } : undefined;
+  const after = chapter < 18 ? { number: chapter + 1, ...chapters[chapter] } : undefined;
+  const herePassage = passages.find((p) => here >= p.from && here <= p.to);
+
+  const guide =
     passages.length > 0 ? (
       <ol className="passages">
         {passages.map((passage) => (
-          <li key={passage.from}>
-            <a href={`#p${passage.from}`}>{passage.title}</a>{" "}
+          <li key={passage.from} aria-current={passage === herePassage ? "true" : undefined}>
+            <a href={`#p${passage.from}`}>{passage.title}</a>
             <span className="small">
-              {chapter}.{passage.from} to {chapter}.{passage.to}
+              Verses {passage.from} to {passage.to}
             </span>
           </li>
         ))}
@@ -93,7 +115,12 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
     ) : (
       <div className="jump">
         {verses.map((verse) => (
-          <a key={verse.number} href={`#${verse.number}`} aria-label={`Verse ${verse.number}`}>
+          <a
+            key={verse.number}
+            href={`#${verse.number}`}
+            aria-label={`Open verse ${verse.number}`}
+            aria-current={verse.number === here ? "true" : undefined}
+          >
             {verse.number}
           </a>
         ))}
@@ -102,163 +129,169 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
 
   return (
     <main className="reader">
-      <nav className="reader-chapters" aria-label="All 18 chapters">
-        <h2>Chapters</h2>
-        <ol>
-          {chapters.map(({ name }, i) => (
-            <li key={name}>
-              <Link href={`/chapters/${i + 1}`} prefetch={false} aria-current={i + 1 === chapter ? "page" : undefined}>
-                <b>{i + 1}</b> <span>{name}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </nav>
-
-      <article className="reader-text">
-        <Link href="/chapters" className="text-link only-phone">
-          All 18 chapters
-        </Link>
-        <p className="small">
-          Chapter {chapter} of 18, {verses.length} verses
-        </p>
-        <h1>{chapters[chapter - 1].name}</h1>
+      <header className="reader-head">
+        <nav className="trail" aria-label="You are here">
+          <Link href="/chapters">All 18 chapters</Link>
+          <span aria-hidden="true">/</span>
+          <span>Chapter {chapter}</span>
+        </nav>
+        <h1>{name}</h1>
         <p className="chapter-line">{chapters[chapter - 1].line}</p>
-        <p className="small">Tap any verse to look closer.</p>
+        <p className="small">
+          {verses.length} verses. Tap any verse to see it in our words and word by word.
+        </p>
         <details className="deeper only-phone">
           <summary>In this chapter</summary>
-          {jumps}
+          {guide}
         </details>
+      </header>
 
-        {verses.map((verse, i) => {
-          const passage = passages.find((p) => p.from === verse.number);
-          return (
-            <Fragment key={verse.number}>
-              {passage && (
-                <header className="passage" id={`p${passage.from}`}>
-                  <h2>{passage.title}</h2>
-                  <p>{passage.line}</p>
-                  <p className="small">In our words</p>
-                </header>
-              )}
-              {/* The speaker is named when someone new begins. */}
-              {verse.speaker !== verses[i - 1]?.speaker && <p className="speaker">{verse.speaker}</p>}
-              <a
-                id={`v${verse.number}`}
-                className="verse"
-                href={`#${verse.number}`}
-                aria-current={verse === open ? "true" : undefined}
-              >
-                <span className="small">
-                  {chapter}.{verse.number}
-                </span>
-                <span>
-                  <span className="sanskrit" lang="sa">
-                    {verse.sanskrit.map((line) => (
-                      <span key={line}>{line}</span>
-                    ))}
-                  </span>
-                  <span className="english">{verse.english}</span>
-                  {(verse.lesson || verse.plain) && <span className="small">Explained in our words</span>}
-                </span>
-              </a>
-            </Fragment>
-          );
-        })}
+      <div className="reader-body">
+        <nav className="reader-guide" aria-label="In this chapter">
+          <p className="guide-place">
+            Chapter {chapter}, verse {here} of {verses.length}
+          </p>
+          <div className="guide-line" aria-hidden="true">
+            <span style={{ width: `${(here / verses.length) * 100}%` }} />
+          </div>
+          <h2>In this chapter</h2>
+          {guide}
+          <div className="guide-moves">
+            {before && (
+              <Link href={`/chapters/${before.number}`} prefetch={false}>
+                <span className="small">Chapter {before.number}</span> {before.name}
+              </Link>
+            )}
+            {after && (
+              <Link href={`/chapters/${after.number}`} prefetch={false}>
+                <span className="small">Chapter {after.number}</span> {after.name}
+              </Link>
+            )}
+          </div>
+        </nav>
 
-        <div className="buttons">
-          {chapter < 18 ? (
-            <Link href={`/chapters/${chapter + 1}`} className="main-button">
-              On to chapter {chapter + 1}
-            </Link>
-          ) : (
-            <Link href="/" className="main-button">
-              That’s the whole Gita
-            </Link>
-          )}
+        <div className="reader-text">
+          {verses.map((verse, i) => {
+            const passage = passages.find((p) => p.from === verse.number);
+            const isOpen = verse === open;
+            return (
+              <Fragment key={verse.number}>
+                {passage && (
+                  <header className="passage" id={`p${passage.from}`}>
+                    <h2>{passage.title}</h2>
+                    <p>{passage.line}</p>
+                  </header>
+                )}
+                {/* The speaker is named when someone new begins. */}
+                {verse.speaker !== verses[i - 1]?.speaker && <p className="speaker">{verse.speaker}</p>}
+                <section
+                  id={`v${verse.number}`}
+                  className={isOpen ? "verse open" : "verse"}
+                  aria-label={`Verse ${chapter}.${verse.number}`}
+                >
+                  <a
+                    className="verse-face"
+                    href={isOpen ? `/chapters/${chapter}` : `#${verse.number}`}
+                    aria-expanded={isOpen}
+                    onClick={
+                      isOpen
+                        ? (event) => {
+                            event.preventDefault();
+                            close();
+                          }
+                        : undefined
+                    }
+                  >
+                    <span className="verse-number">
+                      {chapter}.{verse.number}
+                    </span>
+                    <span className="sanskrit" lang="sa">
+                      {verse.sanskrit.map((line) => (
+                        <span key={line}>{line}</span>
+                      ))}
+                    </span>
+                    <span className="english">{verse.english}</span>
+                    <span className="verse-hint">
+                      {isOpen ? "Close" : verse.lesson || verse.plain ? "Explained in our words" : "Word by word"}
+                    </span>
+                  </a>
+                  {isOpen && <VerseMore verse={verse} onClose={close} />}
+                </section>
+              </Fragment>
+            );
+          })}
+
+          <footer className="chapter-end">
+            <p className="small">That’s the end of chapter {chapter}.</p>
+            {after ? (
+              <Link href={`/chapters/${after.number}`} className="next-chapter glow">
+                <span className="small">Next, chapter {after.number}</span>
+                <strong>{after.name}</strong>
+                <span>{after.line}</span>
+              </Link>
+            ) : (
+              <Link href="/" className="next-chapter glow">
+                <span className="small">You’ve reached the end</span>
+                <strong>That’s the whole Gita</strong>
+                <span>Go back to the start page.</span>
+              </Link>
+            )}
+            <p className="small">
+              English: Annie Besant, 1922.{" "}
+              <a href="https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)">Source</a>
+            </p>
+          </footer>
         </div>
-        <p className="small">
-          English: Annie Besant, 1922. <a href="https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)">Source</a>
-        </p>
-      </article>
-
-      <aside
-        className={open ? "reader-side open" : "reader-side"}
-        aria-label={open ? "The verse you tapped" : "In this chapter"}
-      >
-        {open ? (
-          <CloseUp key={open.number} chapter={chapter} verse={open} last={verses.length} onClose={close} />
-        ) : (
-          <>
-            <h2>In this chapter</h2>
-            {jumps}
-          </>
-        )}
-      </aside>
+      </div>
     </main>
   );
 }
 
-type CloseUpProps = { chapter: number; verse: ReaderVerse; last: number; onClose: () => void };
+type MoreProps = { verse: ReaderVerse; onClose: () => void };
 
-function CloseUp({ chapter, verse, last, onClose }: CloseUpProps) {
-  const { number, lesson, plain } = verse;
+// What opens under a verse you tap.
+function VerseMore({ verse, onClose }: MoreProps) {
+  const { lesson, plain } = verse;
   return (
-    <>
-      <div className="close-up-moves">
-        {number > 1 ? <a href={`#${number - 1}`}>Previous</a> : <span />}
-        {number < last ? <a href={`#${number + 1}`}>Next</a> : <span />}
-        <button type="button" onClick={onClose}>
-          Close
-        </button>
+    <div className="verse-more">
+      <div>
+        {lesson ? (
+          <div className="ours leaf">
+            <p className="small">In our words</p>
+            <p>
+              <b>{lesson.lead}</b>
+            </p>
+            <p>{lesson.rest}</p>
+            {lesson.honestNote && <p className="small">{lesson.honestNote}</p>}
+            <a className="text-link" href={lesson.href}>
+              See it in real life: {lesson.title}
+            </a>
+          </div>
+        ) : plain ? (
+          <div className="ours leaf">
+            <p className="small">In our words</p>
+            <p>{plain.text}</p>
+            {plain.note && <p className="small">{plain.note}</p>}
+          </div>
+        ) : (
+          <p className="small">We haven’t written this verse in our own words yet. The words one by one are here.</p>
+        )}
+        {verse.editionNote && <p className="small edition-line">{verse.editionNote}</p>}
       </div>
-      <h2>
-        {chapter}.{number}, {verse.speaker}
-      </h2>
-      <p className="sanskrit" lang="sa">
-        {verse.sanskrit.map((line) => (
-          <span key={line}>{line}</span>
-        ))}
-      </p>
-      <p className="english">{verse.english}</p>
-      {verse.editionNote && (
-        <details className="edition-note">
-          <summary aria-label="About this translation">ⓘ</summary>
-          <p className="small">{verse.editionNote}</p>
-        </details>
-      )}
-
-      {lesson ? (
-        <div className="ours leaf">
-          <p className="small">In our words</p>
-          <p>
-            <b>{lesson.lead}</b>
-          </p>
-          <p>{lesson.rest}</p>
-          {lesson.honestNote && <p className="small">{lesson.honestNote}</p>}
-          <a className="text-link" href={lesson.href}>
-            See it in real life: {lesson.title}
-          </a>
-        </div>
-      ) : plain ? (
-        <div className="ours leaf">
-          <p className="small">In our words</p>
-          <p>{plain.text}</p>
-          {plain.note && <p className="small">{plain.note}</p>}
-        </div>
-      ) : (
-        <p className="small">We haven’t written this verse in our own words yet.</p>
-      )}
 
       {verse.chunks && (
-        <>
+        <div>
           <h3>Word by word</h3>
           <WordByWord chunks={verse.chunks} note={lesson?.wordNote} />
           <p className="small">
             Word meanings: <a href="https://archive.org/details/wg1100">Besant and Das, 1905</a>
           </p>
-        </>
+        </div>
       )}
-    </>
+
+      <button type="button" className="verse-close" onClick={onClose}>
+        Close this verse
+      </button>
+    </div>
   );
 }
