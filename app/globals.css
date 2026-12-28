@@ -1060,8 +1060,12 @@ a.box-side:hover span:first-child {
   color: var(--accent);
 }
 
-.verse-face:hover {
+a.verse-face:hover {
   background: color-mix(in srgb, var(--raised) 70%, transparent);
+}
+
+.verse:target {
+  background: var(--tint);
 }
 
 .verse.open {
@@ -1916,7 +1920,7 @@ a.box-side:hover > span:first-child {
     box-shadow 0.3s ease;
 }
 
-.verse:hover {
+.verse:has(> a.verse-face):hover {
   box-shadow: inset 2px 0 var(--accent);
 }
 
@@ -2071,6 +2075,7 @@ a.box-side:hover > span:first-child {
   }
 
   .reader-head > h1 {
+    margin-bottom: 0.75rem;
     font-size: clamp(2.5rem, 3.4vw, 3.75rem);
   }
 
@@ -2202,8 +2207,13 @@ a.box-side:hover > span:first-child {
     margin: 0.2rem 0 0;
   }
 
+  .verse-face > .sanskrit {
+    grid-row: span 2;
+  }
+
   .verse-hint {
     grid-column: 3;
+    align-self: start;
   }
 
   .verse-more {

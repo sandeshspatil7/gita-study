@@ -117,8 +117,8 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
         {verses.map((verse) => (
           <a
             key={verse.number}
-            href={`#${verse.number}`}
-            aria-label={`Open verse ${verse.number}`}
+            href={`#v${verse.number}`}
+            aria-label={`Go to verse ${verse.number}`}
             aria-current={verse.number === here ? "true" : undefined}
           >
             {verse.number}
@@ -138,7 +138,8 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
         <h1>{name}</h1>
         <p className="chapter-line">{chapters[chapter - 1].line}</p>
         <p className="small">
-          {verses.length} verses. Tap any verse to see it in our words and word by word.
+          {verses.length} verses.
+          {verses.some(hasMore) && " Tap a verse marked “Explained in our words” to open it."}
         </p>
         <details className="deeper only-phone">
           <summary>In this chapter</summary>
@@ -189,33 +190,31 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
                   className={isOpen ? "verse open" : "verse"}
                   aria-label={`Verse ${chapter}.${verse.number}`}
                 >
-                  <a
-                    className="verse-face"
-                    href={isOpen ? `/chapters/${chapter}` : `#${verse.number}`}
-                    aria-expanded={isOpen}
-                    onClick={
-                      isOpen
-                        ? (event) => {
-                            event.preventDefault();
-                            close();
-                          }
-                        : undefined
-                    }
-                  >
-                    <span className="verse-number">
-                      {chapter}.{verse.number}
-                    </span>
-                    <span className="sanskrit" lang="sa">
-                      {verse.sanskrit.map((line) => (
-                        <span key={line}>{line}</span>
-                      ))}
-                    </span>
-                    <span className="english">{verse.english}</span>
-                    <span className="verse-hint">
-                      {isOpen ? "Close" : verse.lesson || verse.plain ? "Explained in our words" : "Word by word"}
-                    </span>
-                  </a>
-                  {isOpen && <VerseMore verse={verse} onClose={close} />}
+                  {hasMore(verse) ? (
+                    <a
+                      className="verse-face"
+                      href={isOpen ? `/chapters/${chapter}` : `#${verse.number}`}
+                      aria-expanded={isOpen}
+                      onClick={
+                        isOpen
+                          ? (event) => {
+                              event.preventDefault();
+                              close();
+                            }
+                          : undefined
+                      }
+                    >
+                      <VerseText chapter={chapter} verse={verse} />
+                      <span className="verse-hint">
+                        {isOpen ? "Close" : verse.lesson || verse.plain ? "Explained in our words" : "Word by word"}
+                      </span>
+                    </a>
+                  ) : (
+                    <div className="verse-face">
+                      <VerseText chapter={chapter} verse={verse} />
+                    </div>
+                  )}
+                  {isOpen && hasMore(verse) && <VerseMore verse={verse} onClose={close} />}
                 </section>
               </Fragment>
             );
@@ -247,6 +246,27 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
   );
 }
 
+// Only some verses have more to show so far: our own words, a lesson, or the words one by one.
+function hasMore(verse: ReaderVerse) {
+  return Boolean(verse.lesson || verse.plain || verse.chunks);
+}
+
+function VerseText({ chapter, verse }: { chapter: number; verse: ReaderVerse }) {
+  return (
+    <>
+      <span className="verse-number">
+        {chapter}.{verse.number}
+      </span>
+      <span className="sanskrit" lang="sa">
+        {verse.sanskrit.map((line) => (
+          <span key={line}>{line}</span>
+        ))}
+      </span>
+      <span className="english">{verse.english}</span>
+    </>
+  );
+}
+
 type MoreProps = { verse: ReaderVerse; onClose: () => void };
 
 // What opens under a verse you tap.
@@ -274,7 +294,7 @@ function VerseMore({ verse, onClose }: MoreProps) {
             {plain.note && <p className="small">{plain.note}</p>}
           </div>
         ) : (
-          <p className="small">We haven’t written this verse in our own words yet. The words one by one are here.</p>
+          <p className="small">We haven’t written this verse in our own words yet.</p>
         )}
         {verse.editionNote && <p className="small edition-line">{verse.editionNote}</p>}
       </div>
