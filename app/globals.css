@@ -1487,6 +1487,10 @@ a.box-side:hover span:first-child {
   font-size: 1.25rem;
 }
 
+.home .so-far {
+  color: var(--ink);
+}
+
 .so-far {
   margin-top: 0.5rem;
   max-width: var(--measure);
@@ -1560,9 +1564,13 @@ a.box-side:hover span:first-child {
   color: var(--accent);
 }
 
-.collected-note {
-  margin-top: 1rem;
-  font-weight: 500;
+.lesson-step .collected-note {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font:
+    400 1.1875rem/1.5 var(--font-book),
+    serif;
   color: var(--accent);
 }
 

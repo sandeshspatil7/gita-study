@@ -59,7 +59,7 @@ export function YourGita({ total }: { total: number }) {
           You’ve read <b>{seen.length}</b> of {total} verses
           {chapters.length === 1 && `, from chapter ${chapters[0]}`}
           {chapters.length > 1 && `, from ${chapters.length} chapters`}.
-          {daysThisWeek > 0 && ` You came back on ${daysThisWeek} ${daysThisWeek === 1 ? "day" : "days"} this week.`}
+          {daysThisWeek > 0 && ` You’ve opened it on ${daysThisWeek} ${daysThisWeek === 1 ? "day" : "days"} this week.`}
         </p>
         <ol className="week" aria-label="Days you read this week">
           {week.map((day, i) => (
