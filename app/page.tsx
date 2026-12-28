@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { Book } from "../components/Book.tsx";
+import { ChariotWheel, Emblem } from "../components/Emblem.tsx";
 import { BoxLink } from "../components/BoxLink.tsx";
 import { type DayVerse, TodayVerse } from "../components/TodayVerse.tsx";
 import { YourGita } from "../components/YourGita.tsx";
@@ -36,12 +37,59 @@ const dayVerses: DayVerse[] = verses
   }));
 const verseCounts = chapters.map((_, i) => versesIn(i + 1).length);
 
+// Everything the site does, each with its own mark, so a first-time reader sees it all at a glance.
+const canDo = [
+  {
+    mark: "start",
+    title: "Take a three-minute lesson",
+    line: "Start from a real situation, read one verse, and see what it means for you.",
+    go: "Start lesson one",
+    href: FIRST_LESSON,
+  },
+  {
+    mark: "topics",
+    title: "Pick what’s on your mind",
+    line: "Fear of failure is ready now. Anger, loss, purpose and more are being written.",
+    go: "See the topics",
+    href: "/themes",
+  },
+  {
+    mark: "book",
+    title: "Read all 18 chapters",
+    line: "Every verse in order, with the parts of each chapter marked so you never feel lost.",
+    go: "Open the chapters",
+    href: "/chapters",
+  },
+  {
+    mark: "day",
+    title: "Get a new verse each day",
+    line: "Come back tomorrow for a fresh verse, with our own words beside it.",
+    go: "See today’s verse",
+    href: "#today",
+  },
+  {
+    mark: "words",
+    title: "See the Sanskrit word by word",
+    line: "Tap a Sanskrit word to see what it means, starting with the Gita’s best-known verse.",
+    go: "Try it on 2.47",
+    href: "/chapters/2#47",
+  },
+  {
+    mark: "progress",
+    title: "Watch your Gita fill in",
+    line: "The site keeps the verses you’ve read and where you stopped, right in this browser.",
+    go: "Begin at chapter 1",
+    href: "/chapters/1",
+  },
+];
+
 export default function HomePage() {
   return (
     <main className="home">
       <YourGita total={verses.length} />
 
       <section className="hero">
+        <ChariotWheel className="hero-wheel" />
         <div className="hero-words">
           <h1>Read the Bhagavad Gita. You don’t need to know anything first.</h1>
           <p className="story">
@@ -76,6 +124,36 @@ export default function HomePage() {
             </a>
           </div>
         </figure>
+      </section>
+
+      <section className="can-do" aria-labelledby="can-do">
+        <ul className="facts">
+          <li>
+            <b>18</b> chapters
+          </li>
+          <li>
+            <b>701</b> verses
+          </li>
+          <li>
+            <b>Sanskrit</b> and English side by side
+          </li>
+          <li>
+            <b>Free</b>, with no sign-up
+          </li>
+        </ul>
+        <h2 id="can-do">What you can do here</h2>
+        <ul className="can-do-grid">
+          {canDo.map((item) => (
+            <li key={item.title}>
+              <a href={item.href} className="can-do-card glow">
+                <Emblem name={item.mark} size={44} />
+                <strong>{item.title}</strong>
+                <span>{item.line}</span>
+                <span className="can-do-go">{item.go}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <div className="side-by-side">

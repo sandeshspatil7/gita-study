@@ -2074,7 +2074,7 @@ a.box-side:hover > span:first-child {
     padding: 2.5rem var(--side, var(--edge)) 1.5rem;
   }
 
-  .reader-head > h1 {
+  .reader-head h1 {
     margin-bottom: 0.75rem;
     font-size: clamp(2.5rem, 3.4vw, 3.75rem);
   }
@@ -2247,5 +2247,234 @@ a.box-side:hover > span:first-child {
       opacity: 0;
       transform: translateY(-6px);
     }
+  }
+}
+
+/* 17. Marks: a small line drawing for each chapter, topic and part of the site, and the chariot wheel on the home page */
+
+.emblem {
+  flex: none;
+  color: var(--accent);
+}
+
+.site-menu nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.site-menu nav .emblem {
+  color: currentColor;
+  opacity: 0.85;
+}
+
+.home .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-wheel {
+  position: absolute;
+  z-index: -1;
+  top: -5rem;
+  right: -10rem;
+  width: 26rem;
+  height: 26rem;
+  color: var(--accent);
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-wheel {
+    animation: wheel-turn 240s linear infinite;
+  }
+
+  @keyframes wheel-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* What you can do here: the facts in a line, then one card for each thing, each with its mark. */
+.home > .can-do {
+  padding-block: 2.5rem 1rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  list-style: none;
+  margin-bottom: 2.5rem;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--rule);
+  color: var(--quiet);
+}
+
+.facts b {
+  font:
+    500 1.375rem/1 var(--font-book),
+    serif;
+  color: var(--ink);
+}
+
+.can-do-grid {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin-top: 1.5rem;
+  padding: 0;
+}
+
+.can-do-card {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.5rem 1.5rem 1.4rem;
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--radius) * 2);
+  background: var(--raised);
+  color: var(--quiet);
+  text-decoration: none;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.can-do-card .emblem {
+  margin-bottom: 0.5rem;
+}
+
+.can-do-card strong {
+  font:
+    500 1.3125rem/1.3 var(--font-book),
+    serif;
+  color: var(--ink);
+}
+
+.can-do-go {
+  margin-top: 0.5rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.can-do-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 24px 48px -30px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .can-do-card .emblem {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .can-do-card:hover .emblem {
+    transform: rotate(-8deg) scale(1.08);
+  }
+}
+
+/* Chapter rows: number, mark, then the name. */
+.book a,
+.chapters a {
+  grid-template-columns: 2.25rem 2.75rem 1fr;
+  align-items: center;
+}
+
+.book a[aria-current] {
+  grid-template-columns: 2rem 2.75rem 1fr;
+}
+
+.chapters a > .small {
+  grid-column: 3;
+}
+
+.book .emblem,
+.chapters .emblem {
+  color: var(--quiet);
+  transition: color 0.2s ease;
+}
+
+.book a:hover .emblem,
+.chapters a:hover .emblem,
+.book a[aria-current] .emblem {
+  color: var(--accent);
+}
+
+.box-side > .emblem {
+  order: -1;
+}
+
+.box-side > span:first-of-type {
+  flex: 1;
+}
+
+.theme > .emblem {
+  margin-bottom: 1rem;
+}
+
+.theme:not(.ready) > .emblem {
+  color: var(--quiet);
+}
+
+.reader-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.reader-title h1 {
+  margin: 0;
+}
+
+.next-chapter .emblem {
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 900px) {
+  .hero-wheel {
+    top: -12rem;
+    right: -14rem;
+    width: 58rem;
+    height: 58rem;
+    opacity: 0.08;
+  }
+
+  .can-do-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .can-do-card {
+    padding: 2rem 2rem 1.8rem;
+  }
+
+  .facts {
+    gap: 1rem 3.5rem;
+    font-size: 1.0625rem;
+  }
+
+  .facts b {
+    font-size: 1.75rem;
+  }
+
+  .reader-title {
+    gap: 1.5rem;
+  }
+
+  .reader-title .emblem {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 899px) {
+  .site-menu nav .emblem {
+    display: none;
   }
 }

@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Emblem } from "../../components/Emblem.tsx";
 import { chapters } from "../../data/chapters.ts";
 import { versesIn } from "../../lib/verses.ts";
 
@@ -20,6 +21,7 @@ export default function ChaptersPage() {
           <li key={name}>
             <Link href={`/chapters/${i + 1}`} prefetch={false}>
               <b>{i + 1}</b>
+              <Emblem name={`chapter-${i + 1}`} size={40} />
               <span>
                 <strong>{name}</strong>
                 {line}

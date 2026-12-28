@@ -21,7 +21,7 @@ export function TodayVerse({ pool }: { pool: DayVerse[] }) {
   const [chapter, number] = verse.id.split(".");
 
   return (
-    <section className="today">
+    <section className="today" id="today">
       <div>
         <h2>Today’s verse</h2>
         <p>A new one each day. Come back tomorrow for the next.</p>

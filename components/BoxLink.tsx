@@ -3,6 +3,7 @@
 // One topic in a theme. Its panels show how far the reader got, and it opens at the next unfinished one.
 
 import { useProgress } from "../lib/progress.ts";
+import { Emblem } from "./Emblem.tsx";
 import { Panel } from "./Panels.tsx";
 
 type Props = { slug: string; title: string; lessons: number };
@@ -14,6 +15,7 @@ export function BoxLink({ slug, title, lessons }: Props) {
 
   return (
     <a href={`/${slug}#${next}-situation`} className="box-side open">
+      <Emblem name="work-and-purpose" size={40} />
       <span>
         {title}
         <small>{lessons} short lessons, a few minutes each</small>

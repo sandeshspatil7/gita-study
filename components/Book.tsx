@@ -6,6 +6,7 @@
 import Link from "next/link";
 import type { Chapter } from "../data/chapters.ts";
 import { usePlace, useSaved } from "../lib/progress.ts";
+import { Emblem } from "./Emblem.tsx";
 
 export function Book({ chapters, counts }: { chapters: Chapter[]; counts: number[] }) {
   const { seen } = useSaved();
@@ -18,6 +19,7 @@ export function Book({ chapters, counts }: { chapters: Chapter[]; counts: number
         <li key={name}>
           <Link href={`/chapters/${i + 1}`} prefetch={false} aria-current={i + 1 === stoppedAt ? "true" : undefined}>
             <b>{i + 1}</b>
+            <Emblem name={`chapter-${i + 1}`} size={36} />
             <span>
               <strong>{name}</strong>
               {i + 1 === stoppedAt ? "You stopped here." : line}

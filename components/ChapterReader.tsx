@@ -18,6 +18,7 @@ import type { PlainWords } from "../data/plain-words.ts";
 import type { Lesson } from "../data/topics/topic.ts";
 import { markSeen, rememberPlace } from "../lib/progress.ts";
 import type { Chunk } from "../scripts/verse-record.ts";
+import { Emblem } from "./Emblem.tsx";
 import { WordByWord } from "./WordByWord.tsx";
 
 export type ReaderVerse = {
@@ -131,7 +132,10 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
           <span aria-hidden="true">/</span>
           <span>Chapter {chapter}</span>
         </nav>
-        <h1>{name}</h1>
+        <div className="reader-title">
+          <Emblem name={`chapter-${chapter}`} size={64} />
+          <h1>{name}</h1>
+        </div>
         <p className="chapter-line">{chapters[chapter - 1].line}</p>
         <p className="small">
           {verses.length} verses.
@@ -156,12 +160,12 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
           <div className="guide-moves">
             {before && (
               <Link href={`/chapters/${before.number}`} prefetch={false}>
-                <span className="small">Chapter {before.number}</span> {before.name}
+                <span className="small">Before, chapter {before.number}</span> {before.name}
               </Link>
             )}
             {after && (
               <Link href={`/chapters/${after.number}`} prefetch={false}>
-                <span className="small">Chapter {after.number}</span> {after.name}
+                <span className="small">Next, chapter {after.number}</span> {after.name}
               </Link>
             )}
           </div>
@@ -218,6 +222,7 @@ export function ChapterReader({ chapter, chapters, passages, verses }: Props) {
             <p className="small">That’s the end of chapter {chapter}.</p>
             {after ? (
               <Link href={`/chapters/${after.number}`} className="next-chapter glow">
+                <Emblem name={`chapter-${after.number}`} size={56} />
                 <span className="small">Next, chapter {after.number}</span>
                 <strong>{after.name}</strong>
                 <span>{after.line}</span>

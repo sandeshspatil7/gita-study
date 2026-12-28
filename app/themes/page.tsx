@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Emblem } from "../../components/Emblem.tsx";
 import { themes, writtenBoxes } from "../../data/themes.ts";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function ThemesPage() {
           const ready = writtenBoxes(theme).length;
           return (
             <li key={theme.slug} className={ready ? "theme ready" : "theme"}>
+              <Emblem name={theme.slug} size={52} />
               <h2>
                 {ready > 0 ? <Link href={`/themes/${theme.slug}`}>{theme.title}</Link> : theme.title}
               </h2>
