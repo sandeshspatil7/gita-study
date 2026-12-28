@@ -2282,7 +2282,7 @@ a.box-side:hover > span:first-child {
   width: 26rem;
   height: 26rem;
   color: var(--accent);
-  opacity: 0.09;
+  opacity: 0.12;
   pointer-events: none;
 }
 
@@ -2347,7 +2347,12 @@ a.box-side:hover > span:first-child {
 }
 
 .can-do-card .emblem {
-  margin-bottom: 0.5rem;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.75rem;
+  padding: 11px;
+  border-radius: 50%;
+  background: var(--tint);
 }
 
 .can-do-card strong {
@@ -2442,7 +2447,7 @@ a.box-side:hover > span:first-child {
     right: -14rem;
     width: 58rem;
     height: 58rem;
-    opacity: 0.08;
+    opacity: 0.12;
   }
 
   .can-do-grid {

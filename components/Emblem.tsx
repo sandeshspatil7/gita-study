@@ -207,9 +207,18 @@ const drawings: Record<string, ReactNode> = {
   ),
   words: (
     <>
-      <path d="M8 34h14M26 34h14" />
-      <path d="M8 40h6M18 40h6M28 40h8" strokeOpacity="0.5" />
-      <path d="M12 28V12M8 12h20M20 12v16M16 20h8" />
+      <text
+        x="24"
+        y="29"
+        textAnchor="middle"
+        fontSize="24"
+        fill="currentColor"
+        stroke="none"
+        style={{ fontFamily: "var(--font-verse), serif" }}
+      >
+        अ
+      </text>
+      <path d="M10 38h28" strokeDasharray="2 3" />
     </>
   ),
 };
