@@ -3407,3 +3407,36 @@ details.layer h4 {
     grid-column: 2;
   }
 }
+
+@media (min-width: 900px) {
+  .path-verse {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .path-verse > .layers {
+    grid-row: 1 / span 3;
+  }
+
+  .path-verse > .path-next {
+    grid-row: 3;
+    align-self: start;
+    margin-top: 0.5rem;
+  }
+}
+
+.layers-side {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+
+.layers-side > .save-button {
+  justify-self: start;
+}
+
+@media (min-width: 900px) {
+  .verse-more > .layers > .layers-side {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+  }
+}
