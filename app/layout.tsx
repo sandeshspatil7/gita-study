@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Literata, Mukta, Tiro_Devanagari_Sanskrit } from "next/font/google";
+import { Fraunces, Literata, Mukta, Tiro_Devanagari_Sanskrit } from "next/font/google";
 import { SiteMenu } from "../components/SiteMenu.tsx";
 import "./globals.css";
+import "./playful.css";
 
 // The title shown in the browser tab and in search results.
 export const metadata: Metadata = {
@@ -25,6 +26,14 @@ const literata = Literata({
   variable: "--font-book",
 });
 
+// Fraunces with its soft, rounded corners is for our headings and names, so the site around the text feels friendly.
+// The Gita's own English stays in Literata, calm and bookish.
+const fraunces = Fraunces({
+  subsets: ["latin", "latin-ext"],
+  axes: ["SOFT", "WONK", "opsz"],
+  variable: "--font-play",
+});
+
 const mukta = Mukta({ weight: ["400", "500", "700"], subsets: ["latin", "latin-ext"], variable: "--font-text" });
 
 // Runs before the page is drawn, so a dark page never flashes white.
@@ -39,7 +48,7 @@ const applyTheme = `
 // The frame around every page. Each page is placed where {children} is.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${tiro.variable} ${literata.variable} ${mukta.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${tiro.variable} ${literata.variable} ${fraunces.variable} ${mukta.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: applyTheme }} />
       </head>

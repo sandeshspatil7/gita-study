@@ -1,8 +1,8 @@
 // The menu at the top of every page: three places, the text size and light or dark.
 
 import Link from "next/link";
-import { Emblem } from "./Emblem.tsx";
 import { MenuHeight } from "./MenuHeight.tsx";
+import { MenuLinks } from "./MenuLinks.tsx";
 import { TextSize } from "./TextSize.tsx";
 import { ThemeButton } from "./ThemeButton.tsx";
 
@@ -23,20 +23,7 @@ export function SiteMenu() {
         <TextSize />
         <ThemeButton />
       </div>
-      <nav aria-label="Main menu">
-        <Link href="/">
-          <Emblem name="day" size={20} />
-          Home
-        </Link>
-        <Link href="/explore">
-          <Emblem name="topics" size={20} />
-          Explore
-        </Link>
-        <Link href="/library">
-          <Emblem name="book" size={20} />
-          My Library
-        </Link>
-      </nav>
+      <MenuLinks />
     </header>
   );
 }

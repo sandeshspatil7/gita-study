@@ -1,0 +1,678 @@
+/* The friendly layer. It sits on top of globals.css and changes how the site feels, not how it works.
+   Warm, light paper. A peacock blue for what you can tap. Soft tints (sky, lotus, leaf, sun, lilac, sand)
+   so each question and idea has its own colour. Round corners, pill buttons, more air.
+   Our headings are in Fraunces with soft corners. The Gita's own words stay in Literata and Tiro, calm as before.
+   Small, quick feedback when you save or finish a verse. Nothing moves on its own, and reduced motion is respected. */
+
+/* 1. Colours */
+
+:root {
+  --paper: #fff8f1;
+  --raised: #ffffff;
+  --ink: #2a2340;
+  --quiet: #5f5872;
+  --rule: #ece2d6;
+  --accent: #2f5fb3; /* peacock blue */
+  --accent-ink: #ffffff;
+  --tint: #e6eefb;
+  --good: #2e7d5b; /* explored */
+  --good-tint: #e2f3ea;
+
+  /* One soft colour and one ink colour for each family */
+  --sky: #e3eeff;
+  --sky-ink: #2f5fb3;
+  --lotus: #fde6ec;
+  --lotus-ink: #b23a63;
+  --leaf: #e2f3ea;
+  --leaf-ink: #2e7d5b;
+  --sun: #fff0cc;
+  --sun-ink: #8a5a00;
+  --lilac: #eee7fb;
+  --lilac-ink: #6a4bb5;
+  --sand: #f8ebdd;
+  --sand-ink: #8a5a2b;
+
+  --radius: 14px;
+  --card-radius: 22px;
+  --lift: 0 1px 0 rgb(42 35 64 / 4%), 0 12px 30px -18px rgb(47 95 179 / 35%);
+}
+
+:root[data-theme="dark"] {
+  --paper: #16131f;
+  --raised: #211d2d;
+  --ink: #f1ecf7;
+  --quiet: #b3abc4;
+  --rule: #342e44;
+  --accent: #9dbbff;
+  --accent-ink: #16131f;
+  --tint: #262f4a;
+  --good: #7fd3a8;
+  --good-tint: #1c3329;
+
+  --sky: #1e2a44;
+  --sky-ink: #9dbbff;
+  --lotus: #3a2230;
+  --lotus-ink: #f29ab8;
+  --leaf: #1c3329;
+  --leaf-ink: #7fd3a8;
+  --sun: #3a2f17;
+  --sun-ink: #f2c86a;
+  --lilac: #2c2442;
+  --lilac-ink: #c2a8f5;
+  --sand: #33281e;
+  --sand-ink: #e4b58a;
+
+  --lift: 0 1px 0 rgb(0 0 0 / 30%), 0 14px 30px -18px rgb(0 0 0 / 60%);
+}
+
+/* The paper grain from before is too formal for this look. */
+body::before,
+body::after {
+  display: none;
+}
+
+/* 2. Type: friendly headings, roomy body */
+
+h1,
+h2,
+h3,
+.site-name,
+.question-list strong,
+.idea-cards strong,
+.book strong,
+.chapters strong,
+.path-end-line,
+.next-path strong,
+.concept-map figcaption,
+.layer h3,
+.layer summary,
+.trail-facts b,
+.reader-title h1,
+.chapter-line,
+.lead-line {
+  font-family: var(--font-play), serif;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0;
+}
+
+h1 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-weight: 600;
+}
+
+.site-name {
+  font-weight: 600;
+}
+
+body {
+  line-height: 1.65;
+}
+
+/* 3. The menu: a soft bar, the current place in a pill */
+
+.site-menu {
+  border-bottom-color: transparent;
+  box-shadow: 0 1px 0 var(--rule);
+}
+
+.site-menu nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  margin: 0.2rem 0 0.4rem;
+  border-radius: 999px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.site-menu nav {
+  gap: 0.25rem;
+}
+
+.site-menu nav a:hover {
+  background: var(--tint);
+}
+
+.site-menu nav a[aria-current="page"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.text-size {
+  border-radius: 999px;
+}
+
+/* 4. Buttons: pills that press in */
+
+.main-button,
+.other-button {
+  border-radius: 999px;
+  padding-inline: 1.5rem;
+  font-weight: 600;
+}
+
+.main-button {
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.other-button {
+  background: var(--raised);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--rule));
+}
+
+.main-button:active,
+.other-button:active,
+.save-button:active,
+.path-next:active,
+.hero-questions a:active,
+.concept-chips a:active {
+  transform: scale(0.96);
+}
+
+/* 5. Home: lighter first screen, a drawing, coloured question tiles */
+
+.hero-art {
+  display: block;
+  width: 11rem;
+  height: auto;
+  margin-bottom: 1.25rem;
+}
+
+.hero-art .blob {
+  stroke: none;
+}
+
+.hero-art .sky {
+  fill: var(--sky);
+}
+
+.hero-art .sun {
+  fill: var(--sun);
+}
+
+.hero-art .lotus {
+  fill: var(--lotus);
+}
+
+.hero-art .line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-art .thin {
+  stroke-width: 1.6;
+  stroke: var(--quiet);
+}
+
+.hero-art .page-fill {
+  fill: var(--raised);
+}
+
+.hero-art .feather {
+  fill: var(--leaf);
+  stroke: var(--leaf-ink);
+}
+
+.hero-art .eye {
+  fill: var(--sky-ink);
+  stroke: none;
+}
+
+.hero-art .lamp-fill {
+  fill: var(--sand);
+  stroke: var(--sand-ink);
+}
+
+.hero-art .flame {
+  fill: var(--sun-ink);
+  stroke: none;
+}
+
+.hero-words h1 {
+  font-size: 2.125rem;
+  line-height: 1.12;
+}
+
+.story {
+  color: var(--quiet);
+}
+
+.hero-note {
+  max-width: 30rem;
+}
+
+.hero-questions a,
+.concept-chips a {
+  border-color: transparent;
+  background: var(--chip, var(--sky));
+  color: var(--chip-ink, var(--sky-ink));
+  font-weight: 500;
+}
+
+.hero-questions a:hover,
+.concept-chips a:hover {
+  border-color: currentColor;
+  color: var(--chip-ink, var(--sky-ink));
+}
+
+/* Each family gets its own colour, in turn. */
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(6n + 1) {
+  --chip: var(--sky);
+  --chip-ink: var(--sky-ink);
+}
+
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(6n + 2) {
+  --chip: var(--lotus);
+  --chip-ink: var(--lotus-ink);
+}
+
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(6n + 3) {
+  --chip: var(--leaf);
+  --chip-ink: var(--leaf-ink);
+}
+
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(6n + 4) {
+  --chip: var(--sun);
+  --chip-ink: var(--sun-ink);
+}
+
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(6n + 5) {
+  --chip: var(--lilac);
+  --chip-ink: var(--lilac-ink);
+}
+
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(6n) {
+  --chip: var(--sand);
+  --chip-ink: var(--sand-ink);
+}
+
+/* The verse card on the home page: a soft rounded page */
+.hero-verse {
+  border-radius: var(--card-radius);
+  border-color: transparent;
+  background: var(--raised);
+  box-shadow: var(--lift);
+}
+
+.hero-verse .ours {
+  border-left: 0;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius);
+  background: var(--sky);
+}
+
+/* The ॥ marks between home sections are kept, the rules are softened. */
+.home > section + section,
+.home > .side-by-side,
+.home > .side-by-side + section {
+  background: none;
+}
+
+/* Questions as tiles */
+.question-list {
+  gap: 0.75rem;
+}
+
+.question-list a,
+.question-list li:last-child a,
+.home-questions .question-list li:nth-last-child(2) a,
+.explore .question-list li:nth-last-child(2) a {
+  padding: 1rem 1.1rem;
+  border: 0;
+  border-radius: var(--card-radius);
+  background: var(--raised);
+  box-shadow: var(--lift);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.question-list a:hover {
+  background: var(--raised);
+  transform: translateY(-2px);
+}
+
+.question-list a:hover strong {
+  color: var(--chip-ink);
+}
+
+.question-list .emblem,
+.idea-cards .emblem {
+  box-sizing: content-box;
+  padding: 0.55rem;
+  border-radius: 50%;
+  background: var(--chip, var(--sky));
+  color: var(--chip-ink, var(--sky-ink));
+}
+
+.question-list strong {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+/* Idea cards: tinted, rounded */
+.idea-cards a {
+  border: 0;
+  border-radius: var(--card-radius);
+  background: var(--raised);
+  box-shadow: var(--lift);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.idea-cards a:hover {
+  transform: translateY(-2px);
+}
+
+.idea-cards strong {
+  font-weight: 600;
+}
+
+.idea-state {
+  background: var(--good-tint);
+  color: var(--good);
+  font-weight: 500;
+}
+
+/* The continue strip: a soft banner */
+.home > .continue {
+  background: var(--sky);
+  border: 0;
+}
+
+/* Good to know: a quiet rounded box */
+.good-to-know {
+  border-radius: var(--card-radius);
+}
+
+/* 6. Explore: the map and chapters */
+
+.concept-map {
+  border: 0;
+  border-radius: var(--card-radius);
+  background: var(--raised);
+  box-shadow: var(--lift);
+}
+
+.concept-map circle {
+  r: 22;
+  fill: var(--sky);
+  stroke: var(--sky-ink);
+  stroke-width: 2.5;
+}
+
+.concept-map a.started circle {
+  fill: var(--good);
+  stroke: var(--good);
+}
+
+.concept-map line.walked {
+  stroke: var(--good);
+}
+
+.concept-map text {
+  stroke: var(--raised);
+}
+
+.book a {
+  border-top-color: var(--rule);
+  border-radius: var(--radius);
+  padding-left: 0.5rem;
+}
+
+.book a:hover {
+  background: var(--tint);
+}
+
+.book .emblem {
+  color: var(--accent);
+}
+
+/* 7. A path: rounded verse cards, a friendly progress bar */
+
+.path-head .reader-title .emblem,
+.reader-title .emblem {
+  box-sizing: content-box;
+  padding: 0.6rem;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--sky-ink);
+}
+
+.path-progress {
+  border-bottom: 0;
+  box-shadow: 0 1px 0 var(--rule);
+}
+
+.step-dot {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-width: 2px;
+}
+
+.path-progress a.done .step-dot {
+  border-color: var(--good);
+  background: var(--good);
+  color: #fff;
+}
+
+.path-step {
+  background: var(--sky);
+  color: var(--sky-ink);
+  font-weight: 500;
+}
+
+.path-verse {
+  position: relative;
+  margin-block: 1.25rem;
+  padding: 1.5rem 1.25rem;
+  border-top: 0;
+  border-radius: var(--card-radius);
+  background: var(--raised);
+  box-shadow: var(--lift);
+}
+
+.path-next {
+  border-radius: 999px;
+  padding-inline: 1.25rem;
+  font-weight: 600;
+}
+
+.explored-pill {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--good-tint);
+  color: var(--good);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.next-path {
+  border: 0;
+  border-radius: var(--card-radius);
+  background: var(--leaf);
+  box-shadow: var(--lift);
+}
+
+.next-path strong {
+  color: var(--ink);
+}
+
+.path-end {
+  border-top: 0;
+}
+
+/* 8. Layers under a verse */
+
+details.layer {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+details.layer summary {
+  font-weight: 600;
+}
+
+.missing {
+  border-left: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: var(--sand);
+  color: var(--sand-ink);
+}
+
+.ours.leaf,
+.verse-more .ours {
+  border-left: 0;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  background: var(--sky);
+}
+
+.layer textarea {
+  border-radius: var(--radius);
+}
+
+.save-button {
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.save-button.kept {
+  border-color: transparent;
+  background: var(--lotus);
+  color: var(--lotus-ink);
+}
+
+/* 9. Chapters: an open verse in a soft card */
+
+.verse.open {
+  border-radius: var(--card-radius);
+}
+
+.reader-guide .passages a,
+.verse-grid a {
+  border-radius: 10px;
+}
+
+/* 10. Library */
+
+.lib-block {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--card-radius);
+  background: var(--raised);
+  box-shadow: var(--lift);
+}
+
+.journey-ring {
+  color: var(--good);
+}
+
+/* 11. Small feedback: a pop when you save, a tick when a verse is explored */
+
+@media (prefers-reduced-motion: no-preference) {
+  .save-button.pop {
+    animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .save-button.pop svg {
+    animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.05s;
+  }
+
+  .explored-pill.fresh {
+    animation: tick-in 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .path-progress a.done .step-dot svg {
+    animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .question-list a,
+  .idea-cards a,
+  .main-button,
+  .other-button,
+  .path-next {
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.12);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes tick-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.8);
+    }
+  }
+}
+
+/* 12. Laptop */
+
+@media (min-width: 900px) {
+  .hero-art {
+    width: 14rem;
+  }
+
+  .hero-words {
+    padding-top: 0;
+  }
+
+  .hero-words h1 {
+    font-size: clamp(2.5rem, 3.2vw, 4rem);
+  }
+
+  .hero-verse {
+    border: 0;
+  }
+
+  .question-list {
+    gap: 0.9rem;
+  }
+
+  .home-questions .question-list,
+  .explore .question-list {
+    column-gap: 0.9rem;
+  }
+
+  .path-verse {
+    padding: 2rem 2.25rem;
+  }
+
+  .path-verses {
+    padding-top: 0.5rem;
+  }
+}

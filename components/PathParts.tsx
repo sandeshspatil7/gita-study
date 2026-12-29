@@ -9,6 +9,10 @@ import { markSeen, rememberPlace, useSaved } from "../lib/progress.ts";
 
 export function CountWhenRead({ id, children }: { id: string; children: React.ReactNode }) {
   const box = useRef<HTMLElement>(null);
+  const { seen } = useSaved();
+  const read = seen.includes(id);
+  // True only for the moment a verse becomes explored, so the little tick plays once.
+  const [fresh, setFresh] = useState(false);
   useEffect(() => {
     const element = box.current;
     if (!element) return;
@@ -18,6 +22,7 @@ export function CountWhenRead({ id, children }: { id: string; children: React.Re
         clearTimeout(timer);
         if (entry.isIntersecting) {
           timer = setTimeout(() => {
+            if (!box.current?.dataset.read) setFresh(true);
             markSeen(id);
             rememberPlace(`verse:${id}`);
           }, 2500);
@@ -32,7 +37,15 @@ export function CountWhenRead({ id, children }: { id: string; children: React.Re
     };
   }, [id]);
   return (
-    <article ref={box} className="path-verse" id={`v${id}`}>
+    <article ref={box} className="path-verse" id={`v${id}`} data-read={read ? "yes" : undefined}>
+      {read && (
+        <span className={fresh ? "explored-pill fresh" : "explored-pill"} role="status">
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+            <path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Explored
+        </span>
+      )}
       {children}
     </article>
   );

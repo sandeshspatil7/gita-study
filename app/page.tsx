@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { Emblem } from "../components/Emblem.tsx";
+import { HeroArt } from "../components/HeroArt.tsx";
 import { ResetAll } from "../components/StartOver.tsx";
 import { PathState } from "../components/PathParts.tsx";
 import { ContinueStrip } from "../components/Trail.tsx";
@@ -25,6 +26,7 @@ export default function HomePage() {
 
       <section className="hero">
         <div className="hero-words">
+          <HeroArt />
           <h1>Some questions are timeless. The Gita explores many of them.</h1>
           <p className="story">
             Discover its ideas, understand the verses and explore what they might mean in your life. One thought at a
