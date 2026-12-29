@@ -1,0 +1,905 @@
+/* The friendly layer. It sits on top of globals.css and changes how the site feels, not how it works.
+   Ivory paper, indigo ink and one terracotta accent for what you can tap,
+   with a deep indigo night band, lit by a lamp, at the top of the home page. Round corners, pill buttons, more air.
+   Our headings are in Fraunces with soft corners. The Gita's own words stay in Literata and Tiro, calm as before.
+   Small, quick feedback when you save or finish a verse. Nothing moves on its own, and reduced motion is respected. */
+
+/* 1. Colours
+
+   Our own set. Ivory paper and an ink with a little indigo in it. One terracotta accent for
+   what you can tap, and marigold for the lamp light. The home hero is a deep indigo night with
+   one warm pool of light from the diya in our drawing. Colour stays sparing; the Gita's words sit on plain cards. */
+
+:root {
+  --paper: #f7f4ec;
+  --raised: #fffdf8;
+  --ink: #1d1a2e;
+  --quiet: #55506a;
+  --rule: #e6e0d4;
+  --accent: #b3401f;
+  --accent-ink: #ffffff;
+  --tint: #f8e3d9;
+  --good: #b3401f;
+  --good-tint: #f8e3d9;
+  --chip-bg: #efeae0;
+  --chip-line: #dcd4c6;
+  --gold: #f2b33d;
+  --night: #151a30;
+  --night-ink: #eeeaf6;
+
+  --sky: var(--chip-bg);
+  --sky-ink: var(--accent);
+  --lotus: var(--chip-bg);
+  --lotus-ink: var(--accent);
+  --leaf: var(--chip-bg);
+  --leaf-ink: var(--accent);
+  --sun: var(--chip-bg);
+  --sun-ink: var(--accent);
+  --lilac: var(--chip-bg);
+  --lilac-ink: var(--accent);
+  --sand: var(--chip-bg);
+  --sand-ink: var(--accent);
+}
+
+:root[data-theme="dark"] {
+  --paper: #0f0f1a;
+  --raised: #191a2a;
+  --ink: #eeeaf6;
+  --quiet: #b7b2c9;
+  --rule: #2a2b40;
+  --accent: #f08a5d;
+  --accent-ink: #1a0f0a;
+  --tint: #2a1c22;
+  --good: #f08a5d;
+  --good-tint: #2a1c22;
+  --chip-bg: #1c1d2e;
+  --chip-line: #34354d;
+  --night: #10142a;
+}
+
+/* Shape and depth. A soft, warm shadow. */
+:root {
+  --radius: 12px;
+  --card-radius: 18px;
+  --lift: 0 1px 0 rgb(29 26 46 / 4%), 0 18px 40px -24px rgb(29 26 46 / 30%);
+}
+
+:root[data-theme="dark"] {
+  --lift: 0 1px 0 rgb(0 0 0 / 40%), 0 18px 40px -24px rgb(0 0 0 / 70%);
+}
+
+/* The paper grain from before is too formal for this look. */
+body::before,
+body::after {
+  display: none;
+}
+
+/* 2. Type: friendly headings, roomy body */
+
+h1,
+h2,
+h3,
+.site-name,
+.question-list strong,
+.idea-cards strong,
+.book strong,
+.chapters strong,
+.path-end-line,
+.next-path strong,
+.concept-map figcaption,
+.layer h3,
+.layer summary,
+.trail-facts b,
+.reader-title h1,
+.chapter-line,
+.lead-line {
+  font-family: var(--font-play), serif;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0;
+}
+
+h1 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-weight: 600;
+}
+
+.site-name {
+  font-weight: 600;
+}
+
+body {
+  line-height: 1.65;
+}
+
+/* 3. The menu: a soft bar, the current place in a pill */
+
+.site-menu {
+  border-bottom-color: transparent;
+  box-shadow: 0 1px 0 var(--rule);
+}
+
+.site-menu nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  margin: 0.2rem 0 0.4rem;
+  border-radius: 999px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.site-menu nav {
+  gap: 0.25rem;
+}
+
+.site-menu nav a:hover {
+  background: var(--tint);
+}
+
+.site-menu nav a[aria-current="page"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.text-size {
+  border-radius: 999px;
+}
+
+/* 4. Buttons: pills that press in */
+
+.main-button,
+.other-button {
+  border-radius: 999px;
+  padding-inline: 1.5rem;
+  font-weight: 600;
+}
+
+.main-button {
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.other-button {
+  background: var(--raised);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--rule));
+}
+
+.main-button:active,
+.other-button:active,
+.save-button:active,
+.path-next:active,
+.hero-questions a:active,
+.concept-chips a:active {
+  transform: scale(0.96);
+}
+
+/* 5. Home: lighter first screen, a drawing, coloured question tiles */
+
+.hero-art {
+  display: block;
+  width: 11rem;
+  height: auto;
+  margin-bottom: 1.25rem;
+}
+
+.hero-art .blob {
+  stroke: none;
+}
+
+.hero-art .sky {
+  fill: var(--sky);
+}
+
+.hero-art .sun {
+  fill: var(--sun);
+}
+
+.hero-art .lotus {
+  fill: var(--lotus);
+}
+
+.hero-art .line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-art .thin {
+  stroke-width: 1.6;
+  stroke: var(--quiet);
+}
+
+.hero-art .page-fill {
+  fill: var(--raised);
+}
+
+.hero-art .feather {
+  fill: var(--leaf);
+  stroke: var(--leaf-ink);
+}
+
+.hero-art .eye {
+  fill: var(--sky-ink);
+  stroke: none;
+}
+
+.hero-art .lamp-fill {
+  fill: var(--sand);
+  stroke: var(--sand-ink);
+}
+
+.hero-art .flame {
+  fill: var(--sun-ink);
+  stroke: none;
+}
+
+.hero-words h1 {
+  font-size: 2.125rem;
+  line-height: 1.12;
+}
+
+.story {
+  color: var(--quiet);
+}
+
+.hero-note {
+  max-width: 30rem;
+}
+
+.hero-questions a,
+.concept-chips a {
+  border-color: transparent;
+  background: var(--chip, var(--sky));
+  color: var(--chip-ink, var(--sky-ink));
+  font-weight: 500;
+}
+
+.hero-questions a:hover,
+.concept-chips a:hover {
+  border-color: currentColor;
+  color: var(--chip-ink, var(--sky-ink));
+}
+
+/* The three tints, in turn. */
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(3n + 1) {
+  --chip: var(--sky);
+  --chip-ink: var(--sky-ink);
+}
+
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(3n + 2) {
+  --chip: var(--lotus);
+  --chip-ink: var(--lotus-ink);
+}
+
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(3n) {
+  --chip: var(--leaf);
+  --chip-ink: var(--leaf-ink);
+}
+
+/* The verse card on the home page: a soft rounded page */
+.hero-verse {
+  border-radius: var(--card-radius);
+  border-color: transparent;
+  background: var(--raised);
+  box-shadow: var(--lift);
+}
+
+.hero-verse .ours {
+  border-left: 0;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius);
+  background: var(--sky);
+}
+
+/* The ॥ marks between home sections are kept, the rules are softened. */
+.home > section + section,
+.home > .side-by-side,
+.home > .side-by-side + section {
+  background: none;
+}
+
+/* Questions as tiles */
+.question-list {
+  gap: 0.75rem;
+}
+
+.question-list a,
+.question-list li:last-child a,
+.home-questions .question-list li:nth-last-child(2) a,
+.explore .question-list li:nth-last-child(2) a {
+  padding: 1rem 1.1rem;
+  border: 0;
+  border-radius: var(--card-radius);
+  background: var(--raised);
+  box-shadow: var(--lift);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.question-list a:hover {
+  background: var(--raised);
+  transform: translateY(-2px);
+}
+
+.question-list a:hover strong {
+  color: var(--chip-ink);
+}
+
+.question-list .emblem,
+.idea-cards .emblem {
+  box-sizing: content-box;
+  padding: 0.55rem;
+  border-radius: 50%;
+  background: var(--chip, var(--sky));
+  color: var(--chip-ink, var(--sky-ink));
+}
+
+.question-list strong {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+/* Idea cards: tinted, rounded */
+.idea-cards a {
+  border: 0;
+  border-radius: var(--card-radius);
+  background: var(--raised);
+  box-shadow: var(--lift);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.idea-cards a:hover {
+  transform: translateY(-2px);
+}
+
+.idea-cards strong {
+  font-weight: 600;
+}
+
+.idea-state {
+  background: var(--good-tint);
+  color: var(--good);
+  font-weight: 500;
+}
+
+/* The continue strip: a soft banner */
+.home > .continue {
+  background: var(--sky);
+  border: 0;
+}
+
+/* Good to know: a quiet rounded box */
+.good-to-know {
+  border-radius: var(--card-radius);
+}
+
+/* 6. Explore: the map and chapters */
+
+.concept-map {
+  border: 0;
+  border-radius: var(--card-radius);
+  background: var(--raised);
+  box-shadow: var(--lift);
+}
+
+.concept-map circle {
+  r: 22;
+  fill: var(--sky);
+  stroke: var(--sky-ink);
+  stroke-width: 2.5;
+}
+
+.concept-map a.started circle {
+  fill: var(--good);
+  stroke: var(--good);
+}
+
+.concept-map line.walked {
+  stroke: var(--good);
+}
+
+.concept-map text {
+  stroke: var(--raised);
+}
+
+.book a {
+  border-top-color: var(--rule);
+  border-radius: var(--radius);
+  padding-left: 0.5rem;
+}
+
+.book a:hover {
+  background: var(--tint);
+}
+
+.book .emblem {
+  color: var(--accent);
+}
+
+/* 7. A path: rounded verse cards, a friendly progress bar */
+
+.path-head .reader-title .emblem,
+.reader-title .emblem {
+  box-sizing: content-box;
+  padding: 0.6rem;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--sky-ink);
+}
+
+.path-progress {
+  border-bottom: 0;
+  box-shadow: 0 1px 0 var(--rule);
+}
+
+.step-dot {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-width: 2px;
+}
+
+.path-progress a.done .step-dot {
+  border-color: var(--good);
+  background: var(--good);
+  color: var(--raised);
+}
+
+.path-step {
+  background: var(--sky);
+  color: var(--sky-ink);
+  font-weight: 500;
+}
+
+.path-verse {
+  position: relative;
+  margin-block: 1.25rem;
+  padding: 1.5rem 1.25rem;
+  border-top: 0;
+  border-radius: var(--card-radius);
+  background: var(--raised);
+  box-shadow: var(--lift);
+}
+
+.path-next {
+  border-radius: 999px;
+  padding-inline: 1.25rem;
+  font-weight: 600;
+}
+
+.explored-pill {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--good-tint);
+  color: var(--good);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.next-path {
+  border: 0;
+  border-radius: var(--card-radius);
+  background: var(--leaf);
+  box-shadow: var(--lift);
+}
+
+.next-path strong {
+  color: var(--ink);
+}
+
+.path-end {
+  border-top: 0;
+}
+
+/* 8. Layers under a verse */
+
+details.layer {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+details.layer summary {
+  font-weight: 600;
+}
+
+.missing {
+  border-left: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: var(--sand);
+  color: var(--sand-ink);
+}
+
+.ours.leaf,
+.verse-more .ours {
+  border-left: 0;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  background: var(--sky);
+}
+
+.layer textarea {
+  border-radius: var(--radius);
+}
+
+.save-button {
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.save-button.kept {
+  border-color: transparent;
+  background: var(--lotus);
+  color: var(--lotus-ink);
+}
+
+/* 9. Chapters: an open verse in a soft card */
+
+.verse.open {
+  border-radius: var(--card-radius);
+}
+
+.reader-guide .passages a,
+.verse-grid a {
+  border-radius: 10px;
+}
+
+/* 10. Library */
+
+.lib-block {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--card-radius);
+  background: var(--raised);
+  box-shadow: var(--lift);
+}
+
+.journey-ring {
+  color: var(--good);
+}
+
+/* 11. Small feedback: a pop when you save, a tick when a verse is explored */
+
+@media (prefers-reduced-motion: no-preference) {
+  .save-button.pop {
+    animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .save-button.pop svg {
+    animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.05s;
+  }
+
+  .explored-pill.fresh {
+    animation: tick-in 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .path-progress a.done .step-dot svg {
+    animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .question-list a,
+  .idea-cards a,
+  .main-button,
+  .other-button,
+  .path-next {
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.12);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes tick-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.8);
+    }
+  }
+}
+
+/* 12. Laptop */
+
+@media (min-width: 900px) {
+  .hero-art {
+    width: 14rem;
+  }
+
+  .hero-words {
+    padding-top: 0;
+  }
+
+  .hero-words h1 {
+    font-size: clamp(2.5rem, 3.2vw, 4rem);
+  }
+
+  .hero-verse {
+    border: 0;
+  }
+
+  .question-list {
+    gap: 0.9rem;
+  }
+
+  .home-questions .question-list,
+  .explore .question-list {
+    column-gap: 0.9rem;
+  }
+
+  .path-verse {
+    padding: 2rem 2.25rem;
+  }
+
+  .path-verses {
+    padding-top: 0.5rem;
+  }
+}
+
+/* 13. After a look on the preview: a filled next step, tinted question tiles, less empty space between home sections */
+
+.path-next {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.path-next:hover,
+.path-next:focus-visible {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  color: var(--accent-ink);
+}
+
+.question-list a,
+.question-list li:last-child a,
+.home-questions .question-list li:nth-last-child(2) a,
+.explore .question-list li:nth-last-child(2) a,
+.question-list a:hover {
+  background: var(--chip, var(--sky));
+}
+
+.question-list .emblem {
+  background: var(--raised);
+}
+
+@media (min-width: 900px) {
+  .home > section,
+  .home > .side-by-side {
+    padding-block: 3rem;
+  }
+
+  .home .hero {
+    padding-block: 3rem 3.5rem;
+  }
+}
+
+/* Chips sitting on the blue continue strip need their own white ground. */
+.continue .concept-chips a {
+  background: var(--raised);
+}
+
+/* 15. Our look: quiet ivory everywhere, terracotta only where you act */
+
+/* Chips: ivory with a thin line, terracotta on hover */
+.hero-questions a,
+.concept-chips a {
+  background: var(--chip-bg);
+  color: var(--ink);
+  border: 1px solid var(--chip-line);
+  box-shadow: none;
+  font-weight: 500;
+}
+
+.hero-questions a:hover,
+.concept-chips a:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-questions .emblem,
+.concept-chips .emblem {
+  color: var(--accent);
+}
+
+/* Buttons: the one place terracotta fills */
+.main-button,
+.path-next {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.main-button:hover,
+.path-next:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  filter: brightness(1.06);
+}
+
+.other-button {
+  background: var(--raised);
+  border: 1px solid var(--chip-line);
+  color: var(--ink);
+}
+
+/* The home hero: a deep indigo night, lit by one small pool of lamp light behind the drawing */
+.home .hero {
+  background:
+    radial-gradient(circle at 12% 18%, rgb(242 179 61 / 30%), transparent 28%),
+    radial-gradient(ellipse 70% 80% at 0% 0%, rgb(179 64 31 / 22%), transparent 60%),
+    var(--night);
+  color: var(--night-ink);
+}
+
+.home .hero .hero-words :is(h1, .story, .small, .hero-note) {
+  color: var(--night-ink);
+}
+
+.home .hero .hero-words :is(.story, .small, .hero-note) {
+  opacity: 0.86;
+}
+
+.home .hero .main-button,
+.home .hero .main-button:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1a1408;
+}
+
+.home .hero .other-button,
+.home .hero .other-button:hover {
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(245 239 230 / 30%);
+  color: var(--night-ink);
+}
+
+.home .hero .hero-questions a {
+  background: rgb(255 255 255 / 7%);
+  border-color: rgb(245 239 230 / 22%);
+  color: var(--night-ink);
+}
+
+.home .hero .hero-questions a:hover {
+  background: rgb(242 179 61 / 18%);
+  border-color: var(--gold);
+  color: var(--night-ink);
+}
+
+.home .hero .hero-questions .emblem {
+  color: var(--gold);
+}
+
+/* The drawing, in marigold and moonlight lines on the night band */
+.home .hero .hero-art .line {
+  stroke: var(--night-ink);
+}
+
+.home .hero .hero-art .thin {
+  stroke: rgb(245 239 230 / 60%);
+}
+
+.home .hero .hero-art .blob {
+  fill: rgb(242 179 61 / 14%);
+}
+
+.home .hero .hero-art .page-fill {
+  fill: rgb(255 255 255 / 6%);
+}
+
+.home .hero .hero-art :is(.feather, .lamp-fill) {
+  fill: rgb(242 179 61 / 28%);
+  stroke: var(--gold);
+}
+
+.home .hero .hero-art :is(.eye, .flame) {
+  fill: var(--gold);
+}
+
+/* The verse card on the hero stays a calm page */
+.hero-verse {
+  background: var(--raised);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+
+.hero-verse .ours {
+  background: var(--tint);
+}
+
+/* Continue strip: a plain card with a terracotta edge on the left */
+.home > .continue {
+  background: var(--raised);
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+/* Question tiles and idea cards: plain cards with our own terracotta top edge */
+.question-list a,
+.question-list li:last-child a,
+.home-questions .question-list li:nth-last-child(2) a,
+.explore .question-list li:nth-last-child(2) a,
+.idea-cards a {
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  color: var(--ink);
+}
+
+.question-list a:hover,
+.idea-cards a:hover {
+  background: var(--raised);
+  border-color: var(--accent);
+}
+
+.question-list a:hover strong,
+.idea-cards a:hover strong {
+  color: var(--accent);
+}
+
+:is(.question-list, .idea-cards) .emblem {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+:is(.question-list, .idea-cards) .idea-state,
+.idea-state,
+.explored-pill {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+/* The map: ivory circles, terracotta for ideas you've started */
+.concept-map circle {
+  fill: var(--chip-bg);
+  stroke: var(--chip-line);
+}
+
+/* Saved verse: terracotta */
+.save-button.kept {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Small notes in ivory */
+.missing {
+  background: var(--chip-bg);
+  color: var(--quiet);
+}
+
+.next-path {
+  background: var(--tint);
+}

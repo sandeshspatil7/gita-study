@@ -45,21 +45,23 @@ export function VerseText({
 export function SaveButton({ id }: { id: string }) {
   const { saved } = useSaved();
   const kept = saved.includes(id);
+  // A short pop when a verse is saved, so the tap feels answered.
+  const [popped, setPopped] = useState(false);
   return (
     <button
       type="button"
-      className={kept ? "save-button kept" : "save-button"}
+      className={["save-button", kept ? "kept" : "", popped ? "pop" : ""].filter(Boolean).join(" ")}
       aria-pressed={kept}
-      onClick={() => toggleSaved(id)}
+      onClick={() => {
+        if (!kept) {
+          setPopped(true);
+          setTimeout(() => setPopped(false), 700);
+        }
+        toggleSaved(id);
+      }}
     >
       <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-        <path
-          d="M5 2.5h10v15l-5-3.6-5 3.6z"
-          fill={kept ? "currentColor" : "none"}
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
+        <path d="M5 2.5h10v15l-5-3.6-5 3.6z" fill={kept ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
       </svg>
       {kept ? "Saved to your library" : "Save this verse"}
     </button>
