@@ -13,155 +13,155 @@
 
 /* Peacock */
 :root {
-  --paper: #f7f6f2;
+  --paper: #fbf9f4;
   --raised: #ffffff;
-  --ink: #1e2b33;
-  --quiet: #53616a;
-  --rule: #e2e5e1;
-  --accent: #1f6e8c;
+  --ink: #14232c;
+  --quiet: #46555e;
+  --rule: #dde3e3;
+  --accent: #0a6b94;
   --accent-ink: #ffffff;
-  --tint: #e1eef2;
-  --good: #276f4a;
-  --good-tint: #e0efe5;
-  --sky: #e3edf6;
-  --sky-ink: #285f8f;
-  --lotus: #f4ebd3;
-  --lotus-ink: #765710;
-  --leaf: #dcefec;
-  --leaf-ink: #1d6a64;
-  --sun: #f4ebd3;
-  --sun-ink: #765710;
-  --sand: #f4ebd3;
-  --sand-ink: #765710;
-  --lilac: #e3edf6;
-  --lilac-ink: #285f8f;
+  --tint: #cfe8f2;
+  --good: #1f6b45;
+  --good-tint: #cdeedb;
+  --sky: #cce4f7;
+  --sky-ink: #0c467a;
+  --lotus: #fbe0a1;
+  --lotus-ink: #5e4100;
+  --leaf: #bfe9e2;
+  --leaf-ink: #0a5650;
+  --sun: #fbe0a1;
+  --sun-ink: #5e4100;
+  --sand: #fbe0a1;
+  --sand-ink: #5e4100;
+  --lilac: #cce4f7;
+  --lilac-ink: #0c467a;
 }
 
 :root[data-theme="dark"] {
-  --paper: #121a1f;
-  --raised: #1a252c;
-  --ink: #e9f0f2;
-  --quiet: #a7b5bc;
-  --rule: #2a3840;
-  --accent: #7cc3d9;
-  --accent-ink: #121a1f;
-  --tint: #1d3440;
-  --good: #84d1a6;
-  --good-tint: #1a3326;
-  --sky: #1c2f3e;
-  --sky-ink: #9cc6ec;
-  --lotus: #33301f;
-  --lotus-ink: #e6c77a;
-  --leaf: #183330;
-  --leaf-ink: #7fd1c6;
-  --sun: #33301f;
-  --sun-ink: #e6c77a;
-  --sand: #33301f;
-  --sand-ink: #e6c77a;
-  --lilac: #1c2f3e;
-  --lilac-ink: #9cc6ec;
+  --paper: #0f1a20;
+  --raised: #172730;
+  --ink: #ecf4f7;
+  --quiet: #a9bcc5;
+  --rule: #28414d;
+  --accent: #5fd0f0;
+  --accent-ink: #0f1a20;
+  --tint: #123a4c;
+  --good: #7fe0aa;
+  --good-tint: #12392a;
+  --sky: #123a57;
+  --sky-ink: #a8d8ff;
+  --lotus: #3d3110;
+  --lotus-ink: #ffd479;
+  --leaf: #0f3f3a;
+  --leaf-ink: #77e6d6;
+  --sun: #3d3110;
+  --sun-ink: #ffd479;
+  --sand: #3d3110;
+  --sand-ink: #ffd479;
+  --lilac: #123a57;
+  --lilac-ink: #a8d8ff;
 }
 
 /* Lotus */
 :root[data-palette="lotus"] {
-  --paper: #fbf7f5;
+  --paper: #fdf8f6;
   --raised: #ffffff;
-  --ink: #2d2230;
-  --quiet: #66586a;
-  --rule: #eee2e2;
-  --accent: #9b3d66;
+  --ink: #2a1626;
+  --quiet: #5e4559;
+  --rule: #f0dde2;
+  --accent: #ad2259;
   --accent-ink: #ffffff;
-  --tint: #f6e5ec;
-  --good: #3b7556;
-  --good-tint: #e3efe7;
-  --sky: #f7e4ea;
-  --sky-ink: #953a62;
-  --lotus: #fbe8dc;
-  --lotus-ink: #8f4c29;
-  --leaf: #ede6f2;
-  --leaf-ink: #5f4782;
-  --sun: #fbe8dc;
-  --sun-ink: #8f4c29;
-  --sand: #fbe8dc;
-  --sand-ink: #8f4c29;
-  --lilac: #f7e4ea;
-  --lilac-ink: #953a62;
+  --tint: #fbd5e3;
+  --good: #1f6b45;
+  --good-tint: #cdeedb;
+  --sky: #fbd0df;
+  --sky-ink: #871945;
+  --lotus: #fdd6be;
+  --lotus-ink: #7a3510;
+  --leaf: #e2d2f6;
+  --leaf-ink: #4a2a7d;
+  --sun: #fdd6be;
+  --sun-ink: #7a3510;
+  --sand: #fdd6be;
+  --sand-ink: #7a3510;
+  --lilac: #fbd0df;
+  --lilac-ink: #871945;
 }
 
 :root[data-palette="lotus"][data-theme="dark"] {
-  --paper: #1b1419;
-  --raised: #261c23;
-  --ink: #f4ebf0;
-  --quiet: #c0aeb9;
-  --rule: #3b2c36;
-  --accent: #f0a0c0;
-  --accent-ink: #1b1419;
-  --tint: #3a2230;
-  --good: #8fd3ad;
-  --good-tint: #1d3328;
-  --sky: #3a2230;
-  --sky-ink: #f0a0c0;
-  --lotus: #3a2a20;
-  --lotus-ink: #f0b994;
-  --leaf: #2c2438;
-  --leaf-ink: #c8b2ea;
-  --sun: #3a2a20;
-  --sun-ink: #f0b994;
-  --sand: #3a2a20;
-  --sand-ink: #f0b994;
-  --lilac: #3a2230;
-  --lilac-ink: #f0a0c0;
+  --paper: #1b1118;
+  --raised: #281923;
+  --ink: #f8ecf3;
+  --quiet: #c9aebf;
+  --rule: #45293a;
+  --accent: #ff86b4;
+  --accent-ink: #1b1118;
+  --tint: #4a1a32;
+  --good: #7fe0aa;
+  --good-tint: #12392a;
+  --sky: #4a1a32;
+  --sky-ink: #ffa8ca;
+  --lotus: #45281a;
+  --lotus-ink: #ffbf94;
+  --leaf: #33234f;
+  --leaf-ink: #cfb4ff;
+  --sun: #45281a;
+  --sun-ink: #ffbf94;
+  --sand: #45281a;
+  --sand-ink: #ffbf94;
+  --lilac: #4a1a32;
+  --lilac-ink: #ffa8ca;
 }
 
 /* Sage */
 :root[data-palette="sage"] {
-  --paper: #f6f5ef;
+  --paper: #f9f8f2;
   --raised: #ffffff;
-  --ink: #22291f;
-  --quiet: #59614f;
-  --rule: #e2e3d8;
-  --accent: #3d6b4b;
+  --ink: #18241b;
+  --quiet: #4a5a4d;
+  --rule: #dde3d6;
+  --accent: #226a3f;
   --accent-ink: #ffffff;
-  --tint: #e4eee3;
-  --good: #3d6b4b;
-  --good-tint: #e3ede1;
-  --sky: #e3ede1;
-  --sky-ink: #3a6748;
-  --lotus: #f5e5db;
-  --lotus-ink: #8a492b;
-  --leaf: #efedd6;
-  --leaf-ink: #5f5c1a;
-  --sun: #f3e9cf;
-  --sun-ink: #755710;
-  --sand: #f3e9cf;
-  --sand-ink: #755710;
-  --lilac: #e3ede1;
-  --lilac-ink: #3a6748;
+  --tint: #cdeccf;
+  --good: #226a3f;
+  --good-tint: #cdeccf;
+  --sky: #c8ebcd;
+  --sky-ink: #1a5230;
+  --lotus: #f9d2bd;
+  --lotus-ink: #7a3416;
+  --leaf: #ecea9f;
+  --leaf-ink: #4f4b00;
+  --sun: #f7e3a3;
+  --sun-ink: #5e4500;
+  --sand: #f7e3a3;
+  --sand-ink: #5e4500;
+  --lilac: #c8ebcd;
+  --lilac-ink: #1a5230;
 }
 
 :root[data-palette="sage"][data-theme="dark"] {
-  --paper: #141813;
-  --raised: #1c221b;
-  --ink: #ecefe6;
-  --quiet: #b0b8a8;
-  --rule: #2f382c;
-  --accent: #9ccfa7;
-  --accent-ink: #141813;
-  --tint: #213224;
-  --good: #9ccfa7;
-  --good-tint: #213224;
-  --sky: #213224;
-  --sky-ink: #9ccfa7;
-  --lotus: #3a2a20;
-  --lotus-ink: #eab694;
-  --leaf: #2f2f1c;
-  --leaf-ink: #d8d27e;
-  --sun: #352d17;
-  --sun-ink: #e8c66e;
-  --sand: #352d17;
-  --sand-ink: #e8c66e;
-  --lilac: #213224;
-  --lilac-ink: #9ccfa7;
+  --paper: #111811;
+  --raised: #1a251b;
+  --ink: #edf4ea;
+  --quiet: #adbea9;
+  --rule: #2c3d2c;
+  --accent: #7fe0a0;
+  --accent-ink: #111811;
+  --tint: #163f24;
+  --good: #7fe0a0;
+  --good-tint: #163f24;
+  --sky: #163f24;
+  --sky-ink: #93ecb0;
+  --lotus: #47291a;
+  --lotus-ink: #ffbf98;
+  --leaf: #3a3a12;
+  --leaf-ink: #e6e07a;
+  --sun: #3f3212;
+  --sun-ink: #ffd47a;
+  --sand: #3f3212;
+  --sand-ink: #ffd47a;
+  --lilac: #163f24;
+  --lilac-ink: #93ecb0;
 }
 
 /* Shape and depth, shared by every palette. The shadow takes the accent's colour. */
@@ -792,7 +792,7 @@ details.layer summary {
 .home-questions .question-list li:nth-last-child(2) a,
 .explore .question-list li:nth-last-child(2) a,
 .question-list a:hover {
-  background: color-mix(in srgb, var(--chip, var(--sky)) 55%, var(--raised));
+  background: var(--chip, var(--sky));
 }
 
 .question-list .emblem {
@@ -813,6 +813,58 @@ details.layer summary {
 /* Chips sitting on the blue continue strip need their own white ground. */
 .continue .concept-chips a {
   background: var(--raised);
+}
+
+/* 15. Bolder: colour you can feel, scripture still calm */
+
+/* The continue strip in the accent itself */
+.home > .continue {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.home > .continue :is(h2, p, a:not(.main-button):not(.concept-chips a)) {
+  color: var(--accent-ink);
+}
+
+.home > .continue .main-button,
+.home > .continue .main-button:hover {
+  background: var(--raised);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+/* The hero sits on a band of the accent's tint, so the white verse card stands out */
+.home .hero {
+  background: var(--tint);
+}
+
+.hero-questions a {
+  background: var(--raised);
+  box-shadow: inset 0 0 0 2px var(--chip, var(--sky));
+}
+
+.hero-verse .ours {
+  background: var(--tint);
+}
+
+/* Idea cards filled with their colour, the mark on a white circle */
+.idea-cards a {
+  background: var(--chip, var(--sky));
+}
+
+.idea-cards a:hover {
+  background: var(--chip, var(--sky));
+}
+
+.idea-cards .emblem {
+  background: var(--raised);
+}
+
+/* Buttons a touch heavier */
+.main-button,
+.path-next {
+  font-weight: 700;
 }
 
 /* 14. Preview only: a small bar to compare the colour sets */
@@ -859,15 +911,15 @@ details.layer summary {
 }
 
 .palette-switch [data-swatch="peacock"] i {
-  background: conic-gradient(#1f6e8c 0 50%, #dcefec 0 75%, #f4ebd3 0);
+  background: conic-gradient(#0a6b94 0 50%, #bfe9e2 0 75%, #fbe0a1 0);
 }
 
 .palette-switch [data-swatch="lotus"] i {
-  background: conic-gradient(#9b3d66 0 50%, #fbe8dc 0 75%, #ede6f2 0);
+  background: conic-gradient(#ad2259 0 50%, #fdd6be 0 75%, #e2d2f6 0);
 }
 
 .palette-switch [data-swatch="sage"] i {
-  background: conic-gradient(#3d6b4b 0 50%, #f5e5db 0 75%, #efedd6 0);
+  background: conic-gradient(#226a3f 0 50%, #f9d2bd 0 75%, #ecea9f 0);
 }
 
 @media (max-width: 40rem) {
