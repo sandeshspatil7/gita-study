@@ -872,6 +872,158 @@ details.layer summary {
   font-weight: 700;
 }
 
+/* 16. Loud: full colour for the parts you tap, white cards for the Gita's words.
+   --deep is the hero band, --b1 to --b3 fill tiles and cards. White text on all of them passes AA. */
+
+:root {
+  --deep: #0b5f8a;
+  --b1: #1565c0;
+  --b2: #00796b;
+  --b3: #a35400;
+}
+
+:root[data-palette="lotus"] {
+  --deep: #a3174f;
+  --b1: #c2185b;
+  --b2: #bf360c;
+  --b3: #6a1b9a;
+}
+
+:root[data-palette="sage"] {
+  --deep: #1f5f36;
+  --b1: #2e7d32;
+  --b2: #b3400a;
+  --b3: #5f6300;
+}
+
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(3n + 1) {
+  --bold: var(--b1);
+}
+
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(3n + 2) {
+  --bold: var(--b2);
+}
+
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(3n) {
+  --bold: var(--b3);
+}
+
+/* The hero: a deep colour band with white words */
+.home .hero {
+  background: var(--deep);
+}
+
+.home .hero .hero-words :is(h1, .story, .small, .hero-note) {
+  color: #ffffff;
+}
+
+.home .hero .hero-words .story,
+.home .hero .hero-words .small {
+  opacity: 0.92;
+}
+
+.home .hero .main-button,
+.home .hero .main-button:hover {
+  background: #ffffff;
+  color: var(--deep);
+  border-color: #ffffff;
+}
+
+.home .hero .other-button,
+.home .hero .other-button:hover {
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.home .hero .hero-art {
+  padding: 0.75rem;
+  border-radius: 28px;
+  background: #ffffff;
+}
+
+.home .hero .hero-questions a,
+.home .hero .hero-questions a:hover {
+  background: #ffffff;
+  box-shadow: none;
+  color: var(--bold);
+  font-weight: 700;
+}
+
+/* The continue strip in the second colour */
+.home > .continue {
+  background: var(--b2);
+}
+
+.home > .continue :is(h2, p, a:not(.main-button):not(.concept-chips a)) {
+  color: #ffffff;
+}
+
+.home > .continue .main-button,
+.home > .continue .main-button:hover {
+  color: var(--b2);
+}
+
+.continue .concept-chips a,
+.continue .concept-chips a:hover {
+  background: #ffffff;
+  color: var(--b2);
+}
+
+/* Question tiles and idea cards: full colour, white words, the mark on a white circle */
+.question-list a,
+.question-list li:last-child a,
+.home-questions .question-list li:nth-last-child(2) a,
+.explore .question-list li:nth-last-child(2) a,
+.question-list a:hover,
+.idea-cards a,
+.idea-cards a:hover {
+  background: var(--bold, var(--b1));
+  color: #ffffff;
+}
+
+:is(.question-list, .idea-cards) a :is(strong, span, p, small),
+.question-list a:hover strong {
+  color: #ffffff;
+}
+
+:is(.question-list, .idea-cards) .emblem {
+  background: #ffffff;
+  color: var(--bold, var(--b1));
+}
+
+:is(.question-list, .idea-cards) .idea-state {
+  background: #ffffff;
+  color: var(--bold, var(--b1));
+  font-weight: 700;
+}
+
+/* Home idea chips: full colour pills */
+.home-ideas .concept-chips a,
+.home-ideas .concept-chips a:hover {
+  background: var(--bold, var(--b1));
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Section headings take the accent */
+.home > section > h2,
+.explore h2 {
+  color: var(--deep);
+}
+
+:root[data-theme="dark"] .home > section > h2,
+:root[data-theme="dark"] .explore h2 {
+  color: var(--accent);
+}
+
+/* The path: done steps and the Next button in full colour */
+.path-next,
+.path-next:hover {
+  background: var(--deep);
+  color: #ffffff;
+}
+
 /* 14. Preview only: a small bar to compare the colour sets */
 .palette-switch {
   position: fixed;
