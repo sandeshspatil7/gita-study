@@ -11,7 +11,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Topic } from "../data/topics/topic.ts";
-import { finishLesson, rememberPlace, useProgress } from "../lib/progress.ts";
+import { conceptsOf } from "../data/explore.ts";
+import { newlyDiscovered } from "../lib/exploration.ts";
+import { finishLesson, rememberPlace, useProgress, useSaved } from "../lib/progress.ts";
+import { Emblem } from "./Emblem.tsx";
 import type { Chunk } from "../scripts/verse-record.ts";
 import { GoDeeper } from "./GoDeeper.tsx";
 import { Panel } from "./Panels.tsx";
@@ -88,6 +91,8 @@ export function Lessons({ topic, theme, verses }: Props) {
   const lesson = topic.lessons[current - 1];
   const verse = verses[current - 1];
   const { isDone } = useProgress(topic.slug);
+  const saved = useSaved();
+  const { seen } = saved;
 
   // What the reader chose, by lesson number. Only needed until the page is closed.
   const [picks, setPicks] = useState<Record<number, number>>({});
@@ -119,7 +124,7 @@ export function Lessons({ topic, theme, verses }: Props) {
   }
 
   function finish() {
-    finishLesson(topic.slug, current);
+    finishLesson(topic.slug, current, verse.id);
     goTo(current, "done");
   }
 
@@ -289,6 +294,10 @@ export function Lessons({ topic, theme, verses }: Props) {
                 You’ve read from {nameChapters(chaptersRead)} of the Gita.
               </h1>
               <p>{allDone ? topic.closing : `${doneCount} of ${total} lessons done.`}</p>
+              <p className="collected-note">
+                Verse {verse.id} is one of your verses now. You’ve read {seen.length} of the Gita’s 701.
+              </p>
+              <DoneMoment chapter={Number(verse.id.split(".")[0])} verse={verse.id} fresh={newlyDiscovered(saved.seen, verse.id)} />
             </div>
             <div>
               <div className="buttons">
@@ -297,9 +306,9 @@ export function Lessons({ topic, theme, verses }: Props) {
                     Next lesson
                   </button>
                 ) : (
-                  <Link href="/chapters/1" className="main-button">
-                    Open the book at chapter 1
-                  </Link>
+                  <a href={`/chapters/${verse.id.replace(".", "#")}`} className="main-button">
+                    Read on in chapter {verse.id.split(".")[0]}
+                  </a>
                 )}
                 <Link href="/" className="other-button">
                   Done for today
@@ -324,5 +333,43 @@ export function Lessons({ topic, theme, verses }: Props) {
         )}
       </section>
     </main>
+  );
+}
+
+// The end of a lesson: the chapter's mark draws itself in, with the ideas this verse belongs to.
+// It offers somewhere to go next and never asks for it.
+function DoneMoment({ chapter, verse, fresh }: { chapter: number; verse: string; fresh: ReturnType<typeof newlyDiscovered> }) {
+  const ideas = conceptsOf(verse);
+  const freshSlugs = new Set(fresh.map((c) => c.slug));
+  const next = ideas.flatMap((c) => c.verses).find((id) => id !== verse);
+  return (
+    <div className="done-moment">
+      <span className="done-ring">
+        <Emblem name={`chapter-${chapter}`} size={56} />
+      </span>
+      {ideas.length > 0 && (
+        <ul className="done-marks" aria-label="Ideas this verse belongs to">
+          {ideas.map((idea) => (
+            <li key={idea.slug}>
+              <a href={`/explore/${idea.slug}`}>
+                <Emblem name={idea.mark} size={28} />
+                <span>
+                  <strong>{idea.title}</strong>
+                  <span className="small">
+                    {freshSlugs.has(idea.slug) ? "A new idea on your trail" : "Another perspective on this idea"}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {next && (
+        <p className="small done-next">
+          There’s a related teaching in{" "}
+          <a href={`/chapters/${next.replace(".", "#")}`}>verse {next}</a>, if you’d like to read on.
+        </p>
+      )}
+    </div>
   );
 }

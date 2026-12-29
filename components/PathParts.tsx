@@ -1,0 +1,134 @@
+"use client";
+
+// The moving parts of a path page: a verse counts as explored once it has been on screen for a moment,
+// and the end of the path says what was explored and offers, never asks, where to go next.
+
+import { useEffect, useRef, useState } from "react";
+import { concepts, questions } from "../data/explore.ts";
+import { markSeen, rememberPlace, useSaved } from "../lib/progress.ts";
+
+export function CountWhenRead({ id, children }: { id: string; children: React.ReactNode }) {
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = box.current;
+    if (!element) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        clearTimeout(timer);
+        if (entry.isIntersecting) {
+          timer = setTimeout(() => {
+            markSeen(id);
+            rememberPlace(`verse:${id}`);
+          }, 2500);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    watcher.observe(element);
+    return () => {
+      clearTimeout(timer);
+      watcher.disconnect();
+    };
+  }, [id]);
+  return (
+    <article ref={box} className="path-verse" id={`v${id}`}>
+      {children}
+    </article>
+  );
+}
+
+export function PathEnd({ verses, kind }: { verses: string[]; kind: "question" | "idea" }) {
+  const { seen } = useSaved();
+  const read = verses.filter((v) => seen.includes(v)).length;
+  return (
+    <p className="path-end-line">
+      {read === verses.length
+        ? `You’ve explored this ${kind === "idea" ? "idea" : "question"} through ${verses.length} verses.`
+        : read > 0
+          ? `You’ve explored ${read} of these ${verses.length} verses so far.`
+          : `${verses.length} verses on this ${kind === "idea" ? "idea" : "question"}, at your own pace.`}
+    </p>
+  );
+}
+
+// A thin row that stays in view while a path is read: one step for each verse, filled once it's been read,
+// with the verse in view marked. A tap goes to that verse.
+export function PathProgress({ verses }: { verses: string[] }) {
+  const { seen } = useSaved();
+  const [current, setCurrent] = useState(verses[0]);
+  useEffect(() => {
+    const boxes = verses.map((v) => document.getElementById(`v${v}`)).filter(Boolean) as HTMLElement[];
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setCurrent(entry.target.id.slice(1));
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    boxes.forEach((box) => watcher.observe(box));
+    return () => watcher.disconnect();
+  }, [verses]);
+  const read = verses.filter((v) => seen.includes(v)).length;
+  return (
+    <nav className="path-progress" aria-label="Verses on this path">
+      <ol>
+        {verses.map((v, i) => {
+          const done = seen.includes(v);
+          return (
+            <li key={v}>
+              <a
+                href={`#v${v}`}
+                aria-label={`Verse ${v}${done ? ", read" : ""}`}
+                className={[done ? "done" : "", v === current ? "here" : ""].join(" ").trim() || undefined}
+                aria-current={v === current ? "step" : undefined}
+              >
+                <span className="step-dot" aria-hidden="true">
+                  {done ? (
+                    <svg viewBox="0 0 12 12" width="12" height="12">
+                      <path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  ) : (
+                    i + 1
+                  )}
+                </span>
+                <span className="step-name">{v}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+      <span className="small path-progress-count" aria-live="polite">
+        {read} of {verses.length} read
+      </span>
+    </nav>
+  );
+}
+
+// At the end of a path: one more way in that hasn't been opened yet, so the next step is a single tap.
+export function NextPath({ slug }: { slug: string }) {
+  const { seen } = useSaved();
+  const all = [
+    ...questions.map((q) => ({ slug: q.slug, title: q.question, verses: q.verses, mark: q.mark, kind: "A question" })),
+    ...concepts.map((c) => ({ slug: c.slug, title: c.title, verses: c.verses, mark: c.mark, kind: "An idea" })),
+  ].filter((p) => p.slug !== slug);
+  const fresh = all.find((p) => p.verses.every((v) => !seen.includes(v)));
+  const pick = fresh ?? all.find((p) => p.verses.some((v) => !seen.includes(v)));
+  if (!pick) return null;
+  return (
+    <a className="next-path" href={`/explore/${pick.slug}`}>
+      <span className="small">{pick.kind} you haven’t opened yet</span>
+      <strong>{pick.title}</strong>
+      <span className="small">{pick.verses.length} verses</span>
+    </a>
+  );
+}
+
+// "Explored 1 of 3" on a question, once a reader has started it. Shows nothing before that.
+export function PathState({ verses }: { verses: string[] }) {
+  const { seen } = useSaved();
+  const read = verses.filter((v) => seen.includes(v)).length;
+  if (read === 0) return null;
+  return <span className="idea-state">{read === verses.length ? "Explored" : `Explored ${read} of ${verses.length}`}</span>;
+}

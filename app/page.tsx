@@ -1,122 +1,138 @@
-// The home page, at the address "/". It gives a piece of the Gita first: the story, then one verse with its meaning.
-// Then where to start, how a lesson works, and the whole book.
+// The home page, at "/". In a few seconds it says what this is, why it's worth a look, how hard it is
+// (not very) and where to start. A returning reader also sees where they stopped.
 
 import Link from "next/link";
-import { Book } from "../components/Book.tsx";
-import { BoxLink } from "../components/BoxLink.tsx";
-import { KeepGoing } from "../components/KeepGoing.tsx";
-import { FIRST_LESSON } from "../components/SiteMenu.tsx";
+import { Emblem } from "../components/Emblem.tsx";
 import { ResetAll } from "../components/StartOver.tsx";
-import { chapters } from "../data/chapters.ts";
-import { themes, writtenBoxes } from "../data/themes.ts";
-import { versesIn } from "../lib/verses.ts";
+import { PathState } from "../components/PathParts.tsx";
+import { ContinueStrip } from "../components/Trail.tsx";
+import { concepts, questions } from "../data/explore.ts";
+import { viewOf } from "../lib/verse-view.ts";
 
-const boxes = themes.flatMap(writtenBoxes);
+// The verse shown first is the Gita's best-known: 2.47, with every layer a reader will meet.
+const verse = viewOf("2.47");
 
-// The verse on this page is the one that the first lesson teaches, 2.47.
-const lesson = boxes[0].lessons[0];
-const verse = versesIn(2).find((record) => record.id === lesson.verse)!;
-const besant = verse.translations.find((translation) => translation.source === "besant-1922")!;
+// "When my mind feels restless" reads as "My mind feels restless" in a short list.
+const shortQuestion = (question: string) => {
+  const rest = question.replace(/^When /, "").replace(/^I am /, "I’m ");
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+};
 
 export default function HomePage() {
   return (
     <main className="home">
-      <KeepGoing />
+      <ContinueStrip />
 
-      <section className="hero lotus">
-        {/* The Gita's name. Its top stroke runs on as the line that the page hangs from. */}
-        <p className="hero-name" lang="sa" aria-hidden="true">
-          <span>भगवद्गीता</span>
-        </p>
+      <section className="hero">
         <div className="hero-words">
-          <h1>Read the Bhagavad Gita. You don’t need to know anything first.</h1>
-          <div>
-            <p className="story">
-              Two armies are about to fight. Arjuna sees his own family on both sides and can’t go on. He turns to
-              Krishna, his charioteer, and asks what is right. Their conversation is the Gita.
-            </p>
-            <div className="buttons">
-              <a href={FIRST_LESSON} className="main-button">
-                Start with one verse
-              </a>
-              <Link href="/chapters" className="other-button">
-                See the 18 chapters
-              </Link>
-            </div>
+          <h1>Some questions are timeless. The Gita explores many of them.</h1>
+          <p className="story">
+            Discover its ideas, understand the verses and explore what they might mean in your life. One thought at a
+            time.
+          </p>
+          <div className="buttons">
+            <Link href="/explore" className="main-button">
+              Start exploring
+            </Link>
+            <Link href="/chapters/1" className="other-button">
+              Read the Gita from Chapter 1
+            </Link>
           </div>
-        </div>
-      </section>
-
-      <section>
-        <h2>Here’s one thing Krishna tells him</h2>
-        <div className="first-verse">
-          <div className="lotus">
-            <p className="sanskrit" lang="sa">
-              {verse.sanskrit.text.split("\n").map((line) => (
-                <span key={line}>{line}</span>
+          <div className="hero-questions">
+            <p className="small">Or start with something on your mind</p>
+            <ul>
+              {questions.slice(0, 3).map((q) => (
+                <li key={q.slug}>
+                  <a href={`/explore/${q.slug}`}>
+                    <Emblem name={q.mark} size={20} />
+                    {shortQuestion(q.question)}
+                  </a>
+                </li>
               ))}
-            </p>
-            <p className="english">{besant.text}</p>
-            <p className="small">Verse {verse.id}, in Annie Besant’s English</p>
+            </ul>
           </div>
-          <div className="leaf">
-            <p className="small">In our words</p>
-            <p className="lead">{lesson.meaning.lead}</p>
-            <p>{lesson.meaning.rest}</p>
-            <a className="text-link" href={`/chapters/${verse.id.replace(".", "#")}`}>
-              Read it in its chapter
-            </a>
-          </div>
+          <p className="small hero-note">
+            No sign-up, and no Sanskrit needed. Every verse comes with an English translation, and one verse is enough
+            for a first visit.
+          </p>
         </div>
+
+        <figure className="hero-verse">
+          <p className="small">Verse 2.47, the Gita’s best-known line</p>
+          <p className="sanskrit" lang="sa">
+            {verse.sanskrit.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </p>
+          <p className="iast" lang="sa-Latn">
+            {verse.iast.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </p>
+          <blockquote className="english">{verse.english}</blockquote>
+          <figcaption className="small">Krishna to Arjuna. English by Annie Besant, 1922.</figcaption>
+          {verse.ours && (
+            <div className="ours">
+              <p className="small">Our plain explanation, an interpretation</p>
+              <p className="lead">{verse.ours.lead}</p>
+              <a className="text-link" href="/chapters/2#47">
+                See where it comes in
+              </a>
+            </div>
+          )}
+        </figure>
       </section>
 
-      <div className="side-by-side">
-        <section>
-          <h2>What are you facing?</h2>
-          <p>Five short lessons on each. We’re writing more.</p>
-          <ul className="stack">
-            {boxes.map((box) => (
-              <li key={box.slug}>
-                <BoxLink slug={box.slug} title={box.title} lessons={box.lessons.length} />
-              </li>
-            ))}
-          </ul>
-        </section>
+      <section className="home-questions" aria-labelledby="questions">
+        <h2 id="questions">Start from a question</h2>
+        <p>A few verses for each. They don’t promise an answer; they give you a way to look at it.</p>
+        <ul className="question-list">
+          {questions.map((q) => (
+            <li key={q.slug}>
+              <a href={`/explore/${q.slug}`}>
+                <Emblem name={q.mark} size={36} />
+                <span>
+                  <strong>{q.question}</strong>
+                  <span className="small">{q.verses.length} verses</span>
+                </span>
+                <PathState verses={q.verses} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <section>
-          <h2>How a lesson works</h2>
-          <ol className="steps">
-            <li>Start from a real situation.</li>
-            <li>Read the verse.</li>
-            <li>See what it means.</li>
-            <li>Read it again, on your own.</li>
-          </ol>
-        </section>
-      </div>
-
-      <section className="leaf">
-        <div className="whole-book">
-          <h2>Read the whole book</h2>
-          <p>All 701 verses in 18 chapters, in Sanskrit and English. The site remembers where you stopped.</p>
-          <Link href="/chapters/1" className="main-button">
-            Begin at chapter 1
+      <section className="home-ideas" aria-labelledby="ideas">
+        <h2 id="ideas">Or follow one of its ideas</h2>
+        <ul className="concept-chips large">
+          {concepts.map((c) => (
+            <li key={c.slug}>
+              <a href={`/explore/${c.slug}`}>
+                <Emblem name={c.mark} size={22} />
+                {c.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <Link href="/explore" className="text-link">
+            See how the ideas connect
+          </Link>{" "}
+          <span className="small">or</span>{" "}
+          <Link href="/chapters" className="text-link">
+            browse all 18 chapters
           </Link>
-        </div>
-        <Book chapters={chapters} />
+        </p>
       </section>
 
       <section className="good-to-know">
         <h2>Good to know</h2>
         <p>
-          It’s free, with no login. Your progress stays in this browser. The English is Annie Besant’s, from 1922. Lines
-          marked “in our words” are ours.
+          It’s free, with no login. The Sanskrit and transliteration come from the verse records we’ve checked, and the
+          English is Annie Besant’s, from 1922. Anything marked as ours, like a plain explanation, is our
+          interpretation, not scripture.
         </p>
-        <div>
-          <a href={FIRST_LESSON} className="main-button">
-            Start with one verse
-          </a>
-          <ResetAll />
-        </div>
+        <ResetAll />
       </section>
     </main>
   );

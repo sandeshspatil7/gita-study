@@ -5,7 +5,6 @@
 import type { Metadata } from "next";
 import { Lessons, type LessonVerse } from "../../components/Lessons.tsx";
 import sources from "../../data/sources.json";
-import { themes, writtenBoxes } from "../../data/themes.ts";
 import { fearOfFailure } from "../../data/topics/fear-of-failure.ts";
 import verses from "../../data/verses.json";
 import type { VerseRecord } from "../../scripts/verse-record.ts";
@@ -34,11 +33,10 @@ function lessonVerse(id: string): LessonVerse {
 }
 
 export default function FearOfFailurePage() {
-  const theme = themes.find((t) => writtenBoxes(t).includes(fearOfFailure))!;
   return (
     <Lessons
       topic={fearOfFailure}
-      theme={{ href: `/themes/${theme.slug}`, title: theme.title }}
+      theme={{ href: "/explore/worry-about-outcomes", title: "Explore" }}
       verses={fearOfFailure.lessons.map((lesson) => lessonVerse(lesson.verse))}
     />
   );
