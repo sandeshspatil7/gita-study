@@ -1,178 +1,72 @@
 /* The friendly layer. It sits on top of globals.css and changes how the site feels, not how it works.
-   Light paper, one accent for what you can tap, and three soft tints from the same family
-   so questions and ideas get colour without clashing. Round corners, pill buttons, more air.
+   Warm stone paper, near-black ink and one burnt-amber accent for what you can tap,
+   with a dark sunset band at the top of the home page. Round corners, pill buttons, more air.
    Our headings are in Fraunces with soft corners. The Gita's own words stay in Literata and Tiro, calm as before.
    Small, quick feedback when you save or finish a verse. Nothing moves on its own, and reduced motion is respected. */
 
 /* 1. Colours
 
-   Each palette is one matched set: a paper, one accent for what you can tap,
-   and three soft tints that sit next to the accent. Questions and ideas take
-   the three tints in turn. Peacock is the default; the other two are only for
-   comparing on the preview. */
+   One set, taken from the look Sandesh pointed to: warm stone paper, near-black ink,
+   quiet stone chips, and one burnt-amber accent for what you can tap. The home hero is a
+   dark warm band with a soft sunset glow. Colour is used sparingly; the Gita's words sit on plain cards. */
 
-/* Peacock */
 :root {
-  --paper: #fbf9f4;
-  --raised: #ffffff;
-  --ink: #14232c;
-  --quiet: #46555e;
-  --rule: #dde3e3;
-  --accent: #0a6b94;
+  --paper: #f5f3ef;
+  --raised: #fbfaf7;
+  --ink: #1c1917;
+  --quiet: #57534e;
+  --rule: #e2ded8;
+  --accent: #9a5208;
   --accent-ink: #ffffff;
-  --tint: #cfe8f2;
-  --good: #1f6b45;
-  --good-tint: #cdeedb;
-  --sky: #cce4f7;
-  --sky-ink: #0c467a;
-  --lotus: #fbe0a1;
-  --lotus-ink: #5e4100;
-  --leaf: #bfe9e2;
-  --leaf-ink: #0a5650;
-  --sun: #fbe0a1;
-  --sun-ink: #5e4100;
-  --sand: #fbe0a1;
-  --sand-ink: #5e4100;
-  --lilac: #cce4f7;
-  --lilac-ink: #0c467a;
+  --tint: #f3e6d3;
+  --good: #9a5208;
+  --good-tint: #f3e6d3;
+  --chip-bg: #ebe8e3;
+  --chip-line: #d6d1ca;
+  --gold: #e3a54a;
+  --night: #140c07;
+  --night-ink: #f5efe6;
+
+  /* The old family colours all point at the same quiet stone, so nothing clashes */
+  --sky: var(--chip-bg);
+  --sky-ink: var(--accent);
+  --lotus: var(--chip-bg);
+  --lotus-ink: var(--accent);
+  --leaf: var(--chip-bg);
+  --leaf-ink: var(--accent);
+  --sun: var(--chip-bg);
+  --sun-ink: var(--accent);
+  --lilac: var(--chip-bg);
+  --lilac-ink: var(--accent);
+  --sand: var(--chip-bg);
+  --sand-ink: var(--accent);
 }
 
 :root[data-theme="dark"] {
-  --paper: #0f1a20;
-  --raised: #172730;
-  --ink: #ecf4f7;
-  --quiet: #a9bcc5;
-  --rule: #28414d;
-  --accent: #5fd0f0;
-  --accent-ink: #0f1a20;
-  --tint: #123a4c;
-  --good: #7fe0aa;
-  --good-tint: #12392a;
-  --sky: #123a57;
-  --sky-ink: #a8d8ff;
-  --lotus: #3d3110;
-  --lotus-ink: #ffd479;
-  --leaf: #0f3f3a;
-  --leaf-ink: #77e6d6;
-  --sun: #3d3110;
-  --sun-ink: #ffd479;
-  --sand: #3d3110;
-  --sand-ink: #ffd479;
-  --lilac: #123a57;
-  --lilac-ink: #a8d8ff;
+  --paper: #0e0c0a;
+  --raised: #1a1714;
+  --ink: #f2efe9;
+  --quiet: #a8a29e;
+  --rule: #2c2824;
+  --accent: #e3a54a;
+  --accent-ink: #1c1208;
+  --tint: #2a2014;
+  --good: #e3a54a;
+  --good-tint: #2a2014;
+  --chip-bg: #1c1a17;
+  --chip-line: #3a3530;
+  --night: #0b0806;
 }
 
-/* Lotus */
-:root[data-palette="lotus"] {
-  --paper: #fdf8f6;
-  --raised: #ffffff;
-  --ink: #2a1626;
-  --quiet: #5e4559;
-  --rule: #f0dde2;
-  --accent: #ad2259;
-  --accent-ink: #ffffff;
-  --tint: #fbd5e3;
-  --good: #1f6b45;
-  --good-tint: #cdeedb;
-  --sky: #fbd0df;
-  --sky-ink: #871945;
-  --lotus: #fdd6be;
-  --lotus-ink: #7a3510;
-  --leaf: #e2d2f6;
-  --leaf-ink: #4a2a7d;
-  --sun: #fdd6be;
-  --sun-ink: #7a3510;
-  --sand: #fdd6be;
-  --sand-ink: #7a3510;
-  --lilac: #fbd0df;
-  --lilac-ink: #871945;
-}
-
-:root[data-palette="lotus"][data-theme="dark"] {
-  --paper: #1b1118;
-  --raised: #281923;
-  --ink: #f8ecf3;
-  --quiet: #c9aebf;
-  --rule: #45293a;
-  --accent: #ff86b4;
-  --accent-ink: #1b1118;
-  --tint: #4a1a32;
-  --good: #7fe0aa;
-  --good-tint: #12392a;
-  --sky: #4a1a32;
-  --sky-ink: #ffa8ca;
-  --lotus: #45281a;
-  --lotus-ink: #ffbf94;
-  --leaf: #33234f;
-  --leaf-ink: #cfb4ff;
-  --sun: #45281a;
-  --sun-ink: #ffbf94;
-  --sand: #45281a;
-  --sand-ink: #ffbf94;
-  --lilac: #4a1a32;
-  --lilac-ink: #ffa8ca;
-}
-
-/* Sage */
-:root[data-palette="sage"] {
-  --paper: #f9f8f2;
-  --raised: #ffffff;
-  --ink: #18241b;
-  --quiet: #4a5a4d;
-  --rule: #dde3d6;
-  --accent: #226a3f;
-  --accent-ink: #ffffff;
-  --tint: #cdeccf;
-  --good: #226a3f;
-  --good-tint: #cdeccf;
-  --sky: #c8ebcd;
-  --sky-ink: #1a5230;
-  --lotus: #f9d2bd;
-  --lotus-ink: #7a3416;
-  --leaf: #ecea9f;
-  --leaf-ink: #4f4b00;
-  --sun: #f7e3a3;
-  --sun-ink: #5e4500;
-  --sand: #f7e3a3;
-  --sand-ink: #5e4500;
-  --lilac: #c8ebcd;
-  --lilac-ink: #1a5230;
-}
-
-:root[data-palette="sage"][data-theme="dark"] {
-  --paper: #111811;
-  --raised: #1a251b;
-  --ink: #edf4ea;
-  --quiet: #adbea9;
-  --rule: #2c3d2c;
-  --accent: #7fe0a0;
-  --accent-ink: #111811;
-  --tint: #163f24;
-  --good: #7fe0a0;
-  --good-tint: #163f24;
-  --sky: #163f24;
-  --sky-ink: #93ecb0;
-  --lotus: #47291a;
-  --lotus-ink: #ffbf98;
-  --leaf: #3a3a12;
-  --leaf-ink: #e6e07a;
-  --sun: #3f3212;
-  --sun-ink: #ffd47a;
-  --sand: #3f3212;
-  --sand-ink: #ffd47a;
-  --lilac: #163f24;
-  --lilac-ink: #93ecb0;
-}
-
-/* Shape and depth, shared by every palette. The shadow takes the accent's colour. */
+/* Shape and depth. A soft, warm shadow. */
 :root {
-  --radius: 14px;
-  --card-radius: 22px;
-  --lift: 0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent), 0 12px 30px -18px color-mix(in srgb, var(--accent) 40%, transparent);
+  --radius: 12px;
+  --card-radius: 18px;
+  --lift: 0 1px 0 rgb(28 25 23 / 4%), 0 18px 40px -24px rgb(28 25 23 / 30%);
 }
 
 :root[data-theme="dark"] {
-  --lift: 0 1px 0 rgb(0 0 0 / 30%), 0 14px 30px -18px rgb(0 0 0 / 60%);
+  --lift: 0 1px 0 rgb(0 0 0 / 40%), 0 18px 40px -24px rgb(0 0 0 / 70%);
 }
 
 /* The paper grain from before is too formal for this look. */
@@ -815,277 +709,196 @@ details.layer summary {
   background: var(--raised);
 }
 
-/* 15. Bolder: colour you can feel, scripture still calm */
+/* 15. The reference look: quiet stone everywhere, amber only where you act */
 
-/* The continue strip in the accent itself */
-.home > .continue {
+/* Chips: stone with a thin line, amber on hover */
+.hero-questions a,
+.concept-chips a {
+  background: var(--chip-bg);
+  color: var(--ink);
+  border: 1px solid var(--chip-line);
+  box-shadow: none;
+  font-weight: 500;
+}
+
+.hero-questions a:hover,
+.concept-chips a:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-questions .emblem,
+.concept-chips .emblem {
+  color: var(--accent);
+}
+
+/* Buttons: the one place amber fills */
+.main-button,
+.path-next {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.main-button:hover,
+.path-next:hover {
   background: var(--accent);
   color: var(--accent-ink);
+  filter: brightness(1.06);
 }
 
-.home > .continue :is(h2, p, a:not(.main-button):not(.concept-chips a)) {
-  color: var(--accent-ink);
-}
-
-.home > .continue .main-button,
-.home > .continue .main-button:hover {
+.other-button {
   background: var(--raised);
-  color: var(--accent);
-  border-color: transparent;
+  border: 1px solid var(--chip-line);
+  color: var(--ink);
 }
 
-/* The hero sits on a band of the accent's tint, so the white verse card stands out */
+/* The home hero: a dark warm band with a sunset glow, like the evening before the battle */
 .home .hero {
-  background: var(--tint);
+  background:
+    radial-gradient(ellipse 60% 70% at 78% 62%, rgb(214 120 52 / 55%), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 70% 100%, rgb(120 60 24 / 45%), transparent 75%),
+    var(--night);
+  color: var(--night-ink);
 }
 
-.hero-questions a {
+.home .hero .hero-words :is(h1, .story, .small, .hero-note) {
+  color: var(--night-ink);
+}
+
+.home .hero .hero-words :is(.story, .small, .hero-note) {
+  opacity: 0.86;
+}
+
+.home .hero .main-button,
+.home .hero .main-button:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1c1208;
+}
+
+.home .hero .other-button,
+.home .hero .other-button:hover {
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(245 239 230 / 30%);
+  color: var(--night-ink);
+}
+
+.home .hero .hero-questions a {
+  background: rgb(255 255 255 / 7%);
+  border-color: rgb(245 239 230 / 22%);
+  color: var(--night-ink);
+}
+
+.home .hero .hero-questions a:hover {
+  background: rgb(227 165 74 / 18%);
+  border-color: var(--gold);
+  color: var(--night-ink);
+}
+
+.home .hero .hero-questions .emblem {
+  color: var(--gold);
+}
+
+/* The drawing, in gold lines on the dark band */
+.home .hero .hero-art .line {
+  stroke: var(--night-ink);
+}
+
+.home .hero .hero-art .thin {
+  stroke: rgb(245 239 230 / 60%);
+}
+
+.home .hero .hero-art .blob {
+  fill: rgb(227 165 74 / 16%);
+}
+
+.home .hero .hero-art .page-fill {
+  fill: rgb(255 255 255 / 6%);
+}
+
+.home .hero .hero-art :is(.feather, .lamp-fill) {
+  fill: rgb(227 165 74 / 28%);
+  stroke: var(--gold);
+}
+
+.home .hero .hero-art :is(.eye, .flame) {
+  fill: var(--gold);
+}
+
+/* The verse card on the hero stays a calm page */
+.hero-verse {
   background: var(--raised);
-  box-shadow: inset 0 0 0 2px var(--chip, var(--sky));
+  color: var(--ink);
+  border: 1px solid var(--rule);
 }
 
 .hero-verse .ours {
   background: var(--tint);
 }
 
-/* Idea cards filled with their colour, the mark on a white circle */
-.idea-cards a {
-  background: var(--chip, var(--sky));
-}
-
-.idea-cards a:hover {
-  background: var(--chip, var(--sky));
-}
-
-.idea-cards .emblem {
-  background: var(--raised);
-}
-
-/* The Explored pill keeps a white ground on coloured tiles */
-:is(.question-list, .idea-cards) .idea-state {
-  background: var(--raised);
-}
-
-/* Buttons a touch heavier */
-.main-button,
-.path-next {
-  font-weight: 700;
-}
-
-/* 16. Loud: full colour for the parts you tap, white cards for the Gita's words.
-   --deep is the hero band, --b1 to --b3 fill tiles and cards. White text on all of them passes AA. */
-
-:root {
-  --deep: #0b5f8a;
-  --b1: #1565c0;
-  --b2: #00796b;
-  --b3: #a35400;
-}
-
-:root[data-palette="lotus"] {
-  --deep: #a3174f;
-  --b1: #c2185b;
-  --b2: #bf360c;
-  --b3: #6a1b9a;
-}
-
-:root[data-palette="sage"] {
-  --deep: #1f5f36;
-  --b1: #2e7d32;
-  --b2: #b3400a;
-  --b3: #5f6300;
-}
-
-:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(3n + 1) {
-  --bold: var(--b1);
-}
-
-:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(3n + 2) {
-  --bold: var(--b2);
-}
-
-:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(3n) {
-  --bold: var(--b3);
-}
-
-/* The hero: a deep colour band with white words */
-.home .hero {
-  background: var(--deep);
-}
-
-.home .hero .hero-words :is(h1, .story, .small, .hero-note) {
-  color: #ffffff;
-}
-
-.home .hero .hero-words .story,
-.home .hero .hero-words .small {
-  opacity: 0.92;
-}
-
-.home .hero .main-button,
-.home .hero .main-button:hover {
-  background: #ffffff;
-  color: var(--deep);
-  border-color: #ffffff;
-}
-
-.home .hero .other-button,
-.home .hero .other-button:hover {
-  background: transparent;
-  color: #ffffff;
-  border: 2px solid #ffffff;
-}
-
-.home .hero .hero-art {
-  padding: 0.75rem;
-  border-radius: 28px;
-  background: var(--raised);
-}
-
-.home .hero .hero-questions a,
-.home .hero .hero-questions a:hover {
-  background: #ffffff;
-  box-shadow: none;
-  color: var(--bold);
-  font-weight: 700;
-}
-
-/* The continue strip in the second colour */
+/* Continue strip: a plain card with a thin line */
 .home > .continue {
-  background: var(--b2);
+  background: var(--raised);
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 
-.home > .continue :is(h2, p, a:not(.main-button):not(.concept-chips a)) {
-  color: #ffffff;
-}
-
-.home > .continue .main-button,
-.home > .continue .main-button:hover {
-  color: var(--b2);
-}
-
-.continue .concept-chips a,
-.continue .concept-chips a:hover {
-  background: #ffffff;
-  color: var(--b2);
-}
-
-/* Question tiles and idea cards: full colour, white words, the mark on a white circle */
+/* Question tiles and idea cards: plain raised cards, the mark in an amber-tinted circle */
 .question-list a,
 .question-list li:last-child a,
 .home-questions .question-list li:nth-last-child(2) a,
 .explore .question-list li:nth-last-child(2) a,
-.question-list a:hover,
-.idea-cards a,
-.idea-cards a:hover {
-  background: var(--bold, var(--b1));
-  color: #ffffff;
+.idea-cards a {
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  color: var(--ink);
 }
 
-:is(.question-list, .idea-cards) a :is(strong, span, p, small),
-.question-list a:hover strong {
-  color: #ffffff;
+.question-list a:hover,
+.idea-cards a:hover {
+  background: var(--raised);
+  border-color: var(--accent);
+}
+
+.question-list a:hover strong,
+.idea-cards a:hover strong {
+  color: var(--accent);
 }
 
 :is(.question-list, .idea-cards) .emblem {
-  background: #ffffff;
-  color: var(--bold, var(--b1));
-}
-
-:is(.question-list, .idea-cards) .idea-state {
-  background: #ffffff;
-  color: var(--bold, var(--b1));
-  font-weight: 700;
-}
-
-/* Home idea chips: full colour pills */
-.home-ideas .concept-chips a,
-.home-ideas .concept-chips a:hover {
-  background: var(--bold, var(--b1));
-  color: #ffffff;
-  font-weight: 700;
-}
-
-/* Section headings take the accent */
-.home > section > h2,
-.explore h2 {
-  color: var(--deep);
-}
-
-:root[data-theme="dark"] .home > section > h2,
-:root[data-theme="dark"] .explore h2 {
+  background: var(--tint);
   color: var(--accent);
 }
 
-/* The path: done steps and the Next button in full colour */
-.path-next,
-.path-next:hover {
-  background: var(--deep);
-  color: #ffffff;
+:is(.question-list, .idea-cards) .idea-state,
+.idea-state,
+.explored-pill {
+  background: var(--tint);
+  color: var(--accent);
 }
 
-/* 14. Preview only: a small bar to compare the colour sets */
-.palette-switch {
-  position: fixed;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.375rem 0.5rem 0.375rem 0.875rem;
-  border-radius: 999px;
-  background: var(--raised);
-  box-shadow: var(--lift), 0 0 0 1px var(--rule);
-  font-family: var(--font-text), sans-serif;
-  font-size: 0.875rem;
+/* The map: stone circles, amber for ideas you've started */
+.concept-map circle {
+  fill: var(--chip-bg);
+  stroke: var(--chip-line);
+}
+
+/* Saved verse: amber, not pink */
+.save-button.kept {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Small notes in stone */
+.missing {
+  background: var(--chip-bg);
   color: var(--quiet);
 }
 
-.palette-switch button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.25rem 0.75rem 0.25rem 0.375rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-}
-
-.palette-switch button[aria-pressed="true"] {
+.next-path {
   background: var(--tint);
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.palette-switch i {
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-}
-
-.palette-switch [data-swatch="peacock"] i {
-  background: conic-gradient(#0a6b94 0 50%, #bfe9e2 0 75%, #fbe0a1 0);
-}
-
-.palette-switch [data-swatch="lotus"] i {
-  background: conic-gradient(#ad2259 0 50%, #fdd6be 0 75%, #e2d2f6 0);
-}
-
-.palette-switch [data-swatch="sage"] i {
-  background: conic-gradient(#226a3f 0 50%, #f9d2bd 0 75%, #ecea9f 0);
-}
-
-@media (max-width: 40rem) {
-  .palette-switch span {
-    display: none;
-  }
-
-  .palette-switch {
-    left: 0.5rem;
-    bottom: 0.5rem;
-  }
 }
