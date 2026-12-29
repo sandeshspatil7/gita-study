@@ -1,27 +1,67 @@
-/* 1. Colours. Black ink on white paper, or white ink on black paper at night.
-   Blue belongs to Krishna, and to what the reader has finished. Yellow means "in our words". */
+/* The look: everything hangs from a line.
+   Devanagari letters hang from a stroke along their top. Here, so does the whole page:
+   shapes have a flat, heavy top and round only at the bottom.
+
+   Two colours carry meaning. Lotus holds the Gita's own words. Leaf holds ours. */
+
+/* 1. Colours, for day and night */
 
 :root {
-  --paper: #ffffff;
-  --ink: #111111;
-  --quiet: #595959;
-  --line: #c4c4c4;
-  --blue: #548ff2;
-  --yellow: #ffe14a;
-  --button: var(--ink);
-  --button-text: var(--paper);
+  --paper: #fffafa;
+  --ink: #0d3b36;
+  --quiet: #4c6662;
+  --hairline: #e3d3d5;
+  --stroke: #0d3b36; /* the line things hang from */
+  --lotus: #f6bfca;
+  --lotus-soft: #fce6ea;
+  --leaf: #0d4a43;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --paper: #111111;
-  --ink: #ffffff;
-  --quiet: #bdbdbd;
-  --line: #4a4a4a;
+  --paper: #071f1d;
+  --ink: #f8e9eb;
+  --quiet: #a9c0bc;
+  --hairline: #21443f;
+  --stroke: #f2a9b8;
+  --lotus: #4b2733;
+  --lotus-soft: #2b2429;
+  --leaf: #0f463f;
   color-scheme: dark;
 }
 
+/* Inside a coloured block, the same names point to colours that suit it. */
+.lotus {
+  --quiet: #3d5552;
+  --hairline: #d9929f;
+  --paper: var(--lotus);
+  background: var(--lotus);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .lotus {
+  --quiet: #dcbfc6;
+  --hairline: #7a4757;
+}
+
+.leaf {
+  --paper: var(--leaf);
+  --ink: #fff1f3;
+  --quiet: #bcd3cf;
+  --hairline: #3b716a;
+  --raised: #1c5b53;
+  --stroke: #f6bfca;
+  background: var(--leaf);
+  color: var(--ink);
+}
+
 /* 2. Basics */
+
+:root {
+  --thick: 6px;
+  --round: 0 0 14px 14px;
+  --edge: 1.25rem; /* the space at the sides of the screen */
+}
 
 * {
   box-sizing: border-box;
@@ -31,8 +71,32 @@
 body {
   background: var(--paper);
   color: var(--ink);
-  font: 700 1.125rem/1.5 var(--font-text), sans-serif;
+  font:
+    400 1.125rem/1.6 var(--font-text),
+    sans-serif;
   -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading), serif;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 2.1rem;
+  line-height: 1.12;
+}
+
+h2 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+/* Headings are focused by code, to help screen readers. They need no outline. */
+h1:focus {
+  outline: none;
 }
 
 button {
@@ -46,46 +110,77 @@ button {
 
 a {
   color: inherit;
+  text-underline-offset: 4px;
+}
+
+a:hover,
+.back:hover {
+  text-decoration: underline;
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
-/* Headings are focused by code, to help screen readers. They need no outline. */
-h1:focus {
-  outline: none;
-}
-
 .small {
-  font-size: 0.9375rem;
-  line-height: 1.45;
+  font-size: 1rem;
+  line-height: 1.5;
   color: var(--quiet);
 }
 
-.main-button {
-  display: block;
-  width: 100%;
-  padding: 1.05rem 1rem;
-  background: var(--button);
-  color: var(--button-text);
-  font: 400 1.15rem/1.2 var(--font-poster), sans-serif;
-  text-align: center;
+.only-for-screen-readers {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.page {
+  padding: 1.25rem var(--edge) 3.5rem;
+}
+
+/* 3. The menu */
+
+.site-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  padding: 0.5rem var(--edge);
+}
+
+.site-name {
+  flex: 1;
+  padding: 0.4rem 0;
+  font:
+    400 1.35rem/1.3 var(--font-heading),
+    serif;
   text-decoration: none;
 }
 
-/* Things that belong to one version only. */
-:root[data-theme="light"] .only-night,
-:root[data-theme="dark"] .only-day {
-  display: none;
+/* On a phone the links get a line of their own. */
+.site-menu nav {
+  display: flex;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.site-menu nav a {
+  padding: 0.5rem 0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-menu nav a:hover {
+  text-decoration: underline;
 }
 
 .theme-button {
-  flex: none;
   min-height: 44px;
   font-size: 1rem;
-  }
+}
 
 .theme-button span {
   display: flex;
@@ -98,182 +193,240 @@ h1:focus {
   height: 18px;
 }
 
-.only-for-screen-readers {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+/* The button names the version you will get, so only one name shows. */
+:root[data-theme="light"] .only-night,
+:root[data-theme="dark"] .only-day {
+  display: none;
 }
 
-/* 3. Frames, speech bubbles, caption boxes and progress panels */
+/* 4. Buttons and links */
 
-.frame {
-  border: 4px solid var(--ink);
-}
-
-/* Only the verses go in a bubble. */
-.bubble {
-  padding: 0.9rem 1rem;
-  border: 4px solid #111;
-  border-radius: 2.6rem;
-  background: #fff;
-  color: #111;
-  text-align: center;
-  line-height: 1.35;
-}
-
-.bubble cite {
+.main-button,
+.other-button {
   display: block;
-  margin-top: 0.3rem;
-  font-size: 0.9375rem;
-  font-style: normal;
-}
-
-:root[data-theme="dark"] .bubble {
-  border-color: #fff;
-}
-
-.caption {
-  padding: 0.5rem 0.8rem;
-  border: 4px solid #111;
-  background: #fff;
-  color: #111;
-  line-height: 1.35;
-}
-
-.ours {
-  background: var(--yellow);
-  color: #111;
-}
-
-.panels {
-  display: flex;
-  gap: 5px;
-}
-
-.panel {
-  display: block;
-  width: 22px;
-  height: 28px;
-  border: 3px solid var(--ink);
-}
-
-.panel-done {
-  background: var(--blue);
-}
-
-/* In a lesson, each panel is a link, with room around it for a thumb. */
-.lesson-moves .panels {
-  gap: 0;
-}
-
-.panels a {
-  display: grid;
-  justify-items: center;
-  width: 38px;
-  padding: 0.5rem 0 0.2rem;
-  font-size: 0.875rem;
+  width: 100%;
+  padding: 0.85rem 1.5rem 0.95rem;
+  border: 2px solid var(--ink);
+  border-top-width: var(--thick);
+  border-radius: var(--round);
+  font-weight: 700;
   line-height: 1.3;
-  color: var(--quiet);
+  text-align: center;
   text-decoration: none;
 }
 
-.panels a:hover span:last-child {
+.main-button {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.buttons {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.text-link {
+  display: block;
+  width: fit-content;
+  padding: 0.6rem 0;
   text-decoration: underline;
 }
 
-.panels [aria-current] {
-  color: var(--ink);
+/* 5. The home page */
+
+.home section {
+  padding: 2.5rem var(--edge);
 }
 
-.panels [aria-current] .panel {
-  transform: translateY(-5px);
+.home h2 + p {
+  margin-top: 0.75rem;
 }
 
-/* 4. Titles, and the button back to where you stopped */
+.home .hero {
+  padding-top: 2.25rem;
+  overflow: hidden;
+}
 
-.poster {
-  font: 400 2.1rem/1.12 var(--font-poster), sans-serif;
+/* The line sits exactly over the top stroke of the letters. Both are measured from the letter size. */
+.hero-name {
+  position: relative;
+  margin-inline: calc(-1 * var(--edge));
+  padding-left: var(--edge);
+  font:
+    400 24vw/1 var(--font-heading),
+    serif;
+  white-space: nowrap;
+}
+
+.hero-name::before {
+  content: "";
+  position: absolute;
+  inset: 0.218em 0 auto;
+  height: max(0.034em, 4px);
+  background: currentColor;
+  transform-origin: left;
+}
+
+.hero-words {
+  margin-top: 1.5rem;
+}
+
+.hero-words p {
+  margin-top: 0.9rem;
+}
+
+/* Once, on arrival: the line is drawn, then the name comes down from it. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name::before {
+    animation: draw 0.7s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+
+  .hero-name span {
+    display: inline-block;
+    animation: hang 0.6s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hang {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 -20% 0);
+  }
+}
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  margin-top: 1.25rem;
+  padding: 0;
+  border-top: var(--thick) solid var(--stroke);
+}
+
+.steps li {
+  counter-increment: step;
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.6rem 0;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.steps li::before {
+  content: counter(step);
+  min-width: 1.6rem;
+  font:
+    400 2.2rem/1 var(--font-heading),
+    serif;
+}
+
+.story {
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+/* One verse on lotus, and our words for it on leaf. */
+.first-verse {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.first-verse > div {
+  padding: 1.25rem;
+  border-top: var(--thick) solid var(--stroke);
+  border-radius: var(--round);
+}
+
+.first-verse .sanskrit {
+  margin-top: 0;
+}
+
+.lead {
+  margin: 0.25rem 0 0.5rem;
+  font:
+    400 1.7rem/1.2 var(--font-heading),
+    serif;
   text-wrap: balance;
 }
 
+/* Each chapter is a hanging panel. */
+.book {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  padding: 0;
+}
+
+.book a {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  height: 100%;
+  padding: 0.75rem 1rem 0.9rem;
+  border-top: var(--thick) solid var(--stroke);
+  border-radius: var(--round);
+  background: var(--raised);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.book a:hover,
+.book a[aria-current] {
+  background: var(--stroke);
+  color: var(--leaf);
+}
+
+.book b {
+  font:
+    400 1.6rem/1.2 var(--font-heading),
+    serif;
+}
+
+.book strong,
+.chapters strong {
+  display: block;
+  font:
+    400 1.3rem/1.25 var(--font-heading),
+    serif;
+}
+
+.whole-book p {
+  margin: 0.75rem 0 1.25rem;
+}
+
+.good-to-know .main-button {
+  margin-top: 1.25rem;
+}
+
 .keep-going {
-  flex: 1;
-  max-width: 29rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.7rem 1rem;
-  border: 4px solid #111;
-  background: var(--yellow);
-  color: #111;
-  line-height: 1.3;
+  padding: 0.8rem var(--edge);
+  background: var(--lotus-soft);
   text-decoration: none;
 }
 
 .keep-going b {
   display: block;
-  font: 400 1.15rem/1.2 var(--font-poster), sans-serif;
 }
 
-.keep-going .panel {
-  border-color: #111;
-  width: 16px;
-  height: 22px;
-}
+/* 6. Topic and chapter lists */
 
-/* 5. Theme and chapter pages */
-
-.page {
-  min-height: 100svh;
-  padding: 0.75rem 1.5rem 2rem;
-}
-
-/* The way out, on every page but home. */
-.top-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 0.75rem;
-}
-
-.levels {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.4rem;
-  align-items: center;
-}
-
-.levels span {
-  color: var(--quiet);
-}
-
-.levels a {
-  padding: 0.6rem 0;
-    text-decoration: none;
-}
-
-.levels a:hover,
-.back:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.back {
-  min-height: 44px;
-  padding-right: 1rem;
-  }
-
-.back::before {
-  content: "‹ ";
-}
-
-.page .poster {
-  margin: 0.75rem 0 0.5rem;
+.poster + p {
+  margin-top: 0.5rem;
 }
 
 .stack {
@@ -281,7 +434,7 @@ h1:focus {
   padding: 0;
   margin-top: 1.25rem;
   display: grid;
-  gap: 0.6rem;
+  gap: 1rem;
 }
 
 .stack ~ .small {
@@ -293,99 +446,122 @@ h1:focus {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 64px;
-  padding: 0.8rem 1rem;
-  border: 4px solid var(--ink);
-  font: 400 1.2rem/1.2 var(--font-poster), sans-serif;
+  min-height: 84px;
+  padding: 1rem 1.25rem;
+  border-top: var(--thick) solid var(--stroke);
+  border-radius: var(--round);
+  background: var(--lotus);
+  font:
+    400 1.4rem/1.25 var(--font-heading),
+    serif;
   text-decoration: none;
 }
 
 .not-yet {
-  align-items: center;
-  border: 2px dashed var(--line);
+  border-top-color: var(--hairline);
+  background: var(--lotus-soft);
   color: var(--quiet);
 }
 
 .not-yet small {
-  white-space: nowrap;
-  padding: 0.2rem 1rem 0;
-  font: 700 0.9375rem/1 var(--font-text), sans-serif;
+  font:
+    400 1rem/1.3 var(--font-text),
+    sans-serif;
+}
+
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.levels a {
+  padding: 0.5rem 0;
 }
 
 .chapters {
   list-style: none;
   padding: 0;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
 }
 
 .chapters a {
   display: grid;
-  grid-template-columns: 2.75rem 1fr;
-  gap: 0.2rem 0.6rem;
-  padding: 0.9rem 0 0.7rem;
-  border-top: 2px solid var(--line);
-  line-height: 1.35;
+  grid-template-columns: 3.4rem 1fr;
+  align-content: start;
+  height: 100%;
+  padding: 0.75rem 0 0.5rem;
+  border-top: var(--thick) solid var(--stroke);
+  line-height: 1.4;
   text-decoration: none;
-}
-
-.chapters a:hover span:not(.small) {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .chapters b {
   grid-row: span 2;
-  font: 400 1.6rem/1.2 var(--font-poster), sans-serif;
+  font:
+    400 2.4rem/1 var(--font-heading),
+    serif;
 }
 
-.chapter .poster {
-  font-size: 2.6rem;
-}
-
-.chapter-line {
-  margin-bottom: 1.5rem;
-  font-size: 1.375rem;
-  line-height: 1.35;
+.chapters a:hover b {
+  text-decoration: none;
 }
 
 .jump {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-  gap: 4px;
-  padding: 0.25rem 0 1rem;
+  gap: 6px;
+  padding: 0.75rem 0 1rem;
 }
 
 .jump a {
   display: grid;
   place-items: center;
   height: 44px;
-  padding-top: 3px;
-  border: 2px solid var(--line);
+  border-top: 3px solid var(--stroke);
+  border-radius: 0 0 8px 8px;
+  background: var(--lotus-soft);
   text-decoration: none;
 }
 
-.jump a:hover {
-  border-color: currentColor;
+/* 7. A verse, in a lesson or in its chapter */
+
+.sanskrit {
+  margin: 1.25rem 0;
+  font:
+    400 1.6rem/1.65 var(--font-verse),
+    serif;
 }
 
-/* 6. One verse in its chapter. It shares its frame with the lesson below. */
-
-.reader-verse h1 {
-  margin-bottom: 0.75rem;
-    text-align: center;
+.sanskrit span {
+  display: block;
+  text-wrap: balance;
 }
-
-.reader-verse {
-  padding: 1.5rem 1.5rem 0;
-}
-
-.speaker {
-  }
 
 .english {
-  margin: 0.25rem 0 0.75rem;
-  font: 400 1.25rem/1.6 var(--font-verse), serif;
+  margin: 0.5rem 0;
+  font-size: 1.3rem;
+  line-height: 1.6;
   white-space: pre-line;
+}
+
+/* The words a reader tapped. */
+.english button,
+.english mark {
+  padding: 0.15rem 0.12rem;
+  border-radius: 0 0 5px 5px;
+  background: none;
+  color: inherit;
+}
+
+.english button[aria-pressed="true"],
+.english mark {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .edition-note summary {
@@ -395,200 +571,196 @@ h1:focus {
   cursor: pointer;
 }
 
-.text-link {
-  align-self: flex-start;
-  padding: 0.6rem 0;
-    text-underline-offset: 4px;
-}
-
-.skip {
-  align-self: center;
-  text-decoration: underline;
-}
-
 .turn {
-  margin-top: auto;
-  padding-top: 1rem;
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.6rem;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
 }
 
 .turn a:first-child {
   display: grid;
   place-items: center;
-  padding: 0.2rem 1.25rem 0;
-  border: 2px solid var(--line);
-    text-decoration: none;
+  padding: 0 1.25rem;
+  border-top: var(--thick) solid var(--stroke);
+  border-radius: var(--round);
+  background: var(--lotus-soft);
+  text-decoration: none;
 }
 
-/* 7. The lesson. Phone first: one column, one thing at a time. */
+/* 8. The lesson: two halves hanging from a line that grows with each step */
 
 .lesson {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+  padding: 0;
 }
 
-.lesson .top-bar {
-  padding: 0.75rem 1.5rem 0.5rem;
-  position: relative;
-  z-index: 1;
-}
-
-/* On a phone, Back and the panels get a line of their own. */
 .lesson-moves {
-  order: 1;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-/* The verse. On a phone it has the verse screen to itself. */
-.lesson-verse {
-  display: none;
-}
-
-[data-step="verse"] .lesson-verse {
-  flex: 1;
   display: grid;
-  align-content: center;
-  padding: 0.5rem 1.5rem 0;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 1rem;
+  padding: 0.25rem var(--edge) 0.75rem;
 }
 
-[data-step="verse"] .lesson-side {
-  flex: none;
+.lesson > .levels {
+  margin: 0;
+  padding: 0.25rem var(--edge) 0.5rem;
 }
 
-/* Our words, in the yellow box. */
-.meaning {
-  padding: 1rem;
-  border: 4px solid var(--ink);
+.lesson-moves .small {
+  grid-row: 2;
+  grid-column: 1 / -1;
 }
 
-.meaning .small,
-.meaning .honest-note {
-  color: #111;
+.back {
+  min-height: 44px;
+  padding-right: 1rem;
+  font-weight: 700;
+  text-align: left;
 }
 
-.sanskrit {
-  font: 400 1.6rem/1.6 var(--font-verse), serif;
-  text-align: center;
+.back::before {
+  content: "‹ ";
 }
 
-.sanskrit span {
-  display: block;
-  text-wrap: balance;
-}
-
-.lesson-side {
-  flex: 1;
+.panels {
   display: flex;
-  flex-direction: column;
-  padding: 1.5rem;
+  gap: 5px;
 }
 
-.lesson-side h1 {
-  font-size: 1.75rem;
-    line-height: 1.25;
-  text-wrap: pretty;
+/* One finished lesson fills one hanging stroke. */
+.panel {
+  display: block;
+  width: 14px;
+  height: 24px;
+  border: 2px solid var(--ink);
+  border-top-width: 5px;
+  border-radius: 0 0 6px 6px;
 }
 
-/* Screens with one line of text can say it louder. */
-[data-step="situation"] h1,
-[data-step="reply"] h1,
-[data-step="again"] h1,
-[data-step="done"] h1 {
-  font-size: 2rem;
-  line-height: 1.2;
+.panel-done {
+  background: var(--ink);
 }
 
-/* Buttons sit at the bottom, where the thumb is. */
-.lesson-side .main-button,
-.lesson-side .choices,
-.lesson-side .striker {
-  margin-top: auto;
+/* In a lesson, each stroke is a link, with room around it for a thumb. */
+.lesson-moves .panels {
+  gap: 0;
+  justify-self: end;
+}
+
+.panels a {
+  display: grid;
+  justify-items: center;
+  width: 38px;
+  padding: 0.5rem 0 0.2rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+.panels [aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.line {
+  height: 10px;
+  background: linear-gradient(var(--stroke), var(--stroke)) no-repeat var(--hairline);
+  background-size: var(--so-far, 100%) 100%;
+  transition: background-size 0.6s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.step-situation,
+.step-reply {
+  --so-far: 25%;
+}
+
+.step-verse {
+  --so-far: 50%;
+}
+
+.step-meaning {
+  --so-far: 75%;
+}
+
+.lesson-step > * {
+  padding: 1.75rem var(--edge);
+}
+
+.lesson-step h1 + p {
+  margin-top: 0.75rem;
+}
+
+.lesson-step > div > .main-button {
+  margin-top: 1.5rem;
+}
+
+.lesson-step > div > :first-child {
+  margin-top: 0;
 }
 
 .choices {
   display: grid;
-  gap: 0.6rem;
-  padding-top: 2rem;
+  gap: 0.75rem;
 }
 
 .choice {
-  padding: 0.9rem 1rem;
-  border: 3px solid var(--ink);
+  min-height: 44px;
+  padding: 0.9rem 1.25rem 1rem;
+  border-top: var(--thick) solid var(--stroke);
+  border-radius: var(--round);
+  background: var(--lotus-soft);
+  font-size: 1.2rem;
+  line-height: 1.4;
   text-align: left;
-  line-height: 1.35;
 }
 
-.choice:active {
-  background: var(--yellow);
-  border-color: var(--yellow);
-  color: #111;
+.choice:hover {
+  background: var(--lotus);
 }
 
-.your-pick {
-  margin-top: 1rem;
-  padding: 0.45rem 1rem;
-  background: var(--yellow);
-  color: #111;
-  align-self: flex-start;
+.ask {
+  font-weight: 700;
 }
 
-.rest {
-  margin-top: 1rem;
-  font-size: 1.1875rem;
+/* Our words, always on leaf, so they are never mistaken for the verse. */
+.ours {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border-top: var(--thick) solid var(--stroke);
+  border-radius: var(--round);
 }
 
-.honest-note {
-  margin-top: 1rem;
-  color: var(--quiet);
+.ours h1 {
+  margin: 0.25rem 0 0;
+  font-size: 1.7rem;
 }
 
-.lesson-side > .small {
-  margin-top: 1rem;
+.ours p + .small {
+  margin-top: 0.75rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* 8. Go deeper */
+/* 9. Go deeper */
 
 .deeper {
-  margin: 1.25rem 0 1.5rem;
-  border-block: 2px solid var(--line);
+  margin: 1.25rem 0;
+  border-block: 1px solid var(--hairline);
 }
 
 .deeper summary {
-  padding: 0.8rem 0 0.65rem;
-    cursor: pointer;
+  padding: 0.75rem 0;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .deeper h2 {
-  margin: 1rem 0 0.25rem;
-  font-size: 1rem;
-  }
-
-.deeper blockquote,
-.iast {
-  font-weight: 400;
-  font-family: var(--font-verse), serif;
-  line-height: 1.6;
+  margin: 1.1rem 0 0.25rem;
+  font-size: 1.2rem;
 }
 
 .iast {
   white-space: pre-line;
-}
-
-.deeper blockquote + .small {
-  margin-top: 0.5rem;
 }
 
 .chunks {
@@ -596,18 +768,19 @@ h1:focus {
   flex-wrap: wrap;
   gap: 0.25rem 0.9rem;
   margin: 0.25rem 0 0.5rem;
-  font: 400 1.35rem/1.5 var(--font-verse), serif;
+  font:
+    400 1.35rem/1.5 var(--font-verse),
+    serif;
 }
 
 .chunks button {
-  padding: 0.3rem 0;
+  padding: 0.3rem 0.1rem;
   border-bottom: 2px dotted var(--quiet);
 }
 
 .chunks button[aria-pressed="true"] {
-  background: var(--yellow);
-  color: #111;
-  border-bottom-style: solid;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .words {
@@ -617,8 +790,11 @@ h1:focus {
 }
 
 .words dt {
-  font-weight: 400;
   font-family: var(--font-verse), serif;
+}
+
+.words dd {
+  margin: 0;
 }
 
 .words dt span {
@@ -629,324 +805,7 @@ h1:focus {
   padding: 0.75rem 0 1rem;
 }
 
-/* 10. Laptop: the verse stays on the left, the lesson moves on the right. */
-
-@media (min-width: 900px) {
-  .poster,
-  .chapter .poster {
-    font-size: 3.4rem;
-  }
-
-  .page {
-    padding: 1.25rem clamp(2rem, 6vw, 6rem) 3rem;
-  }
-
-  /* The name on the left, the boxes on the right. */
-  .split {
-    display: grid;
-    grid-template: auto 1fr / 5fr 6fr;
-    column-gap: clamp(2.5rem, 7vw, 7rem);
-    align-items: center;
-  }
-
-  .split .top-bar {
-    grid-column: 1 / -1;
-  }
-
-  .chapters {
-    display: grid;
-    grid-template: repeat(9, auto) / 1fr 1fr;
-    grid-auto-flow: column;
-    column-gap: 4rem;
-  }
-
-  .chapter .main-button {
-    width: auto;
-    display: inline-block;
-    padding-inline: 2.5rem;
-  }
-
-  .reader-verse {
-    display: grid;
-    align-content: center;
-    padding: 1rem 3rem 4rem;
-  }
-
-  .reader .sanskrit {
-    margin: 0;
-    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
-  }
-
-  .english {
-    font-size: 1.4rem;
-  }
-
-  .turn {
-    margin-top: 0;
-  }
-
-  .lesson {
-    display: grid;
-    grid-template: auto 1fr / 1fr 1fr;
-  }
-
-  .lesson .top-bar {
-    grid-column: 1 / -1;
-    padding: 1.25rem 3rem 0.5rem;
-  }
-
-  .lesson-moves {
-    order: 0;
-    width: auto;
-    gap: 1rem;
-    margin-right: 1rem;
-  }
-
-  .lesson .lesson-verse {
-    display: grid;
-    align-content: center;
-    padding: 1rem 3rem 4rem;
-  }
-
-  .lesson-verse .bubble {
-    padding: 1.25rem 1.5rem;
-  }
-
-  /* No verse yet, so the lesson sits alone in the middle. */
-  .lesson-side:only-of-type {
-    grid-column: 1 / -1;
-    width: 100%;
-    max-width: 44rem;
-    margin: 0 auto;
-  }
-
-  .sanskrit {
-    margin-top: 1.5rem;
-    font-size: clamp(1.4rem, 2.1vw, 1.9rem);
-  }
-
-  .lesson-side {
-    justify-content: center;
-    padding: 1rem max(3rem, calc(50vw - 38rem)) 4rem 3rem;
-  }
-
-  .lesson .lesson-side h1 {
-    font-size: 2.25rem;
-    line-height: 1.2;
-  }
-
-  /* No thumb to reach for, so buttons follow the text. */
-  .lesson-side .main-button,
-  .lesson-side .choices {
-    margin-top: 0;
-  }
-
-  .meaning + .go-deeper,
-  .meaning + .main-button,
-  .lesson-side .rest + .main-button,
-  .lesson-side h1 + .main-button,
-  .lesson-side .text-link + .main-button {
-    margin-top: 2rem;
-  }
-
-  .choice:hover {
-    border-color: currentColor;
-  }
-}
-
-/* 9. The home page */
-
-.home {
-  max-width: 86rem;
-  margin: 0 auto;
-  padding: 0.75rem 1rem 2.5rem;
-}
-
-.home-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
-}
-
-.home-top .theme-button {
-  margin-left: auto;
-}
-
-.home h2 {
-  font: 400 1.6rem/1.2 var(--font-poster), sans-serif;
-  text-wrap: balance;
-}
-
-.home > h2 {
-  margin-top: 2rem;
-}
-
-.manga {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.opening .bubble {
-  width: fit-content;
-  margin-bottom: 1.25rem;
-}
-
-.opening p {
-  margin-top: 0.6rem;
-  font-size: 1.25rem;
-  line-height: 1.4;
-}
-
-.about {
-  padding: 1.4rem 1.25rem;
-  background: #111;
-  color: #fff;
-}
-
-:root[data-theme="dark"] .about {
-  border: 4px solid #fff;
-}
-
-.home h2 + p {
-  margin-top: 0.6rem;
-}
-
-.about ol {
-  margin: 1rem 0 0;
-  padding-left: 1.4rem;
-}
-
-.about li {
-  margin-top: 0.35rem;
-}
-
-.example {
-  display: grid;
-  gap: 0.75rem;
-  padding: 0.75rem;
-}
-
-.starts {
-  list-style: none;
-  margin-top: 0.75rem;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.start {
-  display: block;
-  height: 100%;
-  padding: 1rem 1.1rem;
-  border: 4px solid var(--ink);
-  line-height: 1.35;
-  text-decoration: none;
-}
-
-.start b {
-  display: block;
-  margin-bottom: 0.3rem;
-  font: 400 1.3rem/1.2 var(--font-poster), sans-serif;
-}
-
-/* The one with lessons to do right now. */
-.starts li:first-child .start {
-  background: var(--blue);
-  color: #111;
-}
-
-.start:hover,
-a.box-side:hover {
-  outline: 4px solid var(--blue);
-}
-
-.surprise {
-  display: grid;
-  gap: 1rem;
-  margin-top: 0.75rem;
-  padding: 1.1rem;
-  border: 4px solid var(--ink);
-}
-
-.any-moves {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-}
-
-.any-moves .text-link {
-  text-decoration: underline;
-}
-
-.source-note {
-  margin-top: 1.5rem;
-}
-
-@media (min-width: 900px) {
-  .home {
-    padding: 1rem 2.5rem 4rem;
-  }
-
-  .manga {
-    grid-template-columns: 5fr 7fr;
-  }
-
-  .opening {
-    grid-column: 1 / -1;
-    padding: 1rem 0 1.5rem;
-  }
-
-  .opening .poster {
-    font-size: clamp(2.6rem, 4.6vw, 4.25rem);
-  }
-
-  .opening p {
-    max-width: 40rem;
-    font-size: 1.4rem;
-  }
-
-  .about {
-    padding: 2rem;
-    font-size: 1.2rem;
-  }
-
-  .home h2 {
-    font-size: 2rem;
-  }
-
-  .example {
-    align-content: center;
-    padding: 1.5rem;
-  }
-
-  .starts {
-    grid-template-columns: repeat(6, 1fr);
-  }
-
-  .starts li {
-    grid-column: span 2;
-  }
-
-  /* The first two are the biggest, so five fill the rows evenly. */
-  .starts li:nth-child(-n + 2) {
-    grid-column: span 3;
-  }
-
-  .surprise {
-    grid-template-columns: 1fr 1.6fr;
-    align-items: center;
-    gap: 2.5rem;
-    padding: 1.5rem;
-  }
-}
-
-/* 11. Resetting progress */
-
-.reset {
-  text-decoration: underline;
-}
+/* 10. Resetting progress */
 
 .ask-first {
   display: flex;
@@ -959,11 +818,438 @@ a.box-side:hover {
   width: 100%;
 }
 
-.ask-first .choice {
-  min-height: 44px;
-  padding: 0.6rem 1rem 0.45rem;
-}
-
 .saved-note {
   margin-top: 1.5rem;
+}
+
+/* 11. A whole chapter. On a phone it is one column, and a tapped verse covers the page. */
+
+.reader-text {
+  padding: 0.75rem var(--edge) 3rem;
+}
+
+.reader-text > h1 {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.chapter-line {
+  margin-bottom: 0.75rem;
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.passage {
+  margin-top: 3rem;
+  padding: 1rem 0 0.5rem;
+  border-top: var(--thick) solid var(--stroke);
+  scroll-margin-top: 1rem;
+}
+
+.speaker {
+  margin-top: 1.75rem;
+  font:
+    400 1.25rem/1.3 var(--font-heading),
+    serif;
+}
+
+.verse {
+  display: grid;
+  gap: 0.25rem 1rem;
+  margin-inline: -0.75rem;
+  padding: 1.1rem 0.75rem;
+  border-top: 3px solid transparent;
+  border-radius: var(--round);
+  scroll-margin: 1rem;
+  text-decoration: none;
+}
+
+.verse:hover {
+  background: var(--lotus-soft);
+  text-decoration: none;
+}
+
+.verse[aria-current] {
+  border-top-color: var(--stroke);
+  background: var(--lotus);
+}
+
+.verse[aria-current] .small {
+  color: var(--ink);
+}
+
+.verse .sanskrit,
+.verse .english {
+  display: block;
+  margin: 0 0 0.5rem;
+}
+
+.verse .sanskrit {
+  font-size: min(1.3rem, 5.6vw);
+}
+
+.verse .english {
+  font-size: 1.1875rem;
+}
+
+.passages {
+  list-style: none;
+  padding: 0.25rem 0 0.75rem;
+}
+
+.passages li {
+  padding: 0.45rem 0;
+}
+
+.passages .small {
+  display: block;
+}
+
+.reader-chapters,
+.reader-side {
+  display: none;
+}
+
+.reader-side.open {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow-y: auto;
+  padding: 0.5rem var(--edge) 3rem;
+  background: var(--paper);
+}
+
+.reader-side h3 {
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.close-up-moves {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  border-bottom: var(--thick) solid var(--stroke);
+}
+
+.close-up-moves > * {
+  padding: 0.6rem 0;
+}
+
+.close-up-moves button {
+  margin-left: auto;
+  text-decoration: underline;
+}
+
+/* 12. Laptop: columns side by side, from edge to edge. */
+
+@media (min-width: 900px) {
+  :root {
+    --edge: 3rem;
+    --thick: 8px;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .page {
+    padding-top: 2rem;
+  }
+
+  .site-menu nav {
+    width: auto;
+  }
+
+  .site-menu .theme-button {
+    order: 1;
+  }
+
+  .main-button,
+  .other-button {
+    display: inline-block;
+    width: auto;
+    padding-inline: 2rem;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .only-phone {
+    display: none;
+  }
+
+  /* Home */
+  .home section {
+    padding-block: 4rem;
+  }
+
+  .home .hero {
+    padding-block: 2.5rem 3rem;
+  }
+
+  .hero-name {
+    font-size: min(26.5vw, 44vh);
+  }
+
+  .hero-words {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 1rem;
+  }
+
+  .hero-words h1 {
+    font-size: clamp(2.5rem, 3.9vw, 4.25rem);
+  }
+
+  .hero-words p {
+    margin-top: 0.3rem;
+  }
+
+  .side-by-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    padding: 0.5rem var(--edge) 4.5rem;
+  }
+
+  .home .side-by-side section {
+    padding: 0;
+  }
+
+  .story {
+    font-size: clamp(1.3rem, 1.6vw, 1.75rem);
+  }
+
+  .whole-book {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 4rem;
+    align-items: center;
+  }
+
+  .whole-book p {
+    grid-row: 2;
+    margin: 0;
+  }
+
+  .whole-book .main-button {
+    grid-row: span 2;
+  }
+
+  .first-verse {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .first-verse > div {
+    padding: 2rem 2.25rem;
+  }
+
+  .first-verse .sanskrit {
+    font-size: clamp(1.8rem, 2.9vw, 3.4rem);
+  }
+
+  .first-verse .lead {
+    font-size: clamp(2rem, 2.6vw, 3rem);
+  }
+
+  .first-verse .leaf {
+    font-size: 1.3rem;
+  }
+
+  .book {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .book a {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .good-to-know {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr auto;
+    gap: 4rem;
+  }
+
+  .home .good-to-know > p,
+  .good-to-know .main-button {
+    margin-top: 0;
+  }
+
+  /* Lists of topics and chapters fill the width too. */
+  .page .stack {
+    grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+    gap: 1.5rem;
+  }
+
+  .box-side {
+    min-height: 130px;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.8rem;
+  }
+
+  .chapters {
+    grid-template: repeat(6, auto) / repeat(3, 1fr);
+    grid-auto-flow: column;
+    gap: 1.5rem 3rem;
+  }
+
+  .chapters a {
+    grid-template-columns: 5rem 1fr;
+    font-size: 1.2rem;
+  }
+
+  .chapters b {
+    font-size: 3.5rem;
+  }
+
+  /* A lesson fills the screen: words to take in on the left, what to do with them on the right. */
+  .lesson {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    min-height: calc(100vh - 62px);
+  }
+
+  .lesson-moves {
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    padding-block: 0.5rem;
+  }
+
+  .lesson-moves .small {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .lesson-step {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .lesson-step > * {
+    padding-block: 3.5rem;
+  }
+
+  .lesson-step h1 {
+    font-size: clamp(2.5rem, 4.6vw, 5.5rem);
+  }
+
+  .lesson-step .sanskrit {
+    margin: 2rem 0;
+    font-size: clamp(1.7rem, 3vw, 3.6rem);
+  }
+
+  .lesson-step .english {
+    font-size: clamp(1.5rem, 1.9vw, 2.2rem);
+  }
+
+  /* The answers share the height of the screen. */
+  .choices {
+    grid-auto-rows: minmax(min-content, 11rem);
+    gap: 1.25rem;
+  }
+
+  .choice {
+    padding: 1.2rem 1.5rem 1.4rem;
+    font-size: 1.6rem;
+  }
+
+  .lesson-step .ours {
+    padding: 1.75rem 2rem 2rem;
+  }
+
+  .lesson-step .ours h1 {
+    font-size: 2.3rem;
+  }
+
+  /* The chapter: all chapters, the verses, and the verse you tapped. The sides stay in view. */
+  .reader {
+    display: grid;
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.6fr) minmax(20rem, 1.6fr);
+    border-top: var(--thick) solid var(--stroke);
+  }
+
+  .reader h2 {
+    font-size: 1.6rem;
+  }
+
+  .reader-chapters,
+  .reader-side,
+  .reader-side.open {
+    display: block;
+    position: sticky;
+    inset: 0 auto auto;
+    z-index: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 1.5rem;
+  }
+
+  .reader-chapters {
+    padding-left: var(--edge);
+    background: var(--lotus-soft);
+  }
+
+  .reader-text {
+    padding: 1.5rem 3rem 3rem;
+  }
+
+  .reader-side,
+  .reader-side.open {
+    padding-right: var(--edge);
+    border-left: 1px solid var(--hairline);
+  }
+
+  .reader-chapters ol {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.5rem;
+  }
+
+  .reader-chapters a {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    padding: 0.45rem 0;
+    font-size: 1rem;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .reader-chapters b {
+    font:
+      400 1.2rem/1.1 var(--font-heading),
+      serif;
+  }
+
+  .reader-chapters [aria-current] {
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .reader-text > h1 {
+    font-size: clamp(2.1rem, 3.3vw, 3.75rem);
+  }
+
+  .verse {
+    grid-template-columns: 3rem 1fr;
+  }
+
+  .verse .sanskrit {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    transition: none;
+  }
 }

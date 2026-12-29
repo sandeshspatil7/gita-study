@@ -1,4 +1,4 @@
-// Progress as a row of small comic panels. A finished lesson fills its panel with Krishna's blue.
+// Progress as a row of small hanging strokes, one for each lesson. A finished lesson fills its stroke.
 
 export function Panel({ done }: { done: boolean }) {
   return <span className={done ? "panel panel-done" : "panel"} aria-hidden="true" />;

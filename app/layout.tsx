@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Comic_Neue, Dela_Gothic_One, Tiro_Devanagari_Sanskrit } from "next/font/google";
+import { Mukta, Rozha_One, Tiro_Devanagari_Sanskrit } from "next/font/google";
+import { SiteMenu } from "../components/SiteMenu.tsx";
 import "./globals.css";
 
 // The title shown in the browser tab and in search results.
@@ -8,14 +9,16 @@ export const metadata: Metadata = {
   description: "The Bhagavad Gita for real life, one verse at a time.",
 };
 
-// Three typefaces: a heavy one for titles, a comic one for text, and one made for Sanskrit verses. Next.js downloads them once, when the site is built.
-const dela = Dela_Gothic_One({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-poster" });
-const comic = Comic_Neue({ weight: "700", subsets: ["latin"], variable: "--font-text" });
+// Three typefaces, all drawn for Devanagari and English together. Next.js downloads them once, when the site is built.
+// Tiro is for the verses, Rozha for headings, Mukta for everything else.
 const tiro = Tiro_Devanagari_Sanskrit({
   weight: "400",
   subsets: ["devanagari", "latin", "latin-ext"],
   variable: "--font-verse",
 });
+
+const rozha = Rozha_One({ weight: "400", subsets: ["devanagari", "latin"], variable: "--font-heading" });
+const mukta = Mukta({ weight: ["400", "700"], subsets: ["latin", "latin-ext"], variable: "--font-text" });
 
 // Runs before the page is drawn, so a dark page never flashes white.
 const applyTheme = `
@@ -27,11 +30,12 @@ const applyTheme = `
 // The frame around every page. Each page is placed where {children} is.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dela.variable} ${comic.variable} ${tiro.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${tiro.variable} ${rozha.variable} ${mukta.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: applyTheme }} />
       </head>
       <body>
+        <SiteMenu />
         {children}
       </body>
     </html>

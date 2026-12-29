@@ -2,7 +2,6 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TopBar } from "../../components/TopBar.tsx";
 import { themes, writtenBoxes } from "../../data/themes.ts";
 
 export const metadata: Metadata = {
@@ -12,8 +11,7 @@ export const metadata: Metadata = {
 
 export default function ThemesPage() {
   return (
-    <main className="page split">
-      <TopBar />
+    <main className="page">
       <div>
         <h1 className="poster">What’s on your mind?</h1>
         <p>Pick the one closest to today.</p>
