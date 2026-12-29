@@ -861,6 +861,11 @@ details.layer summary {
   background: var(--raised);
 }
 
+/* The Explored pill keeps a white ground on coloured tiles */
+:is(.question-list, .idea-cards) .idea-state {
+  background: var(--raised);
+}
+
 /* Buttons a touch heavier */
 .main-button,
 .path-next {
