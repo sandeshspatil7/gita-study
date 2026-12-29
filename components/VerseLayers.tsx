@@ -48,7 +48,7 @@ export function SaveButton({ id }: { id: string }) {
   );
 }
 
-export function VerseLayers({ verse }: { verse: VerseView }) {
+export function VerseLayers({ verse, showSource = true }: { verse: VerseView; showSource?: boolean }) {
   const { notes } = useSaved();
   const note = notes[verse.id];
   const [draft, setDraft] = useState(note?.text ?? "");
@@ -56,10 +56,12 @@ export function VerseLayers({ verse }: { verse: VerseView }) {
 
   return (
     <div className="layers">
-      <p className="layers-source small">
-        Translation: Annie Besant, 1922. Transliteration and Sanskrit from the same verse record.
-        {verse.editionNote && ` ${verse.editionNote}`}
-      </p>
+      {(showSource || verse.editionNote) && (
+        <p className="layers-source small">
+          {showSource && "Translation: Annie Besant, 1922. Transliteration and Sanskrit from the same verse record."}
+          {verse.editionNote && ` ${verse.editionNote}`}
+        </p>
+      )}
 
       <section className="layer">
         <h3>Where this comes in</h3>
@@ -71,11 +73,17 @@ export function VerseLayers({ verse }: { verse: VerseView }) {
             <b>{verse.context.section.title}.</b> {verse.context.section.line}
             <span className="label-ours"> In our words.</span>
           </p>
-        ) : (
+        ) : verse.ours ? (
           <p className="missing">We haven’t written notes on this part of the chapter yet.</p>
+        ) : (
+          <p className="missing">
+            We haven’t written notes on this part of the chapter, or this verse in plain words, yet. Besant’s English is
+            the full text.
+          </p>
         )}
       </section>
 
+      {(verse.ours || verse.context.section) && (
       <section className="layer">
         <h3>Understand it simply</h3>
         {verse.ours ? (
@@ -98,6 +106,7 @@ export function VerseLayers({ verse }: { verse: VerseView }) {
           <p className="missing">We haven’t written this verse in plain words yet. Besant’s English above is the full text.</p>
         )}
       </section>
+      )}
 
       <details className="layer">
         <summary>Think about it</summary>

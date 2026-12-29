@@ -3,9 +3,11 @@
 import type { Metadata } from "next";
 import { Book } from "../../components/Book.tsx";
 import { Emblem } from "../../components/Emblem.tsx";
+import { ConceptMap } from "../../components/ConceptMap.tsx";
+import { PathState } from "../../components/PathParts.tsx";
 import { IdeaState } from "../../components/Trail.tsx";
 import { chapters } from "../../data/chapters.ts";
-import { concepts, links, questions } from "../../data/explore.ts";
+import { concepts, questions } from "../../data/explore.ts";
 import { CHAPTER_VERSES } from "../../lib/exploration.ts";
 
 export const metadata: Metadata = {
@@ -41,6 +43,7 @@ export default function ExplorePage() {
                   <strong>{q.question}</strong>
                   <span className="small">{q.verses.length} verses{q.lesson ? ", and a guided lesson" : ""}</span>
                 </span>
+                <PathState verses={q.verses} />
               </a>
             </li>
           ))}
@@ -65,19 +68,7 @@ export default function ExplorePage() {
 
         <figure className="concept-map">
           <figcaption>How the ideas connect</figcaption>
-          <svg viewBox="0 0 1000 520" role="img" aria-label="A map of seven ideas in the Gita and how they connect">
-            {links.map(([a, b]) => (
-              <line key={`${a}-${b}`} x1={spots[a][0]} y1={spots[a][1]} x2={spots[b][0]} y2={spots[b][1]} />
-            ))}
-            {concepts.map((c) => (
-              <a key={c.slug} href={`/explore/${c.slug}`}>
-                <circle cx={spots[c.slug][0]} cy={spots[c.slug][1]} r="18" />
-                <text x={spots[c.slug][0]} y={spots[c.slug][1] + 46} textAnchor="middle">
-                  {c.title}
-                </text>
-              </a>
-            ))}
-          </svg>
+          <ConceptMap spots={spots} />
         </figure>
       </section>
 

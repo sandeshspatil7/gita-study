@@ -3184,3 +3184,226 @@ details.layer h4 {
     grid-column: 1 / -1;
   }
 }
+
+/* 20. Flow pass: a path reads as steps, the map shows where you've been, and an open verse uses the full row. */
+
+/* Progress along a path, kept in view under the menu. */
+.path-progress {
+  position: sticky;
+  top: var(--menu-height, 96px);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem var(--edge);
+  border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.path-progress ol {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-progress a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.7rem 0.25rem 0.3rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+.path-progress a.here {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.step-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--rule);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  color: var(--quiet);
+}
+
+.path-progress a.done .step-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.path-progress a.here:not(.done) .step-dot {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.path-progress-count {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .path-progress .step-name {
+    display: none;
+  }
+
+  .path-progress a {
+    padding: 0.2rem;
+  }
+}
+
+.path-verse {
+  scroll-margin-top: calc(var(--menu-height, 96px) + 3.5rem);
+}
+
+.path-step {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--tint);
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+
+.path-next {
+  display: inline-flex;
+  justify-self: start;
+  margin-top: 1.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.path-next:hover,
+.path-next:focus-visible {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.next-path {
+  display: grid;
+  gap: 0.2rem;
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.next-path strong {
+  font:
+    500 1.25rem/1.3 var(--font-book),
+    serif;
+}
+
+.next-path:hover {
+  border-color: var(--accent);
+}
+
+/* Progress on a question row sits at the far end of the row. */
+.question-list a > .idea-state {
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Three questions right in the hero, so the first screen already shows a way in. */
+.hero-questions {
+  margin-top: 1.5rem;
+}
+
+.hero-questions ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-questions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--raised);
+  font-size: 0.9375rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.hero-questions a:hover,
+.hero-questions a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* The map: ideas started are filled, and a line between two started ideas is drawn in ink. */
+.concept-map a.started circle {
+  fill: var(--accent);
+}
+
+.concept-map line.walked {
+  stroke: var(--accent);
+  stroke-opacity: 0.55;
+}
+
+.map-key {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .path-progress {
+    padding-inline: var(--side, var(--edge));
+  }
+
+  .path-verse > .path-next {
+    grid-column: 1;
+    align-self: end;
+  }
+
+  /* An open verse in a chapter: context and plain words on the left, thinking and going deeper on the right. */
+  .verse-more > .layers {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: row dense;
+    gap: 1.1rem 2.5rem;
+    align-items: start;
+  }
+
+  .verse-more > .layers > .layers-source {
+    grid-column: 1 / -1;
+  }
+
+  .verse-more > .layers > section.layer {
+    grid-column: 1;
+  }
+
+  .verse-more > .layers > details.layer,
+  .verse-more > .layers > .save-button {
+    grid-column: 2;
+  }
+}

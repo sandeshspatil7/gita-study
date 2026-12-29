@@ -4,12 +4,19 @@
 import Link from "next/link";
 import { Emblem } from "../components/Emblem.tsx";
 import { ResetAll } from "../components/StartOver.tsx";
+import { PathState } from "../components/PathParts.tsx";
 import { ContinueStrip } from "../components/Trail.tsx";
 import { concepts, questions } from "../data/explore.ts";
 import { viewOf } from "../lib/verse-view.ts";
 
 // The verse shown first is the Gita's best-known: 2.47, with every layer a reader will meet.
 const verse = viewOf("2.47");
+
+// "When my mind feels restless" reads as "My mind feels restless" in a short list.
+const shortQuestion = (question: string) => {
+  const rest = question.replace(/^When /, "").replace(/^I am /, "I’m ");
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+};
 
 export default function HomePage() {
   return (
@@ -30,6 +37,19 @@ export default function HomePage() {
             <Link href="/chapters/1" className="other-button">
               Read the Gita from Chapter 1
             </Link>
+          </div>
+          <div className="hero-questions">
+            <p className="small">Or start with something on your mind</p>
+            <ul>
+              {questions.slice(0, 3).map((q) => (
+                <li key={q.slug}>
+                  <a href={`/explore/${q.slug}`}>
+                    <Emblem name={q.mark} size={20} />
+                    {shortQuestion(q.question)}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <p className="small hero-note">
             No sign-up, and no Sanskrit needed. Every verse comes with an English translation, and one verse is enough
@@ -75,6 +95,7 @@ export default function HomePage() {
                   <strong>{q.question}</strong>
                   <span className="small">{q.verses.length} verses</span>
                 </span>
+                <PathState verses={q.verses} />
               </a>
             </li>
           ))}

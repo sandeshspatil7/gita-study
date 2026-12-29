@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Emblem } from "./Emblem.tsx";
+import { MenuHeight } from "./MenuHeight.tsx";
 import { TextSize } from "./TextSize.tsx";
 import { ThemeButton } from "./ThemeButton.tsx";
 
@@ -11,6 +12,7 @@ export const FIRST_LESSON = "/fear-of-failure#1-situation";
 export function SiteMenu() {
   return (
     <header className="site-menu">
+      <MenuHeight />
       <Link href="/" className="site-name">
         <span lang="sa" aria-hidden="true">
           गीता
