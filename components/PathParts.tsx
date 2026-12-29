@@ -80,6 +80,7 @@ export function PathProgress({ verses }: { verses: string[] }) {
             <li key={v}>
               <a
                 href={`#v${v}`}
+                aria-label={`Verse ${v}${done ? ", read" : ""}`}
                 className={[done ? "done" : "", v === current ? "here" : ""].join(" ").trim() || undefined}
                 aria-current={v === current ? "step" : undefined}
               >
