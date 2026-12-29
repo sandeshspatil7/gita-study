@@ -939,7 +939,7 @@ details.layer summary {
 .home .hero .hero-art {
   padding: 0.75rem;
   border-radius: 28px;
-  background: #ffffff;
+  background: var(--raised);
 }
 
 .home .hero .hero-questions a,
