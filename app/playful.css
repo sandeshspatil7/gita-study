@@ -1,33 +1,32 @@
 /* The friendly layer. It sits on top of globals.css and changes how the site feels, not how it works.
-   Warm stone paper, near-black ink and one burnt-amber accent for what you can tap,
-   with a dark sunset band at the top of the home page. Round corners, pill buttons, more air.
+   Ivory paper, indigo ink and one terracotta accent for what you can tap,
+   with a deep indigo night band, lit by a lamp, at the top of the home page. Round corners, pill buttons, more air.
    Our headings are in Fraunces with soft corners. The Gita's own words stay in Literata and Tiro, calm as before.
    Small, quick feedback when you save or finish a verse. Nothing moves on its own, and reduced motion is respected. */
 
 /* 1. Colours
 
-   One set, taken from the look Sandesh pointed to: warm stone paper, near-black ink,
-   quiet stone chips, and one burnt-amber accent for what you can tap. The home hero is a
-   dark warm band with a soft sunset glow. Colour is used sparingly; the Gita's words sit on plain cards. */
+   Our own set. Ivory paper and an ink with a little indigo in it. One terracotta accent for
+   what you can tap, and marigold for the lamp light. The home hero is a deep indigo night with
+   one warm pool of light from the diya in our drawing. Colour stays sparing; the Gita's words sit on plain cards. */
 
 :root {
-  --paper: #f5f3ef;
-  --raised: #fbfaf7;
-  --ink: #1c1917;
-  --quiet: #57534e;
-  --rule: #e2ded8;
-  --accent: #9a5208;
+  --paper: #f7f4ec;
+  --raised: #fffdf8;
+  --ink: #1d1a2e;
+  --quiet: #55506a;
+  --rule: #e6e0d4;
+  --accent: #b3401f;
   --accent-ink: #ffffff;
-  --tint: #f3e6d3;
-  --good: #9a5208;
-  --good-tint: #f3e6d3;
-  --chip-bg: #ebe8e3;
-  --chip-line: #d6d1ca;
-  --gold: #e3a54a;
-  --night: #140c07;
-  --night-ink: #f5efe6;
+  --tint: #f8e3d9;
+  --good: #b3401f;
+  --good-tint: #f8e3d9;
+  --chip-bg: #efeae0;
+  --chip-line: #dcd4c6;
+  --gold: #f2b33d;
+  --night: #151a30;
+  --night-ink: #eeeaf6;
 
-  /* The old family colours all point at the same quiet stone, so nothing clashes */
   --sky: var(--chip-bg);
   --sky-ink: var(--accent);
   --lotus: var(--chip-bg);
@@ -43,26 +42,26 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #0e0c0a;
-  --raised: #1a1714;
-  --ink: #f2efe9;
-  --quiet: #a8a29e;
-  --rule: #2c2824;
-  --accent: #e3a54a;
-  --accent-ink: #1c1208;
-  --tint: #2a2014;
-  --good: #e3a54a;
-  --good-tint: #2a2014;
-  --chip-bg: #1c1a17;
-  --chip-line: #3a3530;
-  --night: #0b0806;
+  --paper: #0f0f1a;
+  --raised: #191a2a;
+  --ink: #eeeaf6;
+  --quiet: #b7b2c9;
+  --rule: #2a2b40;
+  --accent: #f08a5d;
+  --accent-ink: #1a0f0a;
+  --tint: #2a1c22;
+  --good: #f08a5d;
+  --good-tint: #2a1c22;
+  --chip-bg: #1c1d2e;
+  --chip-line: #34354d;
+  --night: #10142a;
 }
 
 /* Shape and depth. A soft, warm shadow. */
 :root {
   --radius: 12px;
   --card-radius: 18px;
-  --lift: 0 1px 0 rgb(28 25 23 / 4%), 0 18px 40px -24px rgb(28 25 23 / 30%);
+  --lift: 0 1px 0 rgb(29 26 46 / 4%), 0 18px 40px -24px rgb(29 26 46 / 30%);
 }
 
 :root[data-theme="dark"] {
@@ -709,9 +708,9 @@ details.layer summary {
   background: var(--raised);
 }
 
-/* 15. The reference look: quiet stone everywhere, amber only where you act */
+/* 15. Our look: quiet ivory everywhere, terracotta only where you act */
 
-/* Chips: stone with a thin line, amber on hover */
+/* Chips: ivory with a thin line, terracotta on hover */
 .hero-questions a,
 .concept-chips a {
   background: var(--chip-bg);
@@ -733,7 +732,7 @@ details.layer summary {
   color: var(--accent);
 }
 
-/* Buttons: the one place amber fills */
+/* Buttons: the one place terracotta fills */
 .main-button,
 .path-next {
   background: var(--accent);
@@ -755,11 +754,11 @@ details.layer summary {
   color: var(--ink);
 }
 
-/* The home hero: a dark warm band with a sunset glow, like the evening before the battle */
+/* The home hero: a deep indigo night, lit by one small pool of lamp light behind the drawing */
 .home .hero {
   background:
-    radial-gradient(ellipse 55% 60% at 50% 95%, rgb(222 128 56 / 60%), transparent 72%),
-    radial-gradient(ellipse 100% 55% at 50% 110%, rgb(140 70 26 / 55%), transparent 78%),
+    radial-gradient(circle at 12% 18%, rgb(242 179 61 / 30%), transparent 28%),
+    radial-gradient(ellipse 70% 80% at 0% 0%, rgb(179 64 31 / 22%), transparent 60%),
     var(--night);
   color: var(--night-ink);
 }
@@ -776,7 +775,7 @@ details.layer summary {
 .home .hero .main-button:hover {
   background: var(--gold);
   border-color: var(--gold);
-  color: #1c1208;
+  color: #1a1408;
 }
 
 .home .hero .other-button,
@@ -793,7 +792,7 @@ details.layer summary {
 }
 
 .home .hero .hero-questions a:hover {
-  background: rgb(227 165 74 / 18%);
+  background: rgb(242 179 61 / 18%);
   border-color: var(--gold);
   color: var(--night-ink);
 }
@@ -802,7 +801,7 @@ details.layer summary {
   color: var(--gold);
 }
 
-/* The drawing, in gold lines on the dark band */
+/* The drawing, in marigold and moonlight lines on the night band */
 .home .hero .hero-art .line {
   stroke: var(--night-ink);
 }
@@ -812,7 +811,7 @@ details.layer summary {
 }
 
 .home .hero .hero-art .blob {
-  fill: rgb(227 165 74 / 16%);
+  fill: rgb(242 179 61 / 14%);
 }
 
 .home .hero .hero-art .page-fill {
@@ -820,7 +819,7 @@ details.layer summary {
 }
 
 .home .hero .hero-art :is(.feather, .lamp-fill) {
-  fill: rgb(227 165 74 / 28%);
+  fill: rgb(242 179 61 / 28%);
   stroke: var(--gold);
 }
 
@@ -839,14 +838,15 @@ details.layer summary {
   background: var(--tint);
 }
 
-/* Continue strip: a plain card with a thin line */
+/* Continue strip: a plain card with a terracotta edge on the left */
 .home > .continue {
   background: var(--raised);
   color: var(--ink);
   border-bottom: 1px solid var(--rule);
+  box-shadow: inset 4px 0 0 var(--accent);
 }
 
-/* Question tiles and idea cards: plain raised cards, the mark in an amber-tinted circle */
+/* Question tiles and idea cards: plain cards with our own terracotta top edge */
 .question-list a,
 .question-list li:last-child a,
 .home-questions .question-list li:nth-last-child(2) a,
@@ -854,6 +854,7 @@ details.layer summary {
 .idea-cards a {
   background: var(--raised);
   border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
   color: var(--ink);
 }
 
@@ -880,20 +881,20 @@ details.layer summary {
   color: var(--accent);
 }
 
-/* The map: stone circles, amber for ideas you've started */
+/* The map: ivory circles, terracotta for ideas you've started */
 .concept-map circle {
   fill: var(--chip-bg);
   stroke: var(--chip-line);
 }
 
-/* Saved verse: amber, not pink */
+/* Saved verse: terracotta */
 .save-button.kept {
   background: var(--tint);
   border-color: var(--accent);
   color: var(--accent);
 }
 
-/* Small notes in stone */
+/* Small notes in ivory */
 .missing {
   background: var(--chip-bg);
   color: var(--quiet);
