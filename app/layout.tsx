@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Literata, Mukta, Tiro_Devanagari_Sanskrit } from "next/font/google";
+import { PaletteSwitch } from "../components/PaletteSwitch.tsx";
 import { SiteMenu } from "../components/SiteMenu.tsx";
 import "./globals.css";
 import "./playful.css";
@@ -43,6 +44,12 @@ const applyTheme = `
   document.documentElement.dataset.theme = saved || (night ? "dark" : "light");
   try { var size = localStorage.getItem("gita-study-size"); } catch (e) {}
   if (size) document.documentElement.dataset.size = size;
+  try {
+    var pick = new URLSearchParams(location.search).get("palette");
+    if (pick) localStorage.setItem("gita-study-palette", pick);
+    var palette = pick || localStorage.getItem("gita-study-palette");
+    if (palette && palette !== "peacock") document.documentElement.dataset.palette = palette;
+  } catch (e) {}
 `;
 
 // The frame around every page. Each page is placed where {children} is.
@@ -55,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SiteMenu />
         {children}
+        <PaletteSwitch />
       </body>
     </html>
   );

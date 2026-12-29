@@ -1,67 +1,177 @@
 /* The friendly layer. It sits on top of globals.css and changes how the site feels, not how it works.
-   Warm, light paper. A peacock blue for what you can tap. Soft tints (sky, lotus, leaf, sun, lilac, sand)
-   so each question and idea has its own colour. Round corners, pill buttons, more air.
+   Light paper, one accent for what you can tap, and three soft tints from the same family
+   so questions and ideas get colour without clashing. Round corners, pill buttons, more air.
    Our headings are in Fraunces with soft corners. The Gita's own words stay in Literata and Tiro, calm as before.
    Small, quick feedback when you save or finish a verse. Nothing moves on its own, and reduced motion is respected. */
 
-/* 1. Colours */
+/* 1. Colours
 
+   Each palette is one matched set: a paper, one accent for what you can tap,
+   and three soft tints that sit next to the accent. Questions and ideas take
+   the three tints in turn. Peacock is the default; the other two are only for
+   comparing on the preview. */
+
+/* Peacock */
 :root {
-  --paper: #fff8f1;
+  --paper: #f7f6f2;
   --raised: #ffffff;
-  --ink: #2a2340;
-  --quiet: #5f5872;
-  --rule: #ece2d6;
-  --accent: #2f5fb3; /* peacock blue */
+  --ink: #1e2b33;
+  --quiet: #53616a;
+  --rule: #e2e5e1;
+  --accent: #1f6e8c;
   --accent-ink: #ffffff;
-  --tint: #e6eefb;
-  --good: #2e7d5b; /* explored */
-  --good-tint: #e2f3ea;
-
-  /* One soft colour and one ink colour for each family */
-  --sky: #e3eeff;
-  --sky-ink: #2f5fb3;
-  --lotus: #fde6ec;
-  --lotus-ink: #b23a63;
-  --leaf: #e2f3ea;
-  --leaf-ink: #2e7d5b;
-  --sun: #fff0cc;
-  --sun-ink: #8a5a00;
-  --lilac: #eee7fb;
-  --lilac-ink: #6a4bb5;
-  --sand: #f8ebdd;
-  --sand-ink: #8a5a2b;
-
-  --radius: 14px;
-  --card-radius: 22px;
-  --lift: 0 1px 0 rgb(42 35 64 / 4%), 0 12px 30px -18px rgb(47 95 179 / 35%);
+  --tint: #e1eef2;
+  --good: #276f4a;
+  --good-tint: #e0efe5;
+  --sky: #e3edf6;
+  --sky-ink: #285f8f;
+  --lotus: #f4ebd3;
+  --lotus-ink: #765710;
+  --leaf: #dcefec;
+  --leaf-ink: #1d6a64;
+  --sun: #f4ebd3;
+  --sun-ink: #765710;
+  --sand: #f4ebd3;
+  --sand-ink: #765710;
+  --lilac: #e3edf6;
+  --lilac-ink: #285f8f;
 }
 
 :root[data-theme="dark"] {
-  --paper: #16131f;
-  --raised: #211d2d;
-  --ink: #f1ecf7;
-  --quiet: #b3abc4;
-  --rule: #342e44;
-  --accent: #9dbbff;
-  --accent-ink: #16131f;
-  --tint: #262f4a;
-  --good: #7fd3a8;
-  --good-tint: #1c3329;
+  --paper: #121a1f;
+  --raised: #1a252c;
+  --ink: #e9f0f2;
+  --quiet: #a7b5bc;
+  --rule: #2a3840;
+  --accent: #7cc3d9;
+  --accent-ink: #121a1f;
+  --tint: #1d3440;
+  --good: #84d1a6;
+  --good-tint: #1a3326;
+  --sky: #1c2f3e;
+  --sky-ink: #9cc6ec;
+  --lotus: #33301f;
+  --lotus-ink: #e6c77a;
+  --leaf: #183330;
+  --leaf-ink: #7fd1c6;
+  --sun: #33301f;
+  --sun-ink: #e6c77a;
+  --sand: #33301f;
+  --sand-ink: #e6c77a;
+  --lilac: #1c2f3e;
+  --lilac-ink: #9cc6ec;
+}
 
-  --sky: #1e2a44;
-  --sky-ink: #9dbbff;
-  --lotus: #3a2230;
-  --lotus-ink: #f29ab8;
-  --leaf: #1c3329;
-  --leaf-ink: #7fd3a8;
-  --sun: #3a2f17;
-  --sun-ink: #f2c86a;
-  --lilac: #2c2442;
-  --lilac-ink: #c2a8f5;
-  --sand: #33281e;
-  --sand-ink: #e4b58a;
+/* Lotus */
+:root[data-palette="lotus"] {
+  --paper: #fbf7f5;
+  --raised: #ffffff;
+  --ink: #2d2230;
+  --quiet: #66586a;
+  --rule: #eee2e2;
+  --accent: #9b3d66;
+  --accent-ink: #ffffff;
+  --tint: #f6e5ec;
+  --good: #3b7556;
+  --good-tint: #e3efe7;
+  --sky: #f7e4ea;
+  --sky-ink: #953a62;
+  --lotus: #fbe8dc;
+  --lotus-ink: #8f4c29;
+  --leaf: #ede6f2;
+  --leaf-ink: #5f4782;
+  --sun: #fbe8dc;
+  --sun-ink: #8f4c29;
+  --sand: #fbe8dc;
+  --sand-ink: #8f4c29;
+  --lilac: #f7e4ea;
+  --lilac-ink: #953a62;
+}
 
+:root[data-palette="lotus"][data-theme="dark"] {
+  --paper: #1b1419;
+  --raised: #261c23;
+  --ink: #f4ebf0;
+  --quiet: #c0aeb9;
+  --rule: #3b2c36;
+  --accent: #f0a0c0;
+  --accent-ink: #1b1419;
+  --tint: #3a2230;
+  --good: #8fd3ad;
+  --good-tint: #1d3328;
+  --sky: #3a2230;
+  --sky-ink: #f0a0c0;
+  --lotus: #3a2a20;
+  --lotus-ink: #f0b994;
+  --leaf: #2c2438;
+  --leaf-ink: #c8b2ea;
+  --sun: #3a2a20;
+  --sun-ink: #f0b994;
+  --sand: #3a2a20;
+  --sand-ink: #f0b994;
+  --lilac: #3a2230;
+  --lilac-ink: #f0a0c0;
+}
+
+/* Sage */
+:root[data-palette="sage"] {
+  --paper: #f6f5ef;
+  --raised: #ffffff;
+  --ink: #22291f;
+  --quiet: #59614f;
+  --rule: #e2e3d8;
+  --accent: #3d6b4b;
+  --accent-ink: #ffffff;
+  --tint: #e4eee3;
+  --good: #3d6b4b;
+  --good-tint: #e3ede1;
+  --sky: #e3ede1;
+  --sky-ink: #3a6748;
+  --lotus: #f5e5db;
+  --lotus-ink: #8a492b;
+  --leaf: #efedd6;
+  --leaf-ink: #5f5c1a;
+  --sun: #f3e9cf;
+  --sun-ink: #755710;
+  --sand: #f3e9cf;
+  --sand-ink: #755710;
+  --lilac: #e3ede1;
+  --lilac-ink: #3a6748;
+}
+
+:root[data-palette="sage"][data-theme="dark"] {
+  --paper: #141813;
+  --raised: #1c221b;
+  --ink: #ecefe6;
+  --quiet: #b0b8a8;
+  --rule: #2f382c;
+  --accent: #9ccfa7;
+  --accent-ink: #141813;
+  --tint: #213224;
+  --good: #9ccfa7;
+  --good-tint: #213224;
+  --sky: #213224;
+  --sky-ink: #9ccfa7;
+  --lotus: #3a2a20;
+  --lotus-ink: #eab694;
+  --leaf: #2f2f1c;
+  --leaf-ink: #d8d27e;
+  --sun: #352d17;
+  --sun-ink: #e8c66e;
+  --sand: #352d17;
+  --sand-ink: #e8c66e;
+  --lilac: #213224;
+  --lilac-ink: #9ccfa7;
+}
+
+/* Shape and depth, shared by every palette. The shadow takes the accent's colour. */
+:root {
+  --radius: 14px;
+  --card-radius: 22px;
+  --lift: 0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent), 0 12px 30px -18px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+:root[data-theme="dark"] {
   --lift: 0 1px 0 rgb(0 0 0 / 30%), 0 14px 30px -18px rgb(0 0 0 / 60%);
 }
 
@@ -265,35 +375,20 @@ body {
   color: var(--chip-ink, var(--sky-ink));
 }
 
-/* Each family gets its own colour, in turn. */
-:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(6n + 1) {
+/* The three tints, in turn. */
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(3n + 1) {
   --chip: var(--sky);
   --chip-ink: var(--sky-ink);
 }
 
-:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(6n + 2) {
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(3n + 2) {
   --chip: var(--lotus);
   --chip-ink: var(--lotus-ink);
 }
 
-:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(6n + 3) {
+:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(3n) {
   --chip: var(--leaf);
   --chip-ink: var(--leaf-ink);
-}
-
-:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(6n + 4) {
-  --chip: var(--sun);
-  --chip-ink: var(--sun-ink);
-}
-
-:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(6n + 5) {
-  --chip: var(--lilac);
-  --chip-ink: var(--lilac-ink);
-}
-
-:is(.hero-questions, .concept-chips, .question-list, .idea-cards) li:nth-child(6n) {
-  --chip: var(--sand);
-  --chip-ink: var(--sand-ink);
 }
 
 /* The verse card on the home page: a soft rounded page */
@@ -464,7 +559,7 @@ body {
 .path-progress a.done .step-dot {
   border-color: var(--good);
   background: var(--good);
-  color: #fff;
+  color: var(--raised);
 }
 
 .path-step {
@@ -718,4 +813,70 @@ details.layer summary {
 /* Chips sitting on the blue continue strip need their own white ground. */
 .continue .concept-chips a {
   background: var(--raised);
+}
+
+/* 14. Preview only: a small bar to compare the colour sets */
+.palette-switch {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+  border-radius: 999px;
+  background: var(--raised);
+  box-shadow: var(--lift), 0 0 0 1px var(--rule);
+  font-family: var(--font-text), sans-serif;
+  font-size: 0.875rem;
+  color: var(--quiet);
+}
+
+.palette-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.375rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.palette-switch button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.palette-switch i {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+}
+
+.palette-switch [data-swatch="peacock"] i {
+  background: conic-gradient(#1f6e8c 0 50%, #dcefec 0 75%, #f4ebd3 0);
+}
+
+.palette-switch [data-swatch="lotus"] i {
+  background: conic-gradient(#9b3d66 0 50%, #fbe8dc 0 75%, #ede6f2 0);
+}
+
+.palette-switch [data-swatch="sage"] i {
+  background: conic-gradient(#3d6b4b 0 50%, #f5e5db 0 75%, #efedd6 0);
+}
+
+@media (max-width: 40rem) {
+  .palette-switch span {
+    display: none;
+  }
+
+  .palette-switch {
+    left: 0.5rem;
+    bottom: 0.5rem;
+  }
 }
