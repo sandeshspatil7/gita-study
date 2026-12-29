@@ -758,8 +758,8 @@ details.layer summary {
 /* The home hero: a dark warm band with a sunset glow, like the evening before the battle */
 .home .hero {
   background:
-    radial-gradient(ellipse 60% 70% at 78% 62%, rgb(214 120 52 / 55%), transparent 70%),
-    radial-gradient(ellipse 90% 60% at 70% 100%, rgb(120 60 24 / 45%), transparent 75%),
+    radial-gradient(ellipse 55% 60% at 50% 95%, rgb(222 128 56 / 60%), transparent 72%),
+    radial-gradient(ellipse 100% 55% at 50% 110%, rgb(140 70 26 / 55%), transparent 78%),
     var(--night);
   color: var(--night-ink);
 }
