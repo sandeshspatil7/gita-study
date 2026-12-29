@@ -714,3 +714,8 @@ details.layer summary {
     padding-block: 3rem 3.5rem;
   }
 }
+
+/* Chips sitting on the blue continue strip need their own white ground. */
+.continue .concept-chips a {
+  background: var(--raised);
+}
