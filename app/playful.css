@@ -676,3 +676,41 @@ details.layer summary {
     padding-top: 0.5rem;
   }
 }
+
+/* 13. After a look on the preview: a filled next step, tinted question tiles, less empty space between home sections */
+
+.path-next {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.path-next:hover,
+.path-next:focus-visible {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  color: var(--accent-ink);
+}
+
+.question-list a,
+.question-list li:last-child a,
+.home-questions .question-list li:nth-last-child(2) a,
+.explore .question-list li:nth-last-child(2) a,
+.question-list a:hover {
+  background: color-mix(in srgb, var(--chip, var(--sky)) 55%, var(--raised));
+}
+
+.question-list .emblem {
+  background: var(--raised);
+}
+
+@media (min-width: 900px) {
+  .home > section,
+  .home > .side-by-side {
+    padding-block: 3rem;
+  }
+
+  .home .hero {
+    padding-block: 3rem 3.5rem;
+  }
+}
