@@ -5,7 +5,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { concepts, questions } from "../data/explore.ts";
-import { markSeen, rememberPlace, useSaved } from "../lib/progress.ts";
+import { markSeen, rememberPlace, useSaved, useVisit } from "../lib/progress.ts";
 
 export function CountWhenRead({ id, children }: { id: string; children: React.ReactNode }) {
   const box = useRef<HTMLElement>(null);
@@ -144,4 +144,50 @@ export function PathState({ verses }: { verses: string[] }) {
   const read = verses.filter((v) => seen.includes(v)).length;
   if (read === 0) return null;
   return <span className="idea-state">{read === verses.length ? "Explored" : `Explored ${read} of ${verses.length}`}</span>;
+}
+
+const listOf = (items: string[]) =>
+  items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
+// The end of a path: what this visit held, in plain facts. The verses read, the lines kept, and any idea met for
+// the first time. No score and no judgement. Before anything is read in this visit, the usual line shows instead.
+export function PathRecap({ children }: { children: React.ReactNode }) {
+  const visit = useVisit();
+  const { seen, notes } = useSaved();
+  if (visit.verses.length === 0) return <>{children}</>;
+  const before = new Set(seen.filter((id) => !visit.verses.includes(id)));
+  const newIdeas = concepts.filter(
+    (c) => c.verses.some((v) => visit.verses.includes(v)) && !c.verses.some((v) => before.has(v)),
+  );
+  const lines = visit.kept.filter((id) => notes[id]).slice(-2);
+  const shown = visit.verses.slice(0, 6);
+  const more = visit.verses.length - shown.length;
+  return (
+    <section className="visit-recap" aria-labelledby="visit-recap">
+      <h2 id="visit-recap">This visit</h2>
+      <ul>
+        <li>
+          You read {shown.length > 1 ? "verses" : "verse"} {listOf(shown)}
+          {more > 0 ? `, and ${more} more.` : "."}
+        </li>
+        {lines.map((id) => (
+          <li key={id}>
+            You kept a line on {id}: <q>{notes[id].text}</q>
+          </li>
+        ))}
+        {newIdeas.length > 0 && (
+          <li>
+            New to you: {newIdeas.map((c, i) => (
+              <span key={c.slug}>
+                {i > 0 && (i === newIdeas.length - 1 ? " and " : ", ")}
+                <a href={`/explore/${c.slug}`}>{c.title}</a>
+              </span>
+            ))}
+            .
+          </li>
+        )}
+      </ul>
+      <p className="small">Your lines stay in your library, in this browser only.</p>
+    </section>
+  );
 }

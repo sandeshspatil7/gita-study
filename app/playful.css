@@ -1000,3 +1000,162 @@ details.layer summary {
     transition: none;
   }
 }
+
+/* 17. The verse visit: one verse on a path as five short steps, then a recap of the visit */
+
+.visit {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.visit-main,
+.visit-side {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.visit-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.visit-num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.visit-step > p + p {
+  margin-top: 0.5rem;
+}
+
+.visit-context p {
+  color: var(--quiet);
+}
+
+.visit-verse .path-verse-text {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.visit-verse .small {
+  margin-top: 0.5rem;
+}
+
+.visit-step .reflect-question {
+  font-size: 1.125rem;
+}
+
+.visit-keep textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.1rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.visit-keep textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.visit-keep .save-button {
+  margin-top: 0.9rem;
+}
+
+.visit-words {
+  margin-top: 0.75rem;
+}
+
+.visit-words summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.visit-deeper .text-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .path-verse {
+    display: block;
+  }
+
+  .visit {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 0 3.5rem;
+  }
+
+  .visit-main {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--menu-height, 96px) + 4.5rem);
+  }
+}
+
+/* The recap at the end of a path */
+.visit-recap {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 1rem;
+  background: var(--raised);
+}
+
+.visit-recap h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+}
+
+.visit-recap ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+  padding-left: 1.1rem;
+}
+
+.visit-recap q {
+  font-style: italic;
+}
+
+/* The last line a reader kept, shown back to them on the home page */
+.kept-line {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+}
+
+.kept-line blockquote {
+  margin: 0.25rem 0 0.4rem;
+  font-family: var(--font-book);
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .home > .continue:has(.kept-line) {
+    grid-template-columns: auto minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  }
+}

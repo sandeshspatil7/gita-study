@@ -4,9 +4,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Emblem } from "../../../components/Emblem.tsx";
-import { CountWhenRead, NextPath, PathEnd, PathProgress } from "../../../components/PathParts.tsx";
+import { CountWhenRead, NextPath, PathEnd, PathProgress, PathRecap } from "../../../components/PathParts.tsx";
 import { KeepIdeaButton } from "../../../components/Trail.tsx";
-import { VerseLayers, VerseText } from "../../../components/VerseLayers.tsx";
+import { VerseVisit } from "../../../components/VerseVisit.tsx";
 import { type Concept, concepts, findPath, type Question, questions } from "../../../data/explore.ts";
 import { viewOf } from "../../../lib/verse-view.ts";
 
@@ -48,8 +48,8 @@ export default async function PathPage({ params }: Props) {
             : "Our words, to say what this idea is about. The verses below are the Gita’s own."}
         </p>
         <p className="small">
-          Each verse is in Sanskrit, with how to say it and Annie Besant’s English from 1922. Open more under any verse
-          if you want it.
+          Each verse is a short visit: where it comes in, the verse itself, plain words where we have them, a question
+          to think with, and a line to keep. About {Math.max(2, path.verses.length * 2)} minutes in all.
         </p>
         {!isQuestion && <KeepIdeaButton slug={path.slug} />}
       </header>
@@ -69,10 +69,7 @@ export default async function PathPage({ params }: Props) {
                 <a href={`/chapters/${verse.chapter}#${verse.number}`}>Verse {id}</a>
                 <span className="small">{verse.speaker}</span>
               </p>
-              <div className="path-verse-text">
-                <VerseText verse={verse} showNumber={false} />
-              </div>
-              <VerseLayers verse={verse} showSource={false} />
+              <VerseVisit verse={verse} />
               <a className="path-next" href={next ? `#v${next}` : "#path-end"}>
                 {next ? `Next verse, ${next}` : "See where this leads"}
               </a>
@@ -82,7 +79,9 @@ export default async function PathPage({ params }: Props) {
       </div>
 
       <footer className="path-end" id="path-end">
-        <PathEnd verses={path.verses} kind={isQuestion ? "question" : "idea"} />
+        <PathRecap>
+          <PathEnd verses={path.verses} kind={isQuestion ? "question" : "idea"} />
+        </PathRecap>
         {isQuestion && path.lesson && (
           <p>
             There’s also a guided lesson on this: <a href={path.lesson.href}>{path.lesson.title}</a>, about three
