@@ -903,3 +903,100 @@ details.layer summary {
 .next-path {
   background: var(--tint);
 }
+
+/* 16. "More to start from": the other questions and the ideas, folded under the hero chips */
+
+.hero-more {
+  margin-top: 0.5rem;
+}
+
+.hero-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px dashed var(--chip-line);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.hero-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.hero-more-chevron {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.hero-more[open] .hero-more-chevron {
+  transform: rotate(180deg);
+}
+
+.hero-more-panel {
+  margin-top: 0.75rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border-radius: 1rem;
+}
+
+.hero-more-panel .small {
+  margin: 0;
+}
+
+.hero-more-panel ul + .small {
+  margin-top: 1rem;
+}
+
+.hero-more-all {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.hero-questions .hero-more-all,
+.hero-questions .hero-more-all:hover {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* On the night band */
+.home .hero .hero-more summary {
+  border-color: rgb(245 239 230 / 35%);
+  color: var(--gold);
+}
+
+.home .hero .hero-more summary:hover,
+.home .hero .hero-more summary:focus-visible {
+  border-color: var(--gold);
+  background: rgb(242 179 61 / 12%);
+}
+
+.home .hero .hero-more-panel {
+  background: rgb(255 255 255 / 5%);
+  border: 1px solid rgb(245 239 230 / 14%);
+}
+
+.home .hero .hero-questions .hero-more-all,
+.home .hero .hero-questions .hero-more-all:hover {
+  background: none;
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-more-chevron {
+    transition: none;
+  }
+}
