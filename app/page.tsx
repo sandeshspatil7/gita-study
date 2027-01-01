@@ -52,6 +52,42 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
+            {/* The rest of the ways in, folded away so the first screen stays light. Opens in place, no new page. */}
+            <details className="hero-more">
+              <summary>
+                More to start from
+                <svg className="hero-more-chevron" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2.5 4.5 6 8l3.5-3.5" />
+                </svg>
+              </summary>
+              <div className="hero-more-panel">
+                <p className="small">Other questions</p>
+                <ul>
+                  {questions.slice(3).map((q) => (
+                    <li key={q.slug}>
+                      <a href={`/explore/${q.slug}`}>
+                        <Emblem name={q.mark} size={20} />
+                        {shortQuestion(q.question)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="small">Or follow one of its ideas</p>
+                <ul>
+                  {concepts.map((c) => (
+                    <li key={c.slug}>
+                      <a href={`/explore/${c.slug}`}>
+                        <Emblem name={c.mark} size={20} />
+                        {c.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a className="hero-more-all" href="/explore">
+                  See every path on one page
+                </a>
+              </div>
+            </details>
           </div>
           <p className="small hero-note">
             No sign-up, and no Sanskrit needed. Every verse comes with an English translation, and one verse is enough
