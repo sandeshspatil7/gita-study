@@ -36,10 +36,11 @@ function useNext() {
 
 // On the home page, for someone who has been here before. A first-time visitor sees nothing.
 export function ContinueStrip() {
-  const { seen } = useSaved();
+  const { seen, notes } = useSaved();
   const next = useNext();
   if (!next && seen.length === 0) return null;
   const ideas = discovered(seen).slice(-3);
+  const last = Object.entries(notes).sort((a, b) => b[1].at.localeCompare(a[1].at))[0];
   return (
     <section className="continue" aria-labelledby="continue">
       <div>
@@ -50,6 +51,15 @@ export function ContinueStrip() {
           </a>
         )}
       </div>
+      {last && (
+        <figure className="kept-line">
+          <p className="small">The last line you kept, on verse {last[0]}</p>
+          <blockquote>{last[1].text}</blockquote>
+          <a className="text-link" href={verseLink(last[0])}>
+            Read {last[0]} again
+          </a>
+        </figure>
+      )}
       {ideas.length > 0 && (
         <div>
           <p className="small">Recently explored ideas</p>

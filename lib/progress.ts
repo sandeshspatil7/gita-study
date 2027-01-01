@@ -59,6 +59,45 @@ function save(progress: Progress) {
   window.dispatchEvent(new Event(CHANGED));
 }
 
+// This visit: the verses read and the lines kept since the tab was opened. Kept for the tab only, so a recap
+// can say what the reader did today without keeping a history of their sittings.
+type Visit = { verses: string[]; kept: string[] };
+const VISIT_KEY = "gita-study-visit";
+const EMPTY_VISIT = '{"verses":[],"kept":[]}';
+let visitMemory = EMPTY_VISIT;
+
+function readVisit(): string {
+  try {
+    return sessionStorage.getItem(VISIT_KEY) ?? visitMemory;
+  } catch {
+    return visitMemory;
+  }
+}
+
+function parseVisit(saved: string): Visit {
+  try {
+    const data = JSON.parse(saved);
+    if (Array.isArray(data.verses) && Array.isArray(data.kept)) return { verses: data.verses, kept: data.kept };
+  } catch {
+    // A damaged record starts a fresh visit.
+  }
+  return JSON.parse(EMPTY_VISIT);
+}
+
+function saveVisit(visit: Visit) {
+  visitMemory = JSON.stringify(visit);
+  try {
+    sessionStorage.setItem(VISIT_KEY, visitMemory);
+  } catch {
+    // Kept in memory until the page closes.
+  }
+  window.dispatchEvent(new Event(CHANGED));
+}
+
+export function useVisit(): Visit {
+  return parseVisit(useSyncExternalStore(subscribe, readVisit, () => EMPTY_VISIT));
+}
+
 export function rememberPlace(place: string) {
   save({ ...parse(read()), place });
 }
@@ -78,6 +117,8 @@ export function finishLesson(topic: string, lesson: number, verse: string) {
 
 // A verse opened in its chapter counts as read, and so does the day.
 export function markSeen(verse: string) {
+  const visit = parseVisit(readVisit());
+  if (!visit.verses.includes(verse)) saveVisit({ ...visit, verses: [...visit.verses, verse] });
   const progress = parse(read());
   if (progress.seen.includes(verse) && progress.days.includes(today())) return;
   save({
@@ -111,6 +152,9 @@ export function saveNote(verse: string, text: string) {
   if (text.trim()) notes[verse] = { text: text.trim(), at: today() };
   else delete notes[verse];
   save({ ...progress, notes });
+  const visit = parseVisit(readVisit());
+  const kept = visit.kept.filter((id) => id !== verse);
+  saveVisit({ ...visit, kept: text.trim() ? [...kept, verse] : kept });
 }
 
 // "Start over" on one topic. Its panels empty, and the home page stops offering to continue it.
@@ -125,6 +169,7 @@ export function clearBox(topic: string) {
 
 // "Reset all". Back to how a first-time visitor sees the site.
 export function clearAll() {
+  saveVisit(parseVisit(EMPTY_VISIT));
   save(parse(EMPTY));
 }
 
