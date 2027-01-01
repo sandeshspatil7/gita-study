@@ -1060,8 +1060,21 @@ details.layer summary {
 }
 
 .visit-keep textarea {
+  display: block;
   width: 100%;
   margin-top: 0.1rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.visit-keep textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .visit-keep .save-button {

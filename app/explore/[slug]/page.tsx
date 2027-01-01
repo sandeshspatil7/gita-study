@@ -79,7 +79,7 @@ export default async function PathPage({ params }: Props) {
       </div>
 
       <footer className="path-end" id="path-end">
-        <PathRecap verses={path.verses}>
+        <PathRecap>
           <PathEnd verses={path.verses} kind={isQuestion ? "question" : "idea"} />
         </PathRecap>
         {isQuestion && path.lesson && (

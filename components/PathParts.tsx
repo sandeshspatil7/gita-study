@@ -151,7 +151,7 @@ const listOf = (items: string[]) =>
 
 // The end of a path: what this visit held, in plain facts. The verses read, the lines kept, and any idea met for
 // the first time. No score and no judgement. Before anything is read in this visit, the usual line shows instead.
-export function PathRecap({ verses, children }: { verses: string[]; children: React.ReactNode }) {
+export function PathRecap({ children }: { children: React.ReactNode }) {
   const visit = useVisit();
   const { seen, notes } = useSaved();
   if (visit.verses.length === 0) return <>{children}</>;
@@ -160,15 +160,15 @@ export function PathRecap({ verses, children }: { verses: string[]; children: Re
     (c) => c.verses.some((v) => visit.verses.includes(v)) && !c.verses.some((v) => before.has(v)),
   );
   const lines = visit.kept.filter((id) => notes[id]).slice(-2);
-  const here = visit.verses.filter((v) => verses.includes(v));
-  const elsewhere = visit.verses.length - here.length;
+  const shown = visit.verses.slice(0, 6);
+  const more = visit.verses.length - shown.length;
   return (
     <section className="visit-recap" aria-labelledby="visit-recap">
       <h2 id="visit-recap">This visit</h2>
       <ul>
         <li>
-          You read {here.length > 0 ? `verse${here.length > 1 ? "s" : ""} ${listOf(here)}` : "no verses on this page yet"}
-          {elsewhere > 0 ? `, and ${elsewhere} more elsewhere on the site.` : "."}
+          You read {shown.length > 1 ? "verses" : "verse"} {listOf(shown)}
+          {more > 0 ? `, and ${more} more.` : "."}
         </li>
         {lines.map((id) => (
           <li key={id}>
