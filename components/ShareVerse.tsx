@@ -37,12 +37,15 @@ async function drawCard({ id, sanskrit, iast, english, place }: Props): Promise<
   const verseFont = family("--font-verse", "serif");
   const bookFont = family("--font-book", "serif");
   const textFont = family("--font-text", "sans-serif");
-  await Promise.all([
-    document.fonts.load(`44px ${verseFont}`, sanskrit.join(" ")),
-    document.fonts.load(`40px ${bookFont}`),
-    document.fonts.load(`italic 30px ${bookFont}`),
-    document.fonts.load(`600 28px ${textFont}`),
-  ]);
+  // Wait for the typefaces. A face that fails to load (like a local fallback) must not stop the picture.
+  await Promise.all(
+    [
+      [`44px ${verseFont}`, sanskrit.join(" ")],
+      [`40px ${bookFont}`, english],
+      [`italic 30px ${bookFont}`, iast.join(" ")],
+      [`600 28px ${textFont}`, "Bhagavad Gita"],
+    ].map(([font, text]) => document.fonts.load(font, text).catch(() => [])),
+  );
 
   const canvas = document.createElement("canvas");
   canvas.width = W;
