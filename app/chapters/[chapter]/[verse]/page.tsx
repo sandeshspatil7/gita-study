@@ -66,7 +66,7 @@ export default async function VersePage({ params }: Props) {
         </nav>
         <h1>Bhagavad Gita {view.id}</h1>
         <p className="chapter-line">
-          {view.context.chapterName}, verse {verse} of {all.length}. {view.speaker} is speaking.
+          {view.context.chapterName}, verse {verse} of {all.length}.
         </p>
       </header>
 
