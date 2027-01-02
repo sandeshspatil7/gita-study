@@ -1,0 +1,180 @@
+"use client";
+
+// Share one verse: a clean picture of it to send to a friend, and a link that opens this very verse.
+// The picture is drawn in the reader's own browser from the verse itself (Sanskrit, how to say it, Besant's
+// English), so nothing is sent anywhere until they choose to share it.
+
+import { useState } from "react";
+
+type Props = { id: string; sanskrit: string[]; iast: string[]; english: string; place: string };
+
+const W = 1080;
+const H = 1350;
+
+// next/font renames each typeface, so read the real family names off the page.
+function family(variable: string, fallback: string) {
+  const value = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
+  return value || fallback;
+}
+
+// Breaks text into lines that fit the width.
+function wrap(ctx: CanvasRenderingContext2D, text: string, width: number) {
+  const words = text.split(/\s+/);
+  const lines: string[] = [];
+  let line = "";
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > width && line) {
+      lines.push(line);
+      line = word;
+    } else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+async function drawCard({ id, sanskrit, iast, english, place }: Props): Promise<Blob> {
+  const verseFont = family("--font-verse", "serif");
+  const bookFont = family("--font-book", "serif");
+  const textFont = family("--font-text", "sans-serif");
+  await Promise.all([
+    document.fonts.load(`44px ${verseFont}`, sanskrit.join(" ")),
+    document.fonts.load(`40px ${bookFont}`),
+    document.fonts.load(`italic 30px ${bookFont}`),
+    document.fonts.load(`600 28px ${textFont}`),
+  ]);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d")!;
+
+  // The night band from the home page, with one pool of lamp light.
+  ctx.fillStyle = "#151a30";
+  ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(170, 170, 0, 170, 170, 560);
+  glow.addColorStop(0, "rgba(242, 179, 61, 0.30)");
+  glow.addColorStop(1, "rgba(242, 179, 61, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  const left = 100;
+  const width = W - left * 2;
+  let y = 150;
+
+  ctx.fillStyle = "#f2b33d";
+  ctx.font = `600 30px ${textFont}`;
+  ctx.fillText(`Bhagavad Gita ${id}`, left, y);
+  ctx.fillStyle = "rgba(238, 234, 246, 0.7)";
+  ctx.font = `400 26px ${textFont}`;
+  y += 44;
+  ctx.fillText(place, left, y);
+
+  // The Sanskrit, line by line as it is printed.
+  y += 100;
+  ctx.fillStyle = "#eeeaf6";
+  let size = 50;
+  ctx.font = `${size}px ${verseFont}`;
+  while (sanskrit.some((l) => ctx.measureText(l).width > width) && size > 30) {
+    size -= 2;
+    ctx.font = `${size}px ${verseFont}`;
+  }
+  for (const line of sanskrit) {
+    ctx.fillText(line, left, y);
+    y += size * 1.55;
+  }
+
+  // How to say it.
+  y += 16;
+  ctx.fillStyle = "rgba(238, 234, 246, 0.72)";
+  ctx.font = `italic 28px ${bookFont}`;
+  for (const line of iast.flatMap((l) => wrap(ctx, l, width))) {
+    ctx.fillText(line, left, y);
+    y += 40;
+  }
+
+  // A thin line in marigold, then Besant's English.
+  y += 36;
+  ctx.fillStyle = "#f2b33d";
+  ctx.fillRect(left, y, 80, 4);
+  y += 76;
+  ctx.fillStyle = "#ffffff";
+  let english_size = 44;
+  ctx.font = `${english_size}px ${bookFont}`;
+  let lines = wrap(ctx, english, width);
+  while (y + lines.length * english_size * 1.4 > H - 190 && english_size > 28) {
+    english_size -= 2;
+    ctx.font = `${english_size}px ${bookFont}`;
+    lines = wrap(ctx, english, width);
+  }
+  for (const line of lines) {
+    ctx.fillText(line, left, y);
+    y += english_size * 1.4;
+  }
+
+  // Footer: whose English it is, and where to read more.
+  ctx.fillStyle = "rgba(238, 234, 246, 0.72)";
+  ctx.font = `400 26px ${textFont}`;
+  ctx.fillText("English by Annie Besant, 1922", left, H - 120);
+  ctx.fillStyle = "#f2b33d";
+  ctx.font = `600 26px ${textFont}`;
+  ctx.fillText(window.location.host, left, H - 76);
+
+  return new Promise((resolve, reject) =>
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("No picture"))), "image/png"),
+  );
+}
+
+export function ShareVerse(props: Props) {
+  const [status, setStatus] = useState("");
+  const link = () => `${window.location.origin}/chapters/${props.id.replace(".", "/")}`;
+
+  async function shareImage() {
+    setStatus("Making the picture…");
+    try {
+      const blob = await drawCard(props);
+      const file = new File([blob], `gita-${props.id}.png`, { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], text: `Bhagavad Gita ${props.id}: ${link()}` });
+        setStatus("");
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = file.name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        setStatus("Picture saved to your downloads.");
+      }
+    } catch (error) {
+      // Closing the share sheet is not an error worth showing.
+      setStatus((error as Error).name === "AbortError" ? "" : "Couldn’t make the picture on this device.");
+    }
+  }
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(link());
+      setStatus("Link copied. It opens this verse.");
+    } catch {
+      setStatus(link());
+    }
+  }
+
+  return (
+    <div className="share-verse">
+      <button type="button" className="other-button" onClick={shareImage}>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path d="M10 13V3m0 0-3.5 3.5M10 3l3.5 3.5M4 11v5.5h12V11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        Share as a picture
+      </button>
+      <button type="button" className="text-button" onClick={copyLink}>
+        Copy link
+      </button>
+      <span className="small" aria-live="polite">
+        {status}
+      </span>
+    </div>
+  );
+}

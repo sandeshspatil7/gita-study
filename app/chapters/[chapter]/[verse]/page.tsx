@@ -1,12 +1,14 @@
-// One verse, such as "/chapters/2/47". This is the template that gets filled 701 times.
+// One verse on its own page, such as "/chapters/2/47". This is where a shared link lands, so it works for someone
+// who has never seen the site: the verse as a short visit, then a clear next step. Built 701 times.
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Emblem } from "../../../../components/Emblem.tsx";
 import { RememberPlace } from "../../../../components/RememberPlace.tsx";
-import { TopBar } from "../../../../components/TopBar.tsx";
+import { VerseVisit } from "../../../../components/VerseVisit.tsx";
 import { chapters } from "../../../../data/chapters.ts";
-import sources from "../../../../data/sources.json";
-import { themes, writtenBoxes } from "../../../../data/themes.ts";
+import { concepts, questions } from "../../../../data/explore.ts";
+import { viewOf } from "../../../../lib/verse-view.ts";
 import { verseAddress, versesIn } from "../../../../lib/verses.ts";
 
 type Props = { params: Promise<{ chapter: string; verse: string }> };
@@ -19,95 +21,108 @@ export function generateStaticParams() {
 }
 export const dynamicParams = false;
 
+// What a link preview shows in WhatsApp, Instagram or a search result: the verse number and Besant's English.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { chapter, verse } = await params;
+  const view = viewOf(`${chapter}.${verse}`);
+  const title = `Bhagavad Gita ${view.id}`;
+  const description = `${view.english} (Annie Besant, 1922)`;
   return {
-    title: `Gita ${chapter}.${verse} | Bhagavad Gita study site`,
-    description: `Bhagavad Gita chapter ${chapter}, verse ${verse}, in Sanskrit and English.`,
+    title: `${title} | Bhagavad Gita study site`,
+    description,
+    openGraph: { title, description, type: "article", siteName: "Bhagavad Gita study site" },
+    twitter: { card: "summary", title, description },
   };
 }
 
 export default async function VersePage({ params }: Props) {
   const { chapter, verse } = await params;
+  const view = viewOf(`${chapter}.${verse}`);
   const all = versesIn(Number(chapter));
   const place = all.findIndex((v) => v.verse === Number(verse));
-  const record = all[place];
-  const besant = record.translations.find((t) => t.source === "besant-1922")!;
-  const note = record.textDifferences.find((difference) => difference.readerNote)?.readerNote;
+  const previous = place > 0 ? all[place - 1].id : undefined;
+  const next = place < all.length - 1 ? all[place + 1].id : undefined;
 
-  // Boxes with a lesson on this verse.
-  const lessons = themes.flatMap(writtenBoxes).flatMap((box) => {
-    const number = box.lessons.findIndex((lesson) => lesson.verse === record.id) + 1;
-    return number ? [{ title: box.title, href: `/${box.slug}#${number}-situation` }] : [];
-  });
-
-  const last = place === all.length - 1;
-  const previous =
-    place > 0
-      ? { href: verseAddress(all[place - 1].id), words: "Previous" }
-      : { href: `/chapters/${chapter}`, words: `Chapter ${chapter}` };
-  let next = { href: "/", words: "That’s the whole Gita" };
-  if (!last) next = { href: verseAddress(all[place + 1].id), words: "Next verse" };
-  else if (Number(chapter) < chapters.length) {
-    next = { href: `/chapters/${Number(chapter) + 1}`, words: `On to chapter ${Number(chapter) + 1}` };
-  }
+  // Ways on from here: the question paths and ideas this verse belongs to.
+  const paths = [
+    ...questions
+      .filter((q) => q.verses.includes(view.id))
+      .map((q) => ({ slug: q.slug, title: q.question, mark: q.mark, count: q.verses.length, kind: "A question" })),
+    ...concepts
+      .filter((c) => c.verses.includes(view.id))
+      .map((c) => ({ slug: c.slug, title: c.title, mark: c.mark, count: c.verses.length, kind: "An idea" })),
+  ];
 
   return (
-    <main className="lesson">
-      <RememberPlace place={`verse:${record.id}`} />
-      <TopBar
-        levels={[
-          { href: "/chapters", title: "Chapters" },
-          { href: `/chapters/${chapter}`, title: `Chapter ${chapter}` },
-        ]}
-      />
+    <main className="path verse-page">
+      <RememberPlace place={`verse:${view.id}`} />
+      <header className="path-head">
+        <nav className="trail" aria-label="You are here">
+          <Link href="/chapters">All 18 chapters</Link>
+          <span aria-hidden="true">/</span>
+          <Link href={`/chapters/${chapter}`}>Chapter {chapter}</Link>
+          <span aria-hidden="true">/</span>
+          <span>Verse {verse}</span>
+        </nav>
+        <h1>Bhagavad Gita {view.id}</h1>
+        <p className="chapter-line">
+          {view.context.chapterName}, verse {verse} of {all.length}. {view.speaker} is speaking.
+        </p>
+      </header>
 
-      <div className="line" aria-hidden="true" />
-
-      <div className="lesson-step">
-        <section className="lotus">
-          <h1>
-            Verse {verse} of {all.length}
-          </h1>
-          <p className="sanskrit" lang="sa">
-            {record.sanskrit.text.split("\n").map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </p>
-        </section>
-
-        <section>
-          <p className="speaker">
-            {record.speaker}
-            {record.speakerChangesTo && `, then ${record.speakerChangesTo}`}
-          </p>
-          <blockquote className="english">{besant.text}</blockquote>
-          {note && (
-            <details className="edition-note">
-              <summary aria-label="About this translation">ⓘ</summary>
-              <p className="small">{note}</p>
-            </details>
-          )}
-          <p className="small">
-            <a href={sources["besant-1922"].link}>Annie Besant’s translation, 1922</a>
-            {record.alsoNumbered &&
-              (record.alsoNumbered === "unnumbered"
-                ? ". Some editions leave this verse without a number"
-                : `. Some editions number this verse ${record.alsoNumbered}`)}
-          </p>
-          {lessons.map((lesson) => (
-            <a key={lesson.href} className="text-link" href={lesson.href}>
-              See it in real life: {lesson.title}
-            </a>
-          ))}
-          <nav className="turn" aria-label="Verses">
-            <Link href={previous.href}>{previous.words}</Link>
-            <Link href={next.href} className="main-button">
-              {next.words}
-            </Link>
-          </nav>
-        </section>
+      <div className="path-verses">
+        <article className="path-verse" id={`v${view.id}`}>
+          <VerseVisit verse={view} />
+        </article>
       </div>
+
+      <footer className="path-end verse-next">
+        <h2>Where to go from here</h2>
+        {paths.length > 0 ? (
+          <>
+            <p className="small">This verse is part of</p>
+            <ul className="idea-cards">
+              {paths.map((p) => (
+                <li key={p.slug}>
+                  <a href={`/explore/${p.slug}`}>
+                    <Emblem name={p.mark} size={36} />
+                    <strong>{p.title}</strong>
+                    <span>
+                      {p.kind}, {p.count} verses
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p>
+            New here? Start with a question that’s on your mind, or read the Gita from where the story begins.
+          </p>
+        )}
+        <nav className="verse-turn" aria-label="Nearby verses">
+          {previous ? <Link href={verseAddress(previous)}>Verse {previous}</Link> : <span />}
+          <Link className="other-button" href={`/chapters/${chapter}#${verse}`}>
+            Read it in chapter {chapter}
+          </Link>
+          {next ? (
+            <Link className="main-button" href={verseAddress(next)}>
+              Next, verse {next}
+            </Link>
+          ) : Number(chapter) < chapters.length ? (
+            <Link className="main-button" href={`/chapters/${Number(chapter) + 1}`}>
+              On to chapter {Number(chapter) + 1}
+            </Link>
+          ) : (
+            <Link className="main-button" href="/explore">
+              Explore by question
+            </Link>
+          )}
+        </nav>
+        <p className="small">
+          <a href="/explore">Explore every question and idea</a>
+        </p>
+      </footer>
     </main>
   );
 }
