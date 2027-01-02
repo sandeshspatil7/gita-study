@@ -127,6 +127,7 @@ async function drawCard({ id, sanskrit, iast, english, place }: Props): Promise<
 
 export function ShareVerse(props: Props) {
   const [status, setStatus] = useState("");
+  const [picture, setPicture] = useState<string | null>(null);
   const link = () => `${window.location.origin}/chapters/${props.id.replace(".", "/")}`;
 
   async function shareImage() {
@@ -138,13 +139,10 @@ export function ShareVerse(props: Props) {
         await navigator.share({ files: [file], text: `Bhagavad Gita ${props.id}: ${link()}` });
         setStatus("");
       } else {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = file.name;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-        setStatus("Picture saved to your downloads.");
+        // No share sheet here, as on most laptops: show the picture with a button to save it.
+        if (picture) URL.revokeObjectURL(picture);
+        setPicture(URL.createObjectURL(blob));
+        setStatus("");
       }
     } catch (error) {
       // Closing the share sheet is not an error worth showing.
@@ -175,6 +173,19 @@ export function ShareVerse(props: Props) {
       <span className="small" aria-live="polite">
         {status}
       </span>
+      {picture && (
+        <figure className="share-preview">
+          <img src={picture} alt={`Bhagavad Gita ${props.id}, as a picture to share`} width={270} height={338} />
+          <figcaption>
+            <a className="main-button" href={picture} download={`gita-${props.id}.png`}>
+              Save the picture
+            </a>
+            <button type="button" className="text-button" onClick={() => setPicture(null)}>
+              Close
+            </button>
+          </figcaption>
+        </figure>
+      )}
     </div>
   );
 }

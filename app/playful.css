@@ -1196,3 +1196,26 @@ details.layer summary {
   align-items: center;
   gap: 0.45rem;
 }
+
+.share-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  width: 100%;
+  margin: 0.5rem 0 0;
+}
+
+.share-preview img {
+  width: 270px;
+  height: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgb(21 26 48 / 20%);
+}
+
+.share-preview figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
