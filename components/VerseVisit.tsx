@@ -9,6 +9,7 @@ import { reflectionFor } from "../data/explore.ts";
 import type { VerseView } from "../lib/verse-view.ts";
 import { saveNote, useSaved } from "../lib/progress.ts";
 import { SaveButton, VerseText } from "./VerseLayers.tsx";
+import { ShareVerse } from "./ShareVerse.tsx";
 import { WordByWord } from "./WordByWord.tsx";
 
 const verseLink = (id: string) => `/chapters/${id.split(".")[0]}#${id.split(".")[1]}`;
@@ -129,6 +130,13 @@ export function VerseVisit({ verse }: { verse: VerseView }) {
             </span>
           </div>
           <SaveButton id={verse.id} />
+          <ShareVerse
+            id={verse.id}
+            sanskrit={verse.sanskrit}
+            iast={verse.iast}
+            english={verse.english}
+            place={verse.context.chapterName}
+          />
         </Step>
 
         {(verse.concepts.length > 0 || verse.related.length > 0) && (

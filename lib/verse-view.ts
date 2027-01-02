@@ -24,7 +24,7 @@ export type VerseView = {
   // Our own explanation. Missing for most verses so far, and the page says so rather than inventing one.
   ours?: { lead?: string; text: string; note?: string };
   lesson?: { title: string; href: string; wordNote?: Lesson["wordNote"] };
-  context: { chapter: string; section?: { title: string; line: string } };
+  context: { chapter: string; chapterName: string; section?: { title: string; line: string } };
   concepts: { slug: string; title: string }[];
   related: string[]; // other verses on the same ideas
 };
@@ -60,6 +60,7 @@ export function view(record: VerseRecord): VerseView {
         : undefined,
     context: {
       chapter: `Chapter ${record.chapter}, ${chapters[record.chapter - 1].name}. ${chapters[record.chapter - 1].line}`,
+      chapterName: `Chapter ${record.chapter}, ${chapters[record.chapter - 1].name}`,
       section: section && { title: section.title, line: section.line },
     },
     concepts: ideas.map((c) => ({ slug: c.slug, title: c.title })),
