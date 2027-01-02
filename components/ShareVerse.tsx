@@ -132,22 +132,31 @@ export function ShareVerse(props: Props) {
 
   async function shareImage() {
     setStatus("Making the picture…");
+    let blob: Blob;
     try {
-      const blob = await drawCard(props);
-      const file = new File([blob], `gita-${props.id}.png`, { type: "image/png" });
+      blob = await drawCard(props);
+    } catch {
+      setStatus("Couldn’t make the picture on this device.");
+      return;
+    }
+    const file = new File([blob], `gita-${props.id}.png`, { type: "image/png" });
+    try {
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], text: `Bhagavad Gita ${props.id}: ${link()}` });
         setStatus("");
-      } else {
-        // No share sheet here, as on most laptops: show the picture with a button to save it.
-        if (picture) URL.revokeObjectURL(picture);
-        setPicture(URL.createObjectURL(blob));
-        setStatus("");
+        return;
       }
     } catch (error) {
-      // Closing the share sheet is not an error worth showing.
-      setStatus((error as Error).name === "AbortError" ? "" : "Couldn’t make the picture on this device.");
+      // Closing the share sheet is the reader's choice, not a failure.
+      if ((error as Error).name === "AbortError") {
+        setStatus("");
+        return;
+      }
     }
+    // No share sheet here, as on most laptops: show the picture with a button to save it.
+    if (picture) URL.revokeObjectURL(picture);
+    setPicture(URL.createObjectURL(blob));
+    setStatus("");
   }
 
   async function copyLink() {
