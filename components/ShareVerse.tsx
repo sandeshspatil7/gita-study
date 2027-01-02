@@ -63,25 +63,42 @@ async function drawCard({ id, sanskrit, iast, english, place }: Props): Promise<
 
   const left = 100;
   const width = W - left * 2;
-  let y = 150;
 
-  ctx.fillStyle = "#f2b33d";
-  ctx.font = `600 30px ${textFont}`;
-  ctx.fillText(`Bhagavad Gita ${id}`, left, y);
-  ctx.fillStyle = "rgba(238, 234, 246, 0.7)";
-  ctx.font = `400 26px ${textFont}`;
-  y += 44;
-  ctx.fillText(place, left, y);
-
-  // The Sanskrit, line by line as it is printed.
-  y += 100;
-  ctx.fillStyle = "#eeeaf6";
-  let size = 50;
+  // Sizes that fit: the Sanskrit on its printed lines, the English as large as the space allows.
+  let size = 58;
   ctx.font = `${size}px ${verseFont}`;
   while (sanskrit.some((l) => ctx.measureText(l).width > width) && size > 30) {
     size -= 2;
     ctx.font = `${size}px ${verseFont}`;
   }
+  ctx.font = `italic 30px ${bookFont}`;
+  const iastLines = iast.flatMap((l) => wrap(ctx, l, width));
+  let englishSize = 52;
+  ctx.font = `${englishSize}px ${bookFont}`;
+  let lines = wrap(ctx, english, width);
+  const heightOf = () =>
+    74 + 110 + sanskrit.length * size * 1.55 + 16 + iastLines.length * 44 + 36 + 76 + lines.length * englishSize * 1.4;
+  while (heightOf() > H - 330 && englishSize > 28) {
+    englishSize -= 2;
+    ctx.font = `${englishSize}px ${bookFont}`;
+    lines = wrap(ctx, english, width);
+  }
+
+  // Centre the whole verse between the top edge and the footer.
+  let y = Math.max(140, (H - 200 - heightOf()) / 2 + 40);
+
+  ctx.fillStyle = "#f2b33d";
+  ctx.font = `600 32px ${textFont}`;
+  ctx.fillText(`Bhagavad Gita ${id}`, left, y);
+  ctx.fillStyle = "rgba(238, 234, 246, 0.7)";
+  ctx.font = `400 28px ${textFont}`;
+  y += 46;
+  ctx.fillText(place, left, y);
+
+  // The Sanskrit, line by line as it is printed.
+  y += 110;
+  ctx.fillStyle = "#eeeaf6";
+  ctx.font = `${size}px ${verseFont}`;
   for (const line of sanskrit) {
     ctx.fillText(line, left, y);
     y += size * 1.55;
@@ -90,10 +107,10 @@ async function drawCard({ id, sanskrit, iast, english, place }: Props): Promise<
   // How to say it.
   y += 16;
   ctx.fillStyle = "rgba(238, 234, 246, 0.72)";
-  ctx.font = `italic 28px ${bookFont}`;
-  for (const line of iast.flatMap((l) => wrap(ctx, l, width))) {
+  ctx.font = `italic 30px ${bookFont}`;
+  for (const line of iastLines) {
     ctx.fillText(line, left, y);
-    y += 40;
+    y += 44;
   }
 
   // A thin line in marigold, then Besant's English.
@@ -102,26 +119,19 @@ async function drawCard({ id, sanskrit, iast, english, place }: Props): Promise<
   ctx.fillRect(left, y, 80, 4);
   y += 76;
   ctx.fillStyle = "#ffffff";
-  let english_size = 44;
-  ctx.font = `${english_size}px ${bookFont}`;
-  let lines = wrap(ctx, english, width);
-  while (y + lines.length * english_size * 1.4 > H - 190 && english_size > 28) {
-    english_size -= 2;
-    ctx.font = `${english_size}px ${bookFont}`;
-    lines = wrap(ctx, english, width);
-  }
+  ctx.font = `${englishSize}px ${bookFont}`;
   for (const line of lines) {
     ctx.fillText(line, left, y);
-    y += english_size * 1.4;
+    y += englishSize * 1.4;
   }
 
   // Footer: whose English it is, and where to read more.
   ctx.fillStyle = "rgba(238, 234, 246, 0.72)";
-  ctx.font = `400 26px ${textFont}`;
-  ctx.fillText("English by Annie Besant, 1922", left, H - 120);
+  ctx.font = `400 28px ${textFont}`;
+  ctx.fillText("English by Annie Besant, 1922", left, H - 124);
   ctx.fillStyle = "#f2b33d";
-  ctx.font = `600 26px ${textFont}`;
-  ctx.fillText(window.location.host, left, H - 76);
+  ctx.font = `600 28px ${textFont}`;
+  ctx.fillText(window.location.host, left, H - 78);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("No picture"))), "image/png"),
